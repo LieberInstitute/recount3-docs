@@ -213,10 +213,11 @@ div.csl-indent {
 <li class="chapter" data-level="9" data-path="your-data.html"><a href="your-data.html"><i class="fa fa-check"></i><b>9</b> Your data</a>
 <ul>
 <li class="chapter" data-level="9.1" data-path="your-data.html"><a href="your-data.html#process-your-data"><i class="fa fa-check"></i><b>9.1</b> Process your data</a></li>
-<li class="chapter" data-level="9.2" data-path="your-data.html"><a href="your-data.html#contribute-your-collections"><i class="fa fa-check"></i><b>9.2</b> Contribute your collections</a>
+<li class="chapter" data-level="9.2" data-path="your-data.html"><a href="your-data.html#custom-organisms"><i class="fa fa-check"></i><b>9.2</b> Use your data with recount3</a></li>
+<li class="chapter" data-level="9.3" data-path="your-data.html"><a href="your-data.html#contribute-your-collections"><i class="fa fa-check"></i><b>9.3</b> Contribute your collections</a>
 <ul>
-<li class="chapter" data-level="9.2.1" data-path="your-data.html"><a href="your-data.html#collection-metadata"><i class="fa fa-check"></i><b>9.2.1</b> Collection metadata</a></li>
-<li class="chapter" data-level="9.2.2" data-path="your-data.html"><a href="your-data.html#collection-project-location"><i class="fa fa-check"></i><b>9.2.2</b> Collection project location</a></li>
+<li class="chapter" data-level="9.3.1" data-path="your-data.html"><a href="your-data.html#collection-metadata"><i class="fa fa-check"></i><b>9.3.1</b> Collection metadata</a></li>
+<li class="chapter" data-level="9.3.2" data-path="your-data.html"><a href="your-data.html#collection-project-location"><i class="fa fa-check"></i><b>9.3.2</b> Collection project location</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="10" data-path="join-the-recount-team.html"><a href="join-the-recount-team.html"><i class="fa fa-check"></i><b>10</b> Join the <code>ReCount</code> team!</a></li>
@@ -260,19 +261,19 @@ div.csl-indent {
 <p>If you have identified a <strong>study</strong> of interest and want to access the gene level expression data, use <code>create_rse()</code> as shown below. <code>create_rse()</code> has arguments that will allow you to specify the <strong>annotation</strong> of interest for the given organism, and whether you want to download <strong>gene</strong>, <strong>exon</strong> or <strong>exon-exon junction</strong> expression data.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="bioconductor.html#cb7-1" tabindex="-1"></a><span class="do">## Find all available human projects</span></span>
 <span id="cb7-2"><a href="bioconductor.html#cb7-2" tabindex="-1"></a>human_projects <span class="ot">&lt;-</span> <span class="fu">available_projects</span>()</span></code></pre></div>
-<pre><code>## ℹ 2026-12-12 21:55:51 caching file sra.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:23:57 caching file sra.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/sra.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:55:52 caching file gtex.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:23:58 caching file gtex.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/gtex/metadata/gtex.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:55:53 caching file tcga.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:23:59 caching file tcga.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/tcga/metadata/tcga.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:55:53 caching file ANSWER_ALS.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:23:59 caching file ANSWER_ALS.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/ANSWER_ALS/metadata/ANSWER_ALS.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:55:54 caching file TARGET_ALS.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:24:00 caching file TARGET_ALS.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/TARGET_ALS/metadata/TARGET_ALS.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:55:55 caching file ega.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:24:01 caching file ega.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/ega/metadata/ega.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:55:56 caching file LIBD.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:24:02 caching file LIBD.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/LIBD/metadata/LIBD.recount_project.MD.gz&#39;</code></pre>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="bioconductor.html#cb15-1" tabindex="-1"></a><span class="do">## Find the project you are interested in,</span></span>
 <span id="cb15-2"><a href="bioconductor.html#cb15-2" tabindex="-1"></a><span class="do">## here we use SRP009615 as an example</span></span>
@@ -283,25 +284,25 @@ div.csl-indent {
 <span id="cb15-7"><a href="bioconductor.html#cb15-7" tabindex="-1"></a></span>
 <span id="cb15-8"><a href="bioconductor.html#cb15-8" tabindex="-1"></a><span class="do">## Create a RangedSummarizedExperiment (RSE) object at the gene level</span></span>
 <span id="cb15-9"><a href="bioconductor.html#cb15-9" tabindex="-1"></a>rse_gene_SRP009615 <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info)</span></code></pre></div>
-<pre><code>## ℹ 2026-12-12 21:56:00 downloading and reading the metadata.
-## ℹ 2026-12-12 21:56:00 caching file sra.sra.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:24:06 downloading and reading the metadata.
+## ℹ 2026-12-12 22:24:07 caching file sra.sra.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.sra.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:56:01 caching file sra.recount_project.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:24:07 caching file sra.recount_project.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_project.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:56:02 caching file sra.recount_qc.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:24:08 caching file sra.recount_qc.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_qc.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:56:02 caching file sra.recount_seq_qc.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:24:09 caching file sra.recount_seq_qc.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_seq_qc.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:56:03 caching file sra.recount_pred.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 22:24:09 caching file sra.recount_pred.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_pred.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:56:04 downloading and reading the feature information.
-## ℹ 2026-12-12 21:56:04 caching file human.gene_sums.G026.gtf.gz.
+<pre><code>## ℹ 2026-12-12 22:24:10 downloading and reading the feature information.
+## ℹ 2026-12-12 22:24:10 caching file human.gene_sums.G026.gtf.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G026.gtf.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:56:05 downloading and reading the counts: 12 samples across
+<pre><code>## ℹ 2026-12-12 22:24:11 downloading and reading the counts: 12 samples across
 ##   63856 features.
-## ℹ 2026-12-12 21:56:05 caching file sra.gene_sums.SRP009615.G026.gz.
+## ℹ 2026-12-12 22:24:11 caching file sra.gene_sums.SRP009615.G026.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/gene_sums/15/SRP009615/sra.gene_sums.SRP009615.G026.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 21:56:06 constructing the &lt;RangedSummarizedExperiment&gt; (`rse`)
+<pre><code>## ℹ 2026-12-12 22:24:12 constructing the &lt;RangedSummarizedExperiment&gt; (`rse`)
 ##   object.</code></pre>
 <div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="bioconductor.html#cb24-1" tabindex="-1"></a><span class="do">## Explore that RSE object</span></span>
 <span id="cb24-2"><a href="bioconductor.html#cb24-2" tabindex="-1"></a>rse_gene_SRP009615</span></code></pre></div>
@@ -493,7 +494,7 @@ Please be cautious with metadata. We strive to make it as complete and usable as
 <span id="cb56-2"><a href="bioconductor.html#cb56-2" tabindex="-1"></a><span class="fu">install_megadepth</span>(<span class="at">force =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## The latest megadepth version is 1.2.0</code></pre>
 <pre><code>## This is not an interactive session, therefore megadepth has been installed temporarily to 
-## /tmp/Rtmp2TuXIP/megadepth</code></pre>
+## /tmp/Rtmp4VV9VU/megadepth</code></pre>
 <p>Next, we might want to use <em><a href="https://bioconductor.org/packages/3.24/megadepth">megadepth</a></em> to quantify the coverage at a set of regions of the genome of interest to us. Here we will use two example files that are include in the package for illustration and testing purposes. One of them is a <a href="https://genome.ucsc.edu/goldenPath/help/bigWig.html">bigWig file</a> that contains the base-pair coverage information for a sample of interest and the second one is <a href="https://genome.ucsc.edu/FAQ/FAQformat.html#format1">BED file</a> which contains the genomic region coordinates of interest. So we first locate them.</p>
 <div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="bioconductor.html#cb59-1" tabindex="-1"></a><span class="do">## Next, we locate the example BigWig and annotation files</span></span>
 <span id="cb59-2"><a href="bioconductor.html#cb59-2" tabindex="-1"></a>example_bw <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;tests&quot;</span>, <span class="st">&quot;test.bam.all.bw&quot;</span>,</span>
