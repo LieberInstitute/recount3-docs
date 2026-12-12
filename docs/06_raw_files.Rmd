@@ -267,6 +267,12 @@ Every project from the original `recount3` release has up to 5 different sample 
 
 Projects that were added after the original `recount3` release, such as those from the newer data sources and organisms, only have the `project_meta`, `recount_project`, and `recount_qc` tables.
 
+### Runs that are not in recount3 {#missing-runs}
+
+The metadata tables only list the samples (runs) that `recount3` has data for, which might not be all the runs of a project in the original data source. For example, the SRA project [SRP186687](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=SRP186687) (CCLE) has 4,550 runs, but only 1,019 of them are RNA-seq, since it also has whole genome, whole exome, targeted, amplicon, and bisulfite sequencing runs. `recount3` has data for 1,009 of these RNA-seq runs. The other 10 most likely failed to be processed by Monorail: Monorail attempts each sample a limited number of times, and samples that still fail (for example, because their data can't be downloaded from SRA) are left out of `recount3` (see the [`recount-pump`](https://github.com/langmead-lab/recount-pump) documentation). These runs don't have any `recount3` files: no metadata, counts, or BigWig files. See [this issue](https://github.com/LieberInstitute/recount3/issues/61) for an example.
+
+If you need a run that is not in `recount3`, you can process it yourself with [`monorail-external`](https://github.com/langmead-lab/monorail-external) and use the output with `recount3`, as explained in the [Your data](#custom-organisms) section.
+
 You can use the following R code to obtain the links to all these raw metadata files or use `recount3::locate_url()`.
 
 ```{r "metadata_files", eval = FALSE}
@@ -324,7 +330,7 @@ The URL structure is:
 
 ## Sample-level BigWig files
 
-Each sample in recount3 has bigWig file publicly available and whose URL can be obtained using `recount3::locate_url()`. Below we show the URL for one such sample. 
+Each sample in recount3 (that is, each sample in the [metadata tables](#missing-runs)) has a bigWig file publicly available and whose URL can be obtained using `recount3::locate_url()`. Below we show the URL for one such sample. 
 
 ```{r "example_bigWig_URL"}
 locate_url(
