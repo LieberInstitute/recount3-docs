@@ -13,7 +13,7 @@ get_metadata_files <-
                 )
             res <- data.frame(t(x))
             colnames(res) <-
-                gsub("\\..*", "", gsub("^[a-z]+\\.", "", colnames(res)))
+                gsub("\\..*", "", sub("^[^.]+\\.", "", colnames(res)))
 
             colnames(res)[colnames(res) %in% unique(projects$file_source)] <-
                 "project_meta"
@@ -45,43 +45,183 @@ get_proj_desc <-
                     comment.char = ""
                 )
             # x <- utils::read.delim(file_retrieve("http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/18/SRP195118/sra.sra.SRP195118.MD.gz", bfc = bfc, verbose = FALSE), sep = "\t", check.names = FALSE, nrows = 1)
+            ## A few projects have an empty metadata file or lack these columns
+            if (nrow(x) == 0 ||
+                !all(c("study_title", "study_abstract") %in% colnames(x))) {
+                return(data.frame(
+                    "study_title" = NA_character_,
+                    "study_abstract" = NA_character_
+                ))
+            }
             x[, c("study_title", "study_abstract")]
         }) # , BPPARAM = BiocParallel::MulticoreParam(4))
     }
 
-projects_human <- available_projects("human")
-meta_human <- get_metadata_files(projects_human)
-system.time(desc_human_raw <-
-    get_proj_desc(projects_human, meta_human))
-desc_human <- do.call(rbind, desc_human_raw)
-#     user    system   elapsed
-# 9439.869   528.982 16015.980
+## The first version of projects_meta (January 2021) was made with the code
+## below for human and mouse, which took about 12 hours to run:
+##
+## projects_human <- available_projects("human")
+## meta_human <- get_metadata_files(projects_human)
+## desc_human <- do.call(rbind, get_proj_desc(projects_human, meta_human))
+## (and the same for mouse)
+##
+## Since then, it is updated by only looking up the projects that are new.
+library("recount3")
 
-# system.time(desc_human_raw <- get_proj_desc(projects_human[c(1:3, 8678, 8710), ], meta_human[c(1:3, 8678, 8710), ]))
+## Older versions of projects_meta lack these columns. All projects from the
+## original recount3 release (human and mouse) have BigWig files as well as
+## the recount_seq_qc and recount_pred metadata files.
+load(here::here("study-explorer", "projects_meta.Rdata"))
+if (!"has_bigwigs" %in% colnames(projects_meta)) {
+    projects_meta$has_bigwigs <- TRUE
+}
+if (!"has_seq_qc_pred" %in% colnames(projects_meta)) {
+    projects_meta$has_seq_qc_pred <- TRUE
+}
 
-projects_mouse <- available_projects("mouse")
-meta_mouse <- get_metadata_files(projects_mouse)
-system.time(desc_mouse_raw <-
-    get_proj_desc(projects_mouse, meta_mouse))
-#      user    system   elapsed
-# 19201.522  1219.096 26679.388
-desc_mouse <- do.call(rbind, desc_mouse_raw)
+## All the projects currently available from recount3
+projects <- do.call(rbind, lapply(
+    c("human", "mouse", "rat", "pig", "rabbit"),
+    available_projects
+))
+dim(projects)
+# [1] 19004     6
 
+## Find the new projects
+project_key <- function(x) {
+    paste(x$organism, x$project_home, x$project)
+}
+stopifnot(all(project_key(projects_meta) %in% project_key(projects)))
+projects_new <-
+    projects[!project_key(projects) %in% project_key(projects_meta), ]
+table(projects_new$organism, projects_new$file_source)
+#
+#          ANSWER_ALS ega LIBD sra TARGET_ALS
+#   human           4   3    3 125          5
+#   mouse           0   0    0  28          0
+#   pig             0   0    0   2          0
+#   rabbit          0   0    0   3          0
+#   rat             0   0    0   1          0
+
+## Get the title and abstract of the new sra projects. For the projects from
+## other data sources, get_proj_desc() returns placeholders that are replaced
+## below.
+desc_new <- do.call(rbind, purrr::map(
+    split(projects_new, projects_new$organism),
+    function(x) {
+        do.call(rbind, get_proj_desc(x, get_metadata_files(x)))
+    }
+))
+projects_new <- projects_new[order(projects_new$organism), ]
+projects_new <- cbind(projects_new, desc_new)
+
+## Add titles and abstracts for the data sources added after the original
+## recount3 release
+new_sources <- list(
+    ANSWER_ALS = c(
+        "Answer ALS",
+        "RNA-seq data from Answer ALS. Check <https://www.answerals.org/> for more information on the Answer ALS project."
+    ),
+    TARGET_ALS = c(
+        "Target ALS",
+        "RNA-seq data from Target ALS. Check <https://www.targetals.org/> for more information on the Target ALS project."
+    ),
+    ega = c(
+        "European Genome-phenome Archive (EGA)",
+        "RNA-seq data from the European Genome-phenome Archive (EGA). Check <https://ega-archive.org/> for more information on EGA."
+    ),
+    LIBD = c(
+        "Lieber Institute for Brain Development (LIBD)",
+        "RNA-seq data from the Lieber Institute for Brain Development (LIBD). Check <https://www.libd.org/> for more information on LIBD."
+    )
+)
+for (source in names(new_sources)) {
+    i <- projects_new$file_source == source
+    projects_new$study_title[i] <- paste0(
+        new_sources[[source]][1], " data for: ", projects_new$project[i]
+    )
+    projects_new$study_abstract[i] <- new_sources[[source]][2]
+}
+
+## Check whether the new projects have BigWig files by looking up the one
+## for the first sample of each project
+samples <- do.call(rbind, lapply(
+    c("human", "mouse", "rat", "pig", "rabbit"),
+    available_samples
+))
+projects_new$has_bigwigs <-
+    purrr::map_lgl(seq_len(nrow(projects_new)), function(i) {
+        x <- projects_new[i, ]
+        sample <- subset(
+            samples,
+            project == x$project &
+                project_home == x$project_home &
+                organism == x$organism
+        )$external_id[1]
+        bw_url <- locate_url(
+            project = x$project,
+            project_home = x$project_home,
+            type = "bw",
+            organism = x$organism,
+            sample = sample
+        )
+        res <- tryCatch(
+            httr::HEAD(bw_url, httr::timeout(30)),
+            error = function(e) NULL
+        )
+        !is.null(res) && httr::status_code(res) == 200
+    })
+table(projects_new$organism, projects_new$has_bigwigs)
+#
+#          FALSE TRUE
+#   human    107   33
+#   mouse     23    5
+#   pig        0    2
+#   rabbit     0    3
+#   rat        0    1
+
+## Check whether the new projects have the recount_seq_qc and recount_pred
+## metadata files
+url_exists <- function(url) {
+    res <- tryCatch(
+        httr::HEAD(url, httr::timeout(30)),
+        error = function(e) NULL
+    )
+    !is.null(res) && httr::status_code(res) == 200
+}
+projects_new$has_seq_qc_pred <-
+    purrr::map_lgl(seq_len(nrow(projects_new)), function(i) {
+        x <- projects_new[i, ]
+        meta_urls <- locate_url(
+            project = x$project,
+            project_home = x$project_home,
+            type = "metadata",
+            organism = x$organism
+        )
+        all(purrr::map_lgl(
+            meta_urls[grep("recount_seq_qc|recount_pred", meta_urls)],
+            url_exists
+        ))
+    })
+table(projects_new$has_seq_qc_pred)
+#
+# FALSE
+#   174
 
 projects_meta <- rbind(
-    cbind(projects_human, desc_human),
-    cbind(projects_mouse, desc_mouse)
+    projects_meta,
+    projects_new[, colnames(projects_meta)]
 )
 dim(projects_meta)
-# [1] 18830     8
+# [1] 19004    10
 
-## Add manually abtract and titles for GTEx
+## Add manually the abstract and titles for GTEx
 projects_meta$study_title[projects_meta$file_source == "gtex"] <- paste(
     "GTEx v8 data for tissue:", tolower(gsub("_", " ", projects_meta$project[projects_meta$file_source == "gtex"]))
 )
 projects_meta$study_abstract[projects_meta$file_source == "gtex"] <- "The Genotype-Tissue Expression (GTEx) project is an ongoing effort to build a comprehensive public resource to study tissue-specific gene expression and regulation. Samples were collected from 54 non-diseased tissue sites across nearly 1000 individuals, primarily for molecular assays including WGS, WES, and RNA-Seq. Remaining samples are available from the GTEx Biobank. The GTEx Portal provides open access to data including gene expression, QTLs, and histology images. Check <https://gtexportal.org/> for more information on the GTEx project."
 
-## Add manually abtract and titles for TCGA
+## Add manually the abstract and titles for TCGA
 projects_meta$study_title[projects_meta$file_source == "tcga"] <- paste(
     "TCGA data for tissue:", projects_meta$project[projects_meta$file_source == "tcga"]
 )

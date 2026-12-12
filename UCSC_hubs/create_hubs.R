@@ -2,9 +2,32 @@ library("recount3")
 library("here")
 library("sessioninfo")
 
-## Obtain all available samples
-samples <-
-    available_samples(c("human", "mouse")[as.integer(Sys.getenv("SGE_TASK_ID"))])
+## Obtain all available samples. With SGE, each task is one organism.
+organisms <- c("human", "mouse", "rat", "pig", "rabbit")
+if (Sys.getenv("SGE_TASK_ID") != "") {
+    organisms <- organisms[as.integer(Sys.getenv("SGE_TASK_ID"))]
+}
+samples <- do.call(rbind, lapply(organisms, available_samples))
+
+## Only create hubs for projects with BigWig files, and that don't have a hub
+## yet. projects_meta is created by study-explorer/obtain_abstracts.R
+load(here("study-explorer", "projects_meta.Rdata"))
+with_bigwigs <- subset(projects_meta, has_bigwigs)
+samples <- samples[
+    paste(samples$organism, samples$project_home, samples$project) %in%
+        paste(
+            with_bigwigs$organism,
+            with_bigwigs$project_home,
+            with_bigwigs$project
+        ),
+]
+hub_dirs <- here(
+    "UCSC_hubs",
+    samples$organism,
+    paste0(samples$file_source, "_", samples$project)
+)
+samples <- samples[!dir.exists(hub_dirs), ]
+nrow(samples)
 
 ## Test with DRP001299
 # x <- subset(samples, project == "DRP001299")

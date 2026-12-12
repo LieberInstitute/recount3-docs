@@ -9,6 +9,20 @@ load("projects_meta.Rdata")
 ## as in https://github.com/leekgroup/recount-website/issues/25
 options("recount3_url" = "https://duffel.rail.bio/recount3")
 
+## Not all projects have BigWig files or the recount_seq_qc and recount_pred
+## metadata files (see obtain_abstracts.R)
+has_bigwigs <- projects_meta$has_bigwigs
+has_seq_qc_pred <- projects_meta$has_seq_qc_pred
+
+## UCSC Genome Browser genome for each organism
+ucsc_genome <- c(
+    human = "hg38",
+    mouse = "mm10",
+    rat = "rn7",
+    pig = "susScr11",
+    rabbit = "oryCun2"
+)
+
 projects_meta <-
     projects_meta[, c("organism",
         "project_home",
@@ -54,6 +68,8 @@ shinyServer(function(input, output, session) {
         current$project <- as.character(current$project)
         current$project_home <- as.character(current$project_home)
         current$organism <- as.character(current$organism)
+        current$has_bigwigs <- has_bigwigs[info$row]
+        current$has_seq_qc_pred <- has_seq_qc_pred[info$row]
 
         return(current)
     })
@@ -122,7 +138,7 @@ shinyServer(function(input, output, session) {
         ucsc_url <-
             paste0(
                 "https://genome.ucsc.edu/cgi-bin/hgTracks?db=",
-                ifelse(current[["organism"]] == "human", "hg38", "mm10"),
+                ucsc_genome[[current[["organism"]]]],
                 "&lastVirtModeType=default&lastVirtModeExtraState=&virtModeType=default&virtMode=0&nonVirtPosition=&position=chr1&hubUrl=https://raw.githubusercontent.com/LieberInstitute/recount3-docs/master/UCSC_hubs/",
                 current[["organism"]],
                 "/",
@@ -161,6 +177,12 @@ shinyServer(function(input, output, session) {
                 ~
                     paste0('<li><b><a href="', .x, '">', .y, "</a></b></li>")
             )
+        if (!current[["has_seq_qc_pred"]]) {
+            url_text <- url_text[!grepl(
+                "recount_seq_qc|recount_pred",
+                c(project_urls, ann_urls)
+            )]
+        }
 
         ## Create R code for downloading the study with R
         output$recount3_code <- renderText({
@@ -241,26 +263,36 @@ shinyServer(function(input, output, session) {
             ),
             tags$hr(),
             tags$h3("UCSC Genome Browser for this study"),
-            helpText(
-                "You can view the base-pair coverage BigWig files on the UCSC Genome Browser by opening the link below in a new tab."
-            ),
-            tags$ul(HTML(
-                paste0(
-                    '<li><b><a href="',
-                    ucsc_url,
-                    '">BigWig UCSC track hub</a></b></li>'
+            if (current[["has_bigwigs"]]) {
+                tagList(
+                    helpText(
+                        "You can view the base-pair coverage BigWig files on the UCSC Genome Browser by opening the link below in a new tab."
+                    ),
+                    tags$ul(HTML(
+                        paste0(
+                            '<li><b><a href="',
+                            ucsc_url,
+                            '">BigWig UCSC track hub</a></b></li>'
+                        )
+                    ))
                 )
-            )),
+            } else {
+                helpText(
+                    "The base-pair coverage BigWig files are not available for this study."
+                )
+            },
             tags$hr(),
             tags$h3("Raw files for this study"),
             helpText(
                 "If you prefer to access the raw files, you can download them manually through the following links. These raw files are used by recount3::create_rse() and recount3::create_rse_manual() so most users will not interact with these files directly."
             ),
             tags$ul(HTML(url_text)),
-            downloadButton(
-                "downloadBigWigList",
-                "Base-pair coverage BigWig file URLs"
-            ),
+            if (current[["has_bigwigs"]]) {
+                downloadButton(
+                    "downloadBigWigList",
+                    "Base-pair coverage BigWig file URLs"
+                )
+            },
             helpText(
                 HTML(
                     "Check the <a href='http://rna.recount.bio/docs/quick-access.html'>recount3 quick access documentation</a> for more information on the raw files provided by recount3."

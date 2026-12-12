@@ -5,8 +5,8 @@
 #$ -o logs/create_hubs.$TASK_ID.txt
 #$ -e logs/create_hubs.$TASK_ID.txt
 #$ -m e
-#$ -t 1-2
-#$ -tc 2
+#$ -t 1-5
+#$ -tc 5
 
 echo "**** Job starts ****"
 date
