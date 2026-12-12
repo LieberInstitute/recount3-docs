@@ -191,6 +191,70 @@ The URL structure is:
 * exon: `<recount3_url>`/`<organism>`/data_sources/`<data_source>`/exon_sums/`<last 2 project letters or digits>`/`<project>`/`<data_source>`.exon_sums.`<project>`.`<annotation file extension>`.gz
 * junctions: `<recount3_url>`/`<organism>`/data_sources/`<data_source>`/junctions/`<last 2 project letters or digits>`/`<project>`/`<data_source>`.junctions.`<project>`.`<junction type: typically ALL>`.`<junction file extension: RR, MM or ID>`.gz ^[Only GTEx and TCGA have junction type `UNIQUE` available in addition to `ALL`.]
 
+### Exon-exon junction files {#junction-files}
+
+The 3 exon-exon junction files of a project work together:
+
+* `MM`: the counts as a sparse matrix in [Matrix Market](https://math.nist.gov/MatrixMarket/formats.html) format. After the comment lines that start with `%`, the first line gives the number of rows (junctions), columns (samples), and non-zero values. Each of the following lines is `row column count`, where `count` is the number of reads that support that junction in that sample. Both the row and the column numbers start at 1.
+* `RR`: the coordinates and other information about each junction. Row `i` of the `MM` file is the `i`-th junction in the `RR` file, not counting its header line.
+* `ID`: the `rail_id` of each sample. Column `j` of the `MM` file is the `j`-th `rail_id` in the `ID` file, not counting its header line.
+
+The `ID` file is sorted by `rail_id`, but the [metadata files](#project-level-metadata-files) can have the samples in a different order. So you need to match the samples to the metadata by their `rail_id`, not by their position. `recount3::create_rse()` with `type = "jxn"` does all of this for you, but here is how you can do it yourself using the files from project `SRP009615`.
+
+```{r "jxn_files"}
+## Locate and download the 3 exon-exon junction files
+jxn_files <- recount3::locate_url(
+    project = "SRP009615",
+    project_home = "data_sources/sra",
+    type = "jxn"
+)
+jxn_files <- vapply(jxn_files, recount3::file_retrieve, character(1))
+
+## The first lines of the MM file
+readLines(jxn_files[grep("\\.MM\\.gz$", jxn_files)], n = 5)
+
+## Read the 3 files
+jxn_counts <- Matrix::readMM(jxn_files[grep("\\.MM\\.gz$", jxn_files)])
+jxn_info <- read.delim(jxn_files[grep("\\.RR\\.gz$", jxn_files)])
+jxn_samples <- read.delim(jxn_files[grep("\\.ID\\.gz$", jxn_files)])
+
+## The MM rows are the RR junctions and the MM columns are the ID samples
+stopifnot(nrow(jxn_counts) == nrow(jxn_info))
+stopifnot(ncol(jxn_counts) == nrow(jxn_samples))
+rownames(jxn_counts) <- with(
+    jxn_info,
+    paste0(chromosome, ":", start, "-", end, ":", strand)
+)
+colnames(jxn_counts) <- jxn_samples$rail_id
+
+## Read the sample metadata, and put the samples in the same order as it
+metadata_files <- recount3::locate_url(
+    project = "SRP009615",
+    project_home = "data_sources/sra",
+    type = "metadata"
+)
+jxn_metadata <- recount3::read_metadata(recount3::file_retrieve(
+    metadata_files[grep("recount_project", metadata_files)]
+))
+jxn_counts <- jxn_counts[, match(jxn_metadata$rail_id, jxn_samples$rail_id)]
+colnames(jxn_counts) <- jxn_metadata$external_id
+
+## The result is the same as the one from create_rse()
+rse_jxn_SRP009615 <- recount3::create_rse_manual(
+    project = "SRP009615",
+    project_home = "data_sources/sra",
+    type = "jxn"
+)
+## (create_rse() combines several metadata files, so its samples can be in a
+## different order)
+stopifnot(identical(rownames(jxn_counts), rownames(rse_jxn_SRP009615)))
+stopifnot(all(
+    jxn_counts[, colnames(rse_jxn_SRP009615)] ==
+        SummarizedExperiment::assay(rse_jxn_SRP009615)
+))
+jxn_counts[1:3, 1:3]
+```
+
 ## Project-level metadata files
 
 Every project from the original `recount3` release has up to 5 different sample metadata tables. These are:
