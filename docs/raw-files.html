@@ -252,11 +252,11 @@ div.csl-indent {
 <li>rat (<code>rat</code>), pig (<code>pig</code>), and rabbit (<code>rabbit</code>): <code>sra</code> projects.</li>
 </ul>
 <p>You can find the data sources for each organism at <code>&lt;recount3_url&gt;</code>/<code>&lt;organism&gt;</code>/homes_index or with <code>recount3::project_homes()</code>.</p>
-<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="raw-files.html#cb45-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;recount3&quot;</span>)</span>
-<span id="cb45-2"><a href="raw-files.html#cb45-2" tabindex="-1"></a><span class="fu">lapply</span>(</span>
-<span id="cb45-3"><a href="raw-files.html#cb45-3" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">&quot;human&quot;</span> <span class="ot">=</span> <span class="st">&quot;human&quot;</span>, <span class="st">&quot;mouse&quot;</span> <span class="ot">=</span> <span class="st">&quot;mouse&quot;</span>, <span class="st">&quot;rat&quot;</span> <span class="ot">=</span> <span class="st">&quot;rat&quot;</span>, <span class="st">&quot;pig&quot;</span> <span class="ot">=</span> <span class="st">&quot;pig&quot;</span>, <span class="st">&quot;rabbit&quot;</span> <span class="ot">=</span> <span class="st">&quot;rabbit&quot;</span>),</span>
-<span id="cb45-4"><a href="raw-files.html#cb45-4" tabindex="-1"></a>    project_homes</span>
-<span id="cb45-5"><a href="raw-files.html#cb45-5" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="raw-files.html#cb65-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;recount3&quot;</span>)</span>
+<span id="cb65-2"><a href="raw-files.html#cb65-2" tabindex="-1"></a><span class="fu">lapply</span>(</span>
+<span id="cb65-3"><a href="raw-files.html#cb65-3" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">&quot;human&quot;</span> <span class="ot">=</span> <span class="st">&quot;human&quot;</span>, <span class="st">&quot;mouse&quot;</span> <span class="ot">=</span> <span class="st">&quot;mouse&quot;</span>, <span class="st">&quot;rat&quot;</span> <span class="ot">=</span> <span class="st">&quot;rat&quot;</span>, <span class="st">&quot;pig&quot;</span> <span class="ot">=</span> <span class="st">&quot;pig&quot;</span>, <span class="st">&quot;rabbit&quot;</span> <span class="ot">=</span> <span class="st">&quot;rabbit&quot;</span>),</span>
+<span id="cb65-4"><a href="raw-files.html#cb65-4" tabindex="-1"></a>    project_homes</span>
+<span id="cb65-5"><a href="raw-files.html#cb65-5" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>## $human
 ## [1] &quot;data_sources/sra&quot;        &quot;data_sources/gtex&quot;      
 ## [3] &quot;data_sources/tcga&quot;       &quot;data_sources/ANSWER_ALS&quot;
@@ -588,7 +588,206 @@ div.csl-indent {
 <li>ERCC: <code>ERCC</code></li>
 <li>SIRV: <code>SIRV</code></li>
 </ul>
-<p>The ERCC and SIRV annotations are for the <a href="https://www.nist.gov/programs-projects/external-rna-controls-consortium">ERCC</a> (92 sequences) and <a href="https://www.lexogen.com/sirvs/">SIRV</a> (69 sequences) spike-in controls, which are available for all organisms.</p>
+<p>The ERCC and SIRV annotations are for the <a href="https://www.nist.gov/programs-projects/external-rna-controls-consortium">ERCC</a> (92 sequences) and <a href="https://www.lexogen.com/sirvs/">SIRV</a> (7 sequences with 69 transcripts) spike-in controls, which are available for all organisms.</p>
+<p>On the R package, you can use <code>recount3::annotation_info()</code> to obtain more details about each annotation, including the URLs of its files and a link to its documentation, which explains the columns of the annotation files.</p>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="raw-files.html#cb67-1" tabindex="-1"></a><span class="do">## Source, version, reference genome, and documentation of each annotation</span></span>
+<span id="cb67-2"><a href="raw-files.html#cb67-2" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb67-3"><a href="raw-files.html#cb67-3" tabindex="-1"></a>    recount3<span class="sc">::</span><span class="fu">annotation_info</span>()[, <span class="fu">c</span>(</span>
+<span id="cb67-4"><a href="raw-files.html#cb67-4" tabindex="-1"></a>        <span class="st">&quot;organism&quot;</span>,</span>
+<span id="cb67-5"><a href="raw-files.html#cb67-5" tabindex="-1"></a>        <span class="st">&quot;annotation&quot;</span>,</span>
+<span id="cb67-6"><a href="raw-files.html#cb67-6" tabindex="-1"></a>        <span class="st">&quot;annotation_ext&quot;</span>,</span>
+<span id="cb67-7"><a href="raw-files.html#cb67-7" tabindex="-1"></a>        <span class="st">&quot;source&quot;</span>,</span>
+<span id="cb67-8"><a href="raw-files.html#cb67-8" tabindex="-1"></a>        <span class="st">&quot;version&quot;</span>,</span>
+<span id="cb67-9"><a href="raw-files.html#cb67-9" tabindex="-1"></a>        <span class="st">&quot;genome&quot;</span>,</span>
+<span id="cb67-10"><a href="raw-files.html#cb67-10" tabindex="-1"></a>        <span class="st">&quot;documentation&quot;</span></span>
+<span id="cb67-11"><a href="raw-files.html#cb67-11" tabindex="-1"></a>    )]</span>
+<span id="cb67-12"><a href="raw-files.html#cb67-12" tabindex="-1"></a>)</span></code></pre></div>
+<table>
+<colgroup>
+<col width="3%" />
+<col width="5%" />
+<col width="6%" />
+<col width="9%" />
+<col width="24%" />
+<col width="3%" />
+<col width="46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">organism</th>
+<th align="left">annotation</th>
+<th align="left">annotation_ext</th>
+<th align="left">source</th>
+<th align="left">version</th>
+<th align="left">genome</th>
+<th align="left">documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">human</td>
+<td align="left">gencode_v26</td>
+<td align="left">G026</td>
+<td align="left">GENCODE</td>
+<td align="left">26 (Ensembl 88)</td>
+<td align="left">hg38</td>
+<td align="left"><a href="https://www.gencodegenes.org/pages/data_format.html" class="uri">https://www.gencodegenes.org/pages/data_format.html</a></td>
+</tr>
+<tr class="even">
+<td align="left">human</td>
+<td align="left">gencode_v29</td>
+<td align="left">G029</td>
+<td align="left">GENCODE</td>
+<td align="left">29 (Ensembl 94)</td>
+<td align="left">hg38</td>
+<td align="left"><a href="https://www.gencodegenes.org/pages/data_format.html" class="uri">https://www.gencodegenes.org/pages/data_format.html</a></td>
+</tr>
+<tr class="odd">
+<td align="left">human</td>
+<td align="left">fantom6_cat</td>
+<td align="left">F006</td>
+<td align="left">FANTOM6 CAT</td>
+<td align="left">FANTOM6</td>
+<td align="left">hg38</td>
+<td align="left"><a href="https://doi.org/10.1101/gr.254656.119" class="uri">https://doi.org/10.1101/gr.254656.119</a></td>
+</tr>
+<tr class="even">
+<td align="left">human</td>
+<td align="left">refseq</td>
+<td align="left">R109</td>
+<td align="left">RefSeq</td>
+<td align="left">annotation release 109</td>
+<td align="left">hg38</td>
+<td align="left"><a href="https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/file-formats/annotation-files/about-ncbi-gff3/" class="uri">https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/file-formats/annotation-files/about-ncbi-gff3/</a></td>
+</tr>
+<tr class="odd">
+<td align="left">human</td>
+<td align="left">ercc</td>
+<td align="left">ERCC</td>
+<td align="left">ERCC spike-in controls</td>
+<td align="left">92 sequences</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.nist.gov/programs-projects/external-rna-controls-consortium" class="uri">https://www.nist.gov/programs-projects/external-rna-controls-consortium</a></td>
+</tr>
+<tr class="even">
+<td align="left">human</td>
+<td align="left">sirv</td>
+<td align="left">SIRV</td>
+<td align="left">SIRV spike-in controls</td>
+<td align="left">7 sequences with 69 transcripts</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.lexogen.com/sirvs/" class="uri">https://www.lexogen.com/sirvs/</a></td>
+</tr>
+<tr class="odd">
+<td align="left">mouse</td>
+<td align="left">gencode_v23</td>
+<td align="left">M023</td>
+<td align="left">GENCODE</td>
+<td align="left">M23 (Ensembl 98)</td>
+<td align="left">mm10</td>
+<td align="left"><a href="https://www.gencodegenes.org/pages/data_format.html" class="uri">https://www.gencodegenes.org/pages/data_format.html</a></td>
+</tr>
+<tr class="even">
+<td align="left">mouse</td>
+<td align="left">ercc</td>
+<td align="left">ERCC</td>
+<td align="left">ERCC spike-in controls</td>
+<td align="left">92 sequences</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.nist.gov/programs-projects/external-rna-controls-consortium" class="uri">https://www.nist.gov/programs-projects/external-rna-controls-consortium</a></td>
+</tr>
+<tr class="odd">
+<td align="left">mouse</td>
+<td align="left">sirv</td>
+<td align="left">SIRV</td>
+<td align="left">SIRV spike-in controls</td>
+<td align="left">7 sequences with 69 transcripts</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.lexogen.com/sirvs/" class="uri">https://www.lexogen.com/sirvs/</a></td>
+</tr>
+<tr class="even">
+<td align="left">rat</td>
+<td align="left">ensembl</td>
+<td align="left">M105</td>
+<td align="left">Ensembl</td>
+<td align="left">105</td>
+<td align="left">rn7</td>
+<td align="left"><a href="https://www.ensembl.org/info/website/upload/gff.html" class="uri">https://www.ensembl.org/info/website/upload/gff.html</a></td>
+</tr>
+<tr class="odd">
+<td align="left">rat</td>
+<td align="left">ercc</td>
+<td align="left">ERCC</td>
+<td align="left">ERCC spike-in controls</td>
+<td align="left">92 sequences</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.nist.gov/programs-projects/external-rna-controls-consortium" class="uri">https://www.nist.gov/programs-projects/external-rna-controls-consortium</a></td>
+</tr>
+<tr class="even">
+<td align="left">rat</td>
+<td align="left">sirv</td>
+<td align="left">SIRV</td>
+<td align="left">SIRV spike-in controls</td>
+<td align="left">7 sequences with 69 transcripts</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.lexogen.com/sirvs/" class="uri">https://www.lexogen.com/sirvs/</a></td>
+</tr>
+<tr class="odd">
+<td align="left">pig</td>
+<td align="left">ensembl</td>
+<td align="left">MP11</td>
+<td align="left">Ensembl</td>
+<td align="left">111</td>
+<td align="left">susScr11</td>
+<td align="left"><a href="https://www.ensembl.org/info/website/upload/gff.html" class="uri">https://www.ensembl.org/info/website/upload/gff.html</a></td>
+</tr>
+<tr class="even">
+<td align="left">pig</td>
+<td align="left">ercc</td>
+<td align="left">ERCC</td>
+<td align="left">ERCC spike-in controls</td>
+<td align="left">92 sequences</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.nist.gov/programs-projects/external-rna-controls-consortium" class="uri">https://www.nist.gov/programs-projects/external-rna-controls-consortium</a></td>
+</tr>
+<tr class="odd">
+<td align="left">pig</td>
+<td align="left">sirv</td>
+<td align="left">SIRV</td>
+<td align="left">SIRV spike-in controls</td>
+<td align="left">7 sequences with 69 transcripts</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.lexogen.com/sirvs/" class="uri">https://www.lexogen.com/sirvs/</a></td>
+</tr>
+<tr class="even">
+<td align="left">rabbit</td>
+<td align="left">ensembl</td>
+<td align="left">MR20</td>
+<td align="left">Ensembl</td>
+<td align="left">gene build from May 2019 (the same in Ensembl 105 to 111)</td>
+<td align="left">oryCun2</td>
+<td align="left"><a href="https://www.ensembl.org/info/website/upload/gff.html" class="uri">https://www.ensembl.org/info/website/upload/gff.html</a></td>
+</tr>
+<tr class="odd">
+<td align="left">rabbit</td>
+<td align="left">ercc</td>
+<td align="left">ERCC</td>
+<td align="left">ERCC spike-in controls</td>
+<td align="left">92 sequences</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.nist.gov/programs-projects/external-rna-controls-consortium" class="uri">https://www.nist.gov/programs-projects/external-rna-controls-consortium</a></td>
+</tr>
+<tr class="even">
+<td align="left">rabbit</td>
+<td align="left">sirv</td>
+<td align="left">SIRV</td>
+<td align="left">SIRV spike-in controls</td>
+<td align="left">7 sequences with 69 transcripts</td>
+<td align="left">NA</td>
+<td align="left"><a href="https://www.lexogen.com/sirvs/" class="uri">https://www.lexogen.com/sirvs/</a></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div id="project-level-count-files" class="section level2 hasAnchor" number="6.3">
 <h2><span class="header-section-number">6.3</span> Project-level count files<a href="raw-files.html#project-level-count-files" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -599,55 +798,55 @@ div.csl-indent {
 <li>3 exon-exon junction files: the sparse count matrix data in Matrix Market (MM) format, the small list of sample identifiers (IDs), and the exon-exon junctions coordinate information (RR file)</li>
 </ul>
 <p>All these files can be located with <code>recount3::locate_url()</code>. The following R code creates a table with links to the files for the default annotation for each organism. Note that you can replace the annotation file extension (like <code>G026</code>) for the corresponding one for annotation annotation shown in the previous section (or use <code>recount3::annotation_ext()</code> to see available options).</p>
-<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="raw-files.html#cb47-1" tabindex="-1"></a><span class="do">## Obtain all available projects</span></span>
-<span id="cb47-2"><a href="raw-files.html#cb47-2" tabindex="-1"></a>projects <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(</span>
-<span id="cb47-3"><a href="raw-files.html#cb47-3" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">&quot;human&quot;</span>, <span class="st">&quot;mouse&quot;</span>, <span class="st">&quot;rat&quot;</span>, <span class="st">&quot;pig&quot;</span>, <span class="st">&quot;rabbit&quot;</span>),</span>
-<span id="cb47-4"><a href="raw-files.html#cb47-4" tabindex="-1"></a>    recount3<span class="sc">::</span>available_projects</span>
-<span id="cb47-5"><a href="raw-files.html#cb47-5" tabindex="-1"></a>))</span>
-<span id="cb47-6"><a href="raw-files.html#cb47-6" tabindex="-1"></a></span>
-<span id="cb47-7"><a href="raw-files.html#cb47-7" tabindex="-1"></a><span class="do">## Locate the project raw files at the gene level using the default annotation</span></span>
-<span id="cb47-8"><a href="raw-files.html#cb47-8" tabindex="-1"></a>projects<span class="sc">$</span>gene <span class="ot">&lt;-</span> <span class="fu">apply</span>(projects, <span class="dv">1</span>, <span class="cf">function</span>(x)</span>
-<span id="cb47-9"><a href="raw-files.html#cb47-9" tabindex="-1"></a>    <span class="fu">locate_url</span>(</span>
-<span id="cb47-10"><a href="raw-files.html#cb47-10" tabindex="-1"></a>        <span class="at">project =</span> x[<span class="st">&quot;project&quot;</span>],</span>
-<span id="cb47-11"><a href="raw-files.html#cb47-11" tabindex="-1"></a>        <span class="at">project_home =</span> x[<span class="st">&quot;project_home&quot;</span>],</span>
-<span id="cb47-12"><a href="raw-files.html#cb47-12" tabindex="-1"></a>        <span class="at">type =</span> <span class="st">&quot;gene&quot;</span>,</span>
-<span id="cb47-13"><a href="raw-files.html#cb47-13" tabindex="-1"></a>        <span class="at">organism =</span> x[<span class="st">&quot;organism&quot;</span>],</span>
-<span id="cb47-14"><a href="raw-files.html#cb47-14" tabindex="-1"></a>        <span class="at">annotation =</span> <span class="fu">annotation_options</span>(x[<span class="st">&quot;organism&quot;</span>])[<span class="dv">1</span>] <span class="co"># Use default annotation</span></span>
-<span id="cb47-15"><a href="raw-files.html#cb47-15" tabindex="-1"></a>    ))</span>
-<span id="cb47-16"><a href="raw-files.html#cb47-16" tabindex="-1"></a></span>
-<span id="cb47-17"><a href="raw-files.html#cb47-17" tabindex="-1"></a><span class="do">## Locate the project raw files at the exon level using the default annotation</span></span>
-<span id="cb47-18"><a href="raw-files.html#cb47-18" tabindex="-1"></a>projects<span class="sc">$</span>exon <span class="ot">&lt;-</span> <span class="fu">apply</span>(projects, <span class="dv">1</span>, <span class="cf">function</span>(x)</span>
-<span id="cb47-19"><a href="raw-files.html#cb47-19" tabindex="-1"></a>    <span class="fu">locate_url</span>(</span>
-<span id="cb47-20"><a href="raw-files.html#cb47-20" tabindex="-1"></a>        <span class="at">project =</span> x[<span class="st">&quot;project&quot;</span>],</span>
-<span id="cb47-21"><a href="raw-files.html#cb47-21" tabindex="-1"></a>        <span class="at">project_home =</span> x[<span class="st">&quot;project_home&quot;</span>],</span>
-<span id="cb47-22"><a href="raw-files.html#cb47-22" tabindex="-1"></a>        <span class="at">type =</span> <span class="st">&quot;exon&quot;</span>,</span>
-<span id="cb47-23"><a href="raw-files.html#cb47-23" tabindex="-1"></a>        <span class="at">organism =</span> x[<span class="st">&quot;organism&quot;</span>],</span>
-<span id="cb47-24"><a href="raw-files.html#cb47-24" tabindex="-1"></a>        <span class="at">annotation =</span> <span class="fu">annotation_options</span>(x[<span class="st">&quot;organism&quot;</span>])[<span class="dv">1</span>] <span class="co"># Use default annotation</span></span>
-<span id="cb47-25"><a href="raw-files.html#cb47-25" tabindex="-1"></a>    ))</span>
-<span id="cb47-26"><a href="raw-files.html#cb47-26" tabindex="-1"></a></span>
-<span id="cb47-27"><a href="raw-files.html#cb47-27" tabindex="-1"></a><span class="do">## Locate the project raw exon-exon junction files</span></span>
-<span id="cb47-28"><a href="raw-files.html#cb47-28" tabindex="-1"></a>projects <span class="ot">&lt;-</span></span>
-<span id="cb47-29"><a href="raw-files.html#cb47-29" tabindex="-1"></a>    <span class="fu">cbind</span>(projects, <span class="fu">do.call</span>(rbind, <span class="fu">apply</span>(projects, <span class="dv">1</span>, <span class="cf">function</span>(x) {</span>
-<span id="cb47-30"><a href="raw-files.html#cb47-30" tabindex="-1"></a>        x <span class="ot">&lt;-</span></span>
-<span id="cb47-31"><a href="raw-files.html#cb47-31" tabindex="-1"></a>            <span class="fu">locate_url</span>(</span>
-<span id="cb47-32"><a href="raw-files.html#cb47-32" tabindex="-1"></a>                <span class="at">project =</span> x[<span class="st">&quot;project&quot;</span>],</span>
-<span id="cb47-33"><a href="raw-files.html#cb47-33" tabindex="-1"></a>                <span class="at">project_home =</span> x[<span class="st">&quot;project_home&quot;</span>],</span>
-<span id="cb47-34"><a href="raw-files.html#cb47-34" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;jxn&quot;</span>,</span>
-<span id="cb47-35"><a href="raw-files.html#cb47-35" tabindex="-1"></a>                <span class="at">organism =</span> x[<span class="st">&quot;organism&quot;</span>]</span>
-<span id="cb47-36"><a href="raw-files.html#cb47-36" tabindex="-1"></a>            )</span>
-<span id="cb47-37"><a href="raw-files.html#cb47-37" tabindex="-1"></a>        res <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">t</span>(x))</span>
-<span id="cb47-38"><a href="raw-files.html#cb47-38" tabindex="-1"></a>        <span class="fu">colnames</span>(res) <span class="ot">&lt;-</span></span>
-<span id="cb47-39"><a href="raw-files.html#cb47-39" tabindex="-1"></a>            <span class="fu">paste0</span>(<span class="st">&quot;jxn_&quot;</span>, <span class="fu">gsub</span>(<span class="st">&quot;^.*</span><span class="sc">\\</span><span class="st">.&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">gsub</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">.gz&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">colnames</span>(res))))</span>
-<span id="cb47-40"><a href="raw-files.html#cb47-40" tabindex="-1"></a>        <span class="fu">return</span>(res)</span>
-<span id="cb47-41"><a href="raw-files.html#cb47-41" tabindex="-1"></a>    })))</span>
-<span id="cb47-42"><a href="raw-files.html#cb47-42" tabindex="-1"></a><span class="fu">rownames</span>(projects) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb47-43"><a href="raw-files.html#cb47-43" tabindex="-1"></a></span>
-<span id="cb47-44"><a href="raw-files.html#cb47-44" tabindex="-1"></a><span class="do">## Dimensions of the table</span></span>
-<span id="cb47-45"><a href="raw-files.html#cb47-45" tabindex="-1"></a><span class="fu">dim</span>(projects)</span>
-<span id="cb47-46"><a href="raw-files.html#cb47-46" tabindex="-1"></a><span class="co"># [1] 19004    11</span></span>
-<span id="cb47-47"><a href="raw-files.html#cb47-47" tabindex="-1"></a></span>
-<span id="cb47-48"><a href="raw-files.html#cb47-48" tabindex="-1"></a><span class="do">## Export</span></span>
-<span id="cb47-49"><a href="raw-files.html#cb47-49" tabindex="-1"></a><span class="fu">write.csv</span>(projects, <span class="at">file =</span> <span class="st">&quot;recount3_raw_project_files_with_default_annotation.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="raw-files.html#cb68-1" tabindex="-1"></a><span class="do">## Obtain all available projects</span></span>
+<span id="cb68-2"><a href="raw-files.html#cb68-2" tabindex="-1"></a>projects <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(</span>
+<span id="cb68-3"><a href="raw-files.html#cb68-3" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">&quot;human&quot;</span>, <span class="st">&quot;mouse&quot;</span>, <span class="st">&quot;rat&quot;</span>, <span class="st">&quot;pig&quot;</span>, <span class="st">&quot;rabbit&quot;</span>),</span>
+<span id="cb68-4"><a href="raw-files.html#cb68-4" tabindex="-1"></a>    recount3<span class="sc">::</span>available_projects</span>
+<span id="cb68-5"><a href="raw-files.html#cb68-5" tabindex="-1"></a>))</span>
+<span id="cb68-6"><a href="raw-files.html#cb68-6" tabindex="-1"></a></span>
+<span id="cb68-7"><a href="raw-files.html#cb68-7" tabindex="-1"></a><span class="do">## Locate the project raw files at the gene level using the default annotation</span></span>
+<span id="cb68-8"><a href="raw-files.html#cb68-8" tabindex="-1"></a>projects<span class="sc">$</span>gene <span class="ot">&lt;-</span> <span class="fu">apply</span>(projects, <span class="dv">1</span>, <span class="cf">function</span>(x)</span>
+<span id="cb68-9"><a href="raw-files.html#cb68-9" tabindex="-1"></a>    <span class="fu">locate_url</span>(</span>
+<span id="cb68-10"><a href="raw-files.html#cb68-10" tabindex="-1"></a>        <span class="at">project =</span> x[<span class="st">&quot;project&quot;</span>],</span>
+<span id="cb68-11"><a href="raw-files.html#cb68-11" tabindex="-1"></a>        <span class="at">project_home =</span> x[<span class="st">&quot;project_home&quot;</span>],</span>
+<span id="cb68-12"><a href="raw-files.html#cb68-12" tabindex="-1"></a>        <span class="at">type =</span> <span class="st">&quot;gene&quot;</span>,</span>
+<span id="cb68-13"><a href="raw-files.html#cb68-13" tabindex="-1"></a>        <span class="at">organism =</span> x[<span class="st">&quot;organism&quot;</span>],</span>
+<span id="cb68-14"><a href="raw-files.html#cb68-14" tabindex="-1"></a>        <span class="at">annotation =</span> <span class="fu">annotation_options</span>(x[<span class="st">&quot;organism&quot;</span>])[<span class="dv">1</span>] <span class="co"># Use default annotation</span></span>
+<span id="cb68-15"><a href="raw-files.html#cb68-15" tabindex="-1"></a>    ))</span>
+<span id="cb68-16"><a href="raw-files.html#cb68-16" tabindex="-1"></a></span>
+<span id="cb68-17"><a href="raw-files.html#cb68-17" tabindex="-1"></a><span class="do">## Locate the project raw files at the exon level using the default annotation</span></span>
+<span id="cb68-18"><a href="raw-files.html#cb68-18" tabindex="-1"></a>projects<span class="sc">$</span>exon <span class="ot">&lt;-</span> <span class="fu">apply</span>(projects, <span class="dv">1</span>, <span class="cf">function</span>(x)</span>
+<span id="cb68-19"><a href="raw-files.html#cb68-19" tabindex="-1"></a>    <span class="fu">locate_url</span>(</span>
+<span id="cb68-20"><a href="raw-files.html#cb68-20" tabindex="-1"></a>        <span class="at">project =</span> x[<span class="st">&quot;project&quot;</span>],</span>
+<span id="cb68-21"><a href="raw-files.html#cb68-21" tabindex="-1"></a>        <span class="at">project_home =</span> x[<span class="st">&quot;project_home&quot;</span>],</span>
+<span id="cb68-22"><a href="raw-files.html#cb68-22" tabindex="-1"></a>        <span class="at">type =</span> <span class="st">&quot;exon&quot;</span>,</span>
+<span id="cb68-23"><a href="raw-files.html#cb68-23" tabindex="-1"></a>        <span class="at">organism =</span> x[<span class="st">&quot;organism&quot;</span>],</span>
+<span id="cb68-24"><a href="raw-files.html#cb68-24" tabindex="-1"></a>        <span class="at">annotation =</span> <span class="fu">annotation_options</span>(x[<span class="st">&quot;organism&quot;</span>])[<span class="dv">1</span>] <span class="co"># Use default annotation</span></span>
+<span id="cb68-25"><a href="raw-files.html#cb68-25" tabindex="-1"></a>    ))</span>
+<span id="cb68-26"><a href="raw-files.html#cb68-26" tabindex="-1"></a></span>
+<span id="cb68-27"><a href="raw-files.html#cb68-27" tabindex="-1"></a><span class="do">## Locate the project raw exon-exon junction files</span></span>
+<span id="cb68-28"><a href="raw-files.html#cb68-28" tabindex="-1"></a>projects <span class="ot">&lt;-</span></span>
+<span id="cb68-29"><a href="raw-files.html#cb68-29" tabindex="-1"></a>    <span class="fu">cbind</span>(projects, <span class="fu">do.call</span>(rbind, <span class="fu">apply</span>(projects, <span class="dv">1</span>, <span class="cf">function</span>(x) {</span>
+<span id="cb68-30"><a href="raw-files.html#cb68-30" tabindex="-1"></a>        x <span class="ot">&lt;-</span></span>
+<span id="cb68-31"><a href="raw-files.html#cb68-31" tabindex="-1"></a>            <span class="fu">locate_url</span>(</span>
+<span id="cb68-32"><a href="raw-files.html#cb68-32" tabindex="-1"></a>                <span class="at">project =</span> x[<span class="st">&quot;project&quot;</span>],</span>
+<span id="cb68-33"><a href="raw-files.html#cb68-33" tabindex="-1"></a>                <span class="at">project_home =</span> x[<span class="st">&quot;project_home&quot;</span>],</span>
+<span id="cb68-34"><a href="raw-files.html#cb68-34" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;jxn&quot;</span>,</span>
+<span id="cb68-35"><a href="raw-files.html#cb68-35" tabindex="-1"></a>                <span class="at">organism =</span> x[<span class="st">&quot;organism&quot;</span>]</span>
+<span id="cb68-36"><a href="raw-files.html#cb68-36" tabindex="-1"></a>            )</span>
+<span id="cb68-37"><a href="raw-files.html#cb68-37" tabindex="-1"></a>        res <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">t</span>(x))</span>
+<span id="cb68-38"><a href="raw-files.html#cb68-38" tabindex="-1"></a>        <span class="fu">colnames</span>(res) <span class="ot">&lt;-</span></span>
+<span id="cb68-39"><a href="raw-files.html#cb68-39" tabindex="-1"></a>            <span class="fu">paste0</span>(<span class="st">&quot;jxn_&quot;</span>, <span class="fu">gsub</span>(<span class="st">&quot;^.*</span><span class="sc">\\</span><span class="st">.&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">gsub</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">.gz&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">colnames</span>(res))))</span>
+<span id="cb68-40"><a href="raw-files.html#cb68-40" tabindex="-1"></a>        <span class="fu">return</span>(res)</span>
+<span id="cb68-41"><a href="raw-files.html#cb68-41" tabindex="-1"></a>    })))</span>
+<span id="cb68-42"><a href="raw-files.html#cb68-42" tabindex="-1"></a><span class="fu">rownames</span>(projects) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb68-43"><a href="raw-files.html#cb68-43" tabindex="-1"></a></span>
+<span id="cb68-44"><a href="raw-files.html#cb68-44" tabindex="-1"></a><span class="do">## Dimensions of the table</span></span>
+<span id="cb68-45"><a href="raw-files.html#cb68-45" tabindex="-1"></a><span class="fu">dim</span>(projects)</span>
+<span id="cb68-46"><a href="raw-files.html#cb68-46" tabindex="-1"></a><span class="co"># [1] 19004    11</span></span>
+<span id="cb68-47"><a href="raw-files.html#cb68-47" tabindex="-1"></a></span>
+<span id="cb68-48"><a href="raw-files.html#cb68-48" tabindex="-1"></a><span class="do">## Export</span></span>
+<span id="cb68-49"><a href="raw-files.html#cb68-49" tabindex="-1"></a><span class="fu">write.csv</span>(projects, <span class="at">file =</span> <span class="st">&quot;recount3_raw_project_files_with_default_annotation.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <p>As a teaser, here you can see the first 20 rows of this long table. Or you can download the CSV file to your computer from <a href="https://github.com/LieberInstitute/recount3-docs/blob/master/docs/recount3_raw_project_files_with_default_annotation.csv">GitHub</a>.</p>
 <table style="width:99%;">
 <caption>(#tab:project_raw_files_table)First 20 raw project files</caption>
@@ -961,45 +1160,45 @@ div.csl-indent {
 </ul>
 <p>Projects that were added after the original <code>recount3</code> release, such as those from the newer data sources and organisms, only have the <code>project_meta</code>, <code>recount_project</code>, and <code>recount_qc</code> tables.</p>
 <p>You can use the following R code to obtain the links to all these raw metadata files or use <code>recount3::locate_url()</code>.</p>
-<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="raw-files.html#cb48-1" tabindex="-1"></a><span class="do">## Obtain all the metadata files</span></span>
-<span id="cb48-2"><a href="raw-files.html#cb48-2" tabindex="-1"></a>metadata_files <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">apply</span>(projects, <span class="dv">1</span>, <span class="cf">function</span>(x) {</span>
-<span id="cb48-3"><a href="raw-files.html#cb48-3" tabindex="-1"></a>    x <span class="ot">&lt;-</span></span>
-<span id="cb48-4"><a href="raw-files.html#cb48-4" tabindex="-1"></a>        <span class="fu">locate_url</span>(</span>
-<span id="cb48-5"><a href="raw-files.html#cb48-5" tabindex="-1"></a>            <span class="at">project =</span> x[[<span class="st">&quot;project&quot;</span>]],</span>
-<span id="cb48-6"><a href="raw-files.html#cb48-6" tabindex="-1"></a>            <span class="at">project_home =</span> x[[<span class="st">&quot;project_home&quot;</span>]],</span>
-<span id="cb48-7"><a href="raw-files.html#cb48-7" tabindex="-1"></a>            <span class="at">type =</span> <span class="st">&quot;metadata&quot;</span>,</span>
-<span id="cb48-8"><a href="raw-files.html#cb48-8" tabindex="-1"></a>            <span class="at">organism =</span> x[[<span class="st">&quot;organism&quot;</span>]]</span>
-<span id="cb48-9"><a href="raw-files.html#cb48-9" tabindex="-1"></a>        )</span>
-<span id="cb48-10"><a href="raw-files.html#cb48-10" tabindex="-1"></a>    res <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">t</span>(x))</span>
-<span id="cb48-11"><a href="raw-files.html#cb48-11" tabindex="-1"></a>    <span class="fu">colnames</span>(res) <span class="ot">&lt;-</span></span>
-<span id="cb48-12"><a href="raw-files.html#cb48-12" tabindex="-1"></a>        <span class="fu">gsub</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">..*&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">gsub</span>(<span class="st">&quot;^[a-zA-Z_]+</span><span class="sc">\\</span><span class="st">.&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">colnames</span>(res)))</span>
-<span id="cb48-13"><a href="raw-files.html#cb48-13" tabindex="-1"></a>    </span>
-<span id="cb48-14"><a href="raw-files.html#cb48-14" tabindex="-1"></a>    <span class="fu">colnames</span>(res)[<span class="fu">colnames</span>(res) <span class="sc">%in%</span> <span class="fu">unique</span>(projects<span class="sc">$</span>file_source)] <span class="ot">&lt;-</span></span>
-<span id="cb48-15"><a href="raw-files.html#cb48-15" tabindex="-1"></a>        <span class="st">&quot;project_meta&quot;</span></span>
-<span id="cb48-16"><a href="raw-files.html#cb48-16" tabindex="-1"></a>    <span class="fu">return</span>(res)</span>
-<span id="cb48-17"><a href="raw-files.html#cb48-17" tabindex="-1"></a>}))</span>
-<span id="cb48-18"><a href="raw-files.html#cb48-18" tabindex="-1"></a><span class="fu">dim</span>(metadata_files)</span>
-<span id="cb48-19"><a href="raw-files.html#cb48-19" tabindex="-1"></a><span class="co"># [1] 19004     5</span></span>
-<span id="cb48-20"><a href="raw-files.html#cb48-20" tabindex="-1"></a></span>
-<span id="cb48-21"><a href="raw-files.html#cb48-21" tabindex="-1"></a><span class="do">## Projects from the original recount3 release, which is what IDIES hosts</span></span>
-<span id="cb48-22"><a href="raw-files.html#cb48-22" tabindex="-1"></a>original <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;human&quot;</span>, <span class="st">&quot;mouse&quot;</span>), <span class="cf">function</span>(x) {</span>
-<span id="cb48-23"><a href="raw-files.html#cb48-23" tabindex="-1"></a>    recount3<span class="sc">::</span><span class="fu">available_projects</span>(</span>
-<span id="cb48-24"><a href="raw-files.html#cb48-24" tabindex="-1"></a>        x,</span>
-<span id="cb48-25"><a href="raw-files.html#cb48-25" tabindex="-1"></a>        <span class="at">recount3_url =</span> <span class="st">&quot;https://data.idies.jhu.edu/recount3/data/&quot;</span></span>
-<span id="cb48-26"><a href="raw-files.html#cb48-26" tabindex="-1"></a>    )</span>
-<span id="cb48-27"><a href="raw-files.html#cb48-27" tabindex="-1"></a>}))</span>
-<span id="cb48-28"><a href="raw-files.html#cb48-28" tabindex="-1"></a>in_original <span class="ot">&lt;-</span> <span class="fu">paste</span>(projects<span class="sc">$</span>organism, projects<span class="sc">$</span>project_home, projects<span class="sc">$</span>project) <span class="sc">%in%</span></span>
-<span id="cb48-29"><a href="raw-files.html#cb48-29" tabindex="-1"></a>    <span class="fu">paste</span>(original<span class="sc">$</span>organism, original<span class="sc">$</span>project_home, original<span class="sc">$</span>project)</span>
-<span id="cb48-30"><a href="raw-files.html#cb48-30" tabindex="-1"></a></span>
-<span id="cb48-31"><a href="raw-files.html#cb48-31" tabindex="-1"></a><span class="do">## Projects added after the original release only have 3 metadata tables</span></span>
-<span id="cb48-32"><a href="raw-files.html#cb48-32" tabindex="-1"></a>metadata_files<span class="sc">$</span>recount_seq_qc[<span class="sc">!</span>in_original] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb48-33"><a href="raw-files.html#cb48-33" tabindex="-1"></a>metadata_files<span class="sc">$</span>recount_pred[<span class="sc">!</span>in_original] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb48-34"><a href="raw-files.html#cb48-34" tabindex="-1"></a></span>
-<span id="cb48-35"><a href="raw-files.html#cb48-35" tabindex="-1"></a><span class="do">## GTEx and TCGA don&#39;t have the recount_pred table</span></span>
-<span id="cb48-36"><a href="raw-files.html#cb48-36" tabindex="-1"></a>metadata_files<span class="sc">$</span>recount_pred[projects<span class="sc">$</span>file_source <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;gtex&quot;</span>, <span class="st">&quot;tcga&quot;</span>)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb48-37"><a href="raw-files.html#cb48-37" tabindex="-1"></a></span>
-<span id="cb48-38"><a href="raw-files.html#cb48-38" tabindex="-1"></a><span class="do">## Export</span></span>
-<span id="cb48-39"><a href="raw-files.html#cb48-39" tabindex="-1"></a><span class="fu">write.csv</span>(metadata_files, <span class="at">file =</span> <span class="st">&quot;recount3_metadata_files.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="raw-files.html#cb69-1" tabindex="-1"></a><span class="do">## Obtain all the metadata files</span></span>
+<span id="cb69-2"><a href="raw-files.html#cb69-2" tabindex="-1"></a>metadata_files <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">apply</span>(projects, <span class="dv">1</span>, <span class="cf">function</span>(x) {</span>
+<span id="cb69-3"><a href="raw-files.html#cb69-3" tabindex="-1"></a>    x <span class="ot">&lt;-</span></span>
+<span id="cb69-4"><a href="raw-files.html#cb69-4" tabindex="-1"></a>        <span class="fu">locate_url</span>(</span>
+<span id="cb69-5"><a href="raw-files.html#cb69-5" tabindex="-1"></a>            <span class="at">project =</span> x[[<span class="st">&quot;project&quot;</span>]],</span>
+<span id="cb69-6"><a href="raw-files.html#cb69-6" tabindex="-1"></a>            <span class="at">project_home =</span> x[[<span class="st">&quot;project_home&quot;</span>]],</span>
+<span id="cb69-7"><a href="raw-files.html#cb69-7" tabindex="-1"></a>            <span class="at">type =</span> <span class="st">&quot;metadata&quot;</span>,</span>
+<span id="cb69-8"><a href="raw-files.html#cb69-8" tabindex="-1"></a>            <span class="at">organism =</span> x[[<span class="st">&quot;organism&quot;</span>]]</span>
+<span id="cb69-9"><a href="raw-files.html#cb69-9" tabindex="-1"></a>        )</span>
+<span id="cb69-10"><a href="raw-files.html#cb69-10" tabindex="-1"></a>    res <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">t</span>(x))</span>
+<span id="cb69-11"><a href="raw-files.html#cb69-11" tabindex="-1"></a>    <span class="fu">colnames</span>(res) <span class="ot">&lt;-</span></span>
+<span id="cb69-12"><a href="raw-files.html#cb69-12" tabindex="-1"></a>        <span class="fu">gsub</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">..*&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">gsub</span>(<span class="st">&quot;^[a-zA-Z_]+</span><span class="sc">\\</span><span class="st">.&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">colnames</span>(res)))</span>
+<span id="cb69-13"><a href="raw-files.html#cb69-13" tabindex="-1"></a>    </span>
+<span id="cb69-14"><a href="raw-files.html#cb69-14" tabindex="-1"></a>    <span class="fu">colnames</span>(res)[<span class="fu">colnames</span>(res) <span class="sc">%in%</span> <span class="fu">unique</span>(projects<span class="sc">$</span>file_source)] <span class="ot">&lt;-</span></span>
+<span id="cb69-15"><a href="raw-files.html#cb69-15" tabindex="-1"></a>        <span class="st">&quot;project_meta&quot;</span></span>
+<span id="cb69-16"><a href="raw-files.html#cb69-16" tabindex="-1"></a>    <span class="fu">return</span>(res)</span>
+<span id="cb69-17"><a href="raw-files.html#cb69-17" tabindex="-1"></a>}))</span>
+<span id="cb69-18"><a href="raw-files.html#cb69-18" tabindex="-1"></a><span class="fu">dim</span>(metadata_files)</span>
+<span id="cb69-19"><a href="raw-files.html#cb69-19" tabindex="-1"></a><span class="co"># [1] 19004     5</span></span>
+<span id="cb69-20"><a href="raw-files.html#cb69-20" tabindex="-1"></a></span>
+<span id="cb69-21"><a href="raw-files.html#cb69-21" tabindex="-1"></a><span class="do">## Projects from the original recount3 release, which is what IDIES hosts</span></span>
+<span id="cb69-22"><a href="raw-files.html#cb69-22" tabindex="-1"></a>original <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;human&quot;</span>, <span class="st">&quot;mouse&quot;</span>), <span class="cf">function</span>(x) {</span>
+<span id="cb69-23"><a href="raw-files.html#cb69-23" tabindex="-1"></a>    recount3<span class="sc">::</span><span class="fu">available_projects</span>(</span>
+<span id="cb69-24"><a href="raw-files.html#cb69-24" tabindex="-1"></a>        x,</span>
+<span id="cb69-25"><a href="raw-files.html#cb69-25" tabindex="-1"></a>        <span class="at">recount3_url =</span> <span class="st">&quot;https://data.idies.jhu.edu/recount3/data/&quot;</span></span>
+<span id="cb69-26"><a href="raw-files.html#cb69-26" tabindex="-1"></a>    )</span>
+<span id="cb69-27"><a href="raw-files.html#cb69-27" tabindex="-1"></a>}))</span>
+<span id="cb69-28"><a href="raw-files.html#cb69-28" tabindex="-1"></a>in_original <span class="ot">&lt;-</span> <span class="fu">paste</span>(projects<span class="sc">$</span>organism, projects<span class="sc">$</span>project_home, projects<span class="sc">$</span>project) <span class="sc">%in%</span></span>
+<span id="cb69-29"><a href="raw-files.html#cb69-29" tabindex="-1"></a>    <span class="fu">paste</span>(original<span class="sc">$</span>organism, original<span class="sc">$</span>project_home, original<span class="sc">$</span>project)</span>
+<span id="cb69-30"><a href="raw-files.html#cb69-30" tabindex="-1"></a></span>
+<span id="cb69-31"><a href="raw-files.html#cb69-31" tabindex="-1"></a><span class="do">## Projects added after the original release only have 3 metadata tables</span></span>
+<span id="cb69-32"><a href="raw-files.html#cb69-32" tabindex="-1"></a>metadata_files<span class="sc">$</span>recount_seq_qc[<span class="sc">!</span>in_original] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb69-33"><a href="raw-files.html#cb69-33" tabindex="-1"></a>metadata_files<span class="sc">$</span>recount_pred[<span class="sc">!</span>in_original] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb69-34"><a href="raw-files.html#cb69-34" tabindex="-1"></a></span>
+<span id="cb69-35"><a href="raw-files.html#cb69-35" tabindex="-1"></a><span class="do">## GTEx and TCGA don&#39;t have the recount_pred table</span></span>
+<span id="cb69-36"><a href="raw-files.html#cb69-36" tabindex="-1"></a>metadata_files<span class="sc">$</span>recount_pred[projects<span class="sc">$</span>file_source <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;gtex&quot;</span>, <span class="st">&quot;tcga&quot;</span>)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb69-37"><a href="raw-files.html#cb69-37" tabindex="-1"></a></span>
+<span id="cb69-38"><a href="raw-files.html#cb69-38" tabindex="-1"></a><span class="do">## Export</span></span>
+<span id="cb69-39"><a href="raw-files.html#cb69-39" tabindex="-1"></a><span class="fu">write.csv</span>(metadata_files, <span class="at">file =</span> <span class="st">&quot;recount3_metadata_files.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <p>As a teaser, here you can see the first 6 rows of this long table. Or you can download the CSV file to your computer from <a href="https://github.com/LieberInstitute/recount3-docs/blob/master/docs/recount3_metadata_files.csv">GitHub</a>. If you want to, you can combine it with the project raw files table from the previous section.</p>
 <pre><code>##                                                                                           project_meta
 ## 1 http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/65/SRP107565/sra.sra.SRP107565.MD.gz
@@ -1042,23 +1241,23 @@ div.csl-indent {
 <div id="sample-level-bigwig-files" class="section level2 hasAnchor" number="6.5">
 <h2><span class="header-section-number">6.5</span> Sample-level BigWig files<a href="raw-files.html#sample-level-bigwig-files" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Each sample in recount3 has bigWig file publicly available and whose URL can be obtained using <code>recount3::locate_url()</code>. Below we show the URL for one such sample.</p>
-<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="raw-files.html#cb50-1" tabindex="-1"></a><span class="fu">locate_url</span>(</span>
-<span id="cb50-2"><a href="raw-files.html#cb50-2" tabindex="-1"></a>    <span class="st">&quot;SRP009615&quot;</span>,</span>
-<span id="cb50-3"><a href="raw-files.html#cb50-3" tabindex="-1"></a>    <span class="st">&quot;data_sources/sra&quot;</span>,</span>
-<span id="cb50-4"><a href="raw-files.html#cb50-4" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;bw&quot;</span>,</span>
-<span id="cb50-5"><a href="raw-files.html#cb50-5" tabindex="-1"></a>    <span class="at">sample =</span> <span class="st">&quot;SRR387777&quot;</span></span>
-<span id="cb50-6"><a href="raw-files.html#cb50-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="raw-files.html#cb71-1" tabindex="-1"></a><span class="fu">locate_url</span>(</span>
+<span id="cb71-2"><a href="raw-files.html#cb71-2" tabindex="-1"></a>    <span class="st">&quot;SRP009615&quot;</span>,</span>
+<span id="cb71-3"><a href="raw-files.html#cb71-3" tabindex="-1"></a>    <span class="st">&quot;data_sources/sra&quot;</span>,</span>
+<span id="cb71-4"><a href="raw-files.html#cb71-4" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;bw&quot;</span>,</span>
+<span id="cb71-5"><a href="raw-files.html#cb71-5" tabindex="-1"></a>    <span class="at">sample =</span> <span class="st">&quot;SRR387777&quot;</span></span>
+<span id="cb71-6"><a href="raw-files.html#cb71-6" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##                                                                                    sra.base_sums.SRP009615_SRR387777.ALL.bw 
 ## &quot;http://duffel.rail.bio/recount3/human/data_sources/sra/base_sums/15/SRP009615/77/sra.base_sums.SRP009615_SRR387777.ALL.bw&quot;</code></pre>
 <p>The URL structure is:</p>
 <p><code>&lt;recount3_url&gt;</code>/<code>&lt;organism&gt;</code>/data_sources/<code>&lt;data_source&gt;</code>/base_sums/<code>&lt;last 2 project letters or digits&gt;</code>/<code>&lt;project&gt;</code>/<code>&lt;last 2 sample letters or digits&gt;</code>/<code>&lt;data_source&gt;</code>.base_sums.<code>&lt;project&gt;</code>_<code>&lt;sample&gt;</code>.ALL.bw</p>
 <p>The data sources added after the original <code>recount3</code> release (<code>ANSWER_ALS</code>, <code>TARGET_ALS</code>, <code>ega</code>, and <code>LIBD</code> for human) as well as the rat, pig, and rabbit data have one directory per sample. For example:</p>
-<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="raw-files.html#cb52-1" tabindex="-1"></a><span class="fu">locate_url</span>(</span>
-<span id="cb52-2"><a href="raw-files.html#cb52-2" tabindex="-1"></a>    <span class="st">&quot;BSP1_DLPFC&quot;</span>,</span>
-<span id="cb52-3"><a href="raw-files.html#cb52-3" tabindex="-1"></a>    <span class="st">&quot;data_sources/LIBD&quot;</span>,</span>
-<span id="cb52-4"><a href="raw-files.html#cb52-4" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;bw&quot;</span>,</span>
-<span id="cb52-5"><a href="raw-files.html#cb52-5" tabindex="-1"></a>    <span class="at">sample =</span> <span class="st">&quot;R3500&quot;</span></span>
-<span id="cb52-6"><a href="raw-files.html#cb52-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="raw-files.html#cb73-1" tabindex="-1"></a><span class="fu">locate_url</span>(</span>
+<span id="cb73-2"><a href="raw-files.html#cb73-2" tabindex="-1"></a>    <span class="st">&quot;BSP1_DLPFC&quot;</span>,</span>
+<span id="cb73-3"><a href="raw-files.html#cb73-3" tabindex="-1"></a>    <span class="st">&quot;data_sources/LIBD&quot;</span>,</span>
+<span id="cb73-4"><a href="raw-files.html#cb73-4" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;bw&quot;</span>,</span>
+<span id="cb73-5"><a href="raw-files.html#cb73-5" tabindex="-1"></a>    <span class="at">sample =</span> <span class="st">&quot;R3500&quot;</span></span>
+<span id="cb73-6"><a href="raw-files.html#cb73-6" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##                                                                                            LIBD.base_sums.BSP1_DLPFC_R3500.ALL.bw 
 ## &quot;http://duffel.rail.bio/recount3/human/data_sources/LIBD/base_sums/FC/BSP1_DLPFC/00/R3500/LIBD.base_sums.BSP1_DLPFC_R3500.ALL.bw&quot;</code></pre>
 <p>For these, the URL structure is:</p>

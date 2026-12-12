@@ -257,19 +257,19 @@ div.csl-indent {
 <p>If you have identified a <strong>study</strong> of interest and want to access the gene level expression data, use <code>create_rse()</code> as shown below. <code>create_rse()</code> has arguments that will allow you to specify the <strong>annotation</strong> of interest for the given organism, and whether you want to download <strong>gene</strong>, <strong>exon</strong> or <strong>exon-exon junction</strong> expression data.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="bioconductor.html#cb7-1" tabindex="-1"></a><span class="do">## Find all available human projects</span></span>
 <span id="cb7-2"><a href="bioconductor.html#cb7-2" tabindex="-1"></a>human_projects <span class="ot">&lt;-</span> <span class="fu">available_projects</span>()</span></code></pre></div>
-<pre><code>## ℹ 2026-12-12 17:59:22 caching file sra.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:26 caching file sra.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/sra.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:23 caching file gtex.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:27 caching file gtex.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/gtex/metadata/gtex.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:23 caching file tcga.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:28 caching file tcga.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/tcga/metadata/tcga.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:24 caching file ANSWER_ALS.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:29 caching file ANSWER_ALS.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/ANSWER_ALS/metadata/ANSWER_ALS.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:25 caching file TARGET_ALS.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:30 caching file TARGET_ALS.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/TARGET_ALS/metadata/TARGET_ALS.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:26 caching file ega.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:31 caching file ega.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/ega/metadata/ega.recount_project.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:27 caching file LIBD.recount_project.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:32 caching file LIBD.recount_project.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/LIBD/metadata/LIBD.recount_project.MD.gz&#39;</code></pre>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="bioconductor.html#cb15-1" tabindex="-1"></a><span class="do">## Find the project you are interested in,</span></span>
 <span id="cb15-2"><a href="bioconductor.html#cb15-2" tabindex="-1"></a><span class="do">## here we use SRP009615 as an example</span></span>
@@ -280,31 +280,32 @@ div.csl-indent {
 <span id="cb15-7"><a href="bioconductor.html#cb15-7" tabindex="-1"></a></span>
 <span id="cb15-8"><a href="bioconductor.html#cb15-8" tabindex="-1"></a><span class="do">## Create a RangedSummarizedExperiment (RSE) object at the gene level</span></span>
 <span id="cb15-9"><a href="bioconductor.html#cb15-9" tabindex="-1"></a>rse_gene_SRP009615 <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info)</span></code></pre></div>
-<pre><code>## ℹ 2026-12-12 17:59:32 downloading and reading the metadata.
-## ℹ 2026-12-12 17:59:33 caching file sra.sra.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:37 downloading and reading the metadata.
+## ℹ 2026-12-12 19:27:38 caching file sra.sra.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.sra.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:33 caching file sra.recount_project.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:39 caching file sra.recount_project.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_project.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:34 caching file sra.recount_qc.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:40 caching file sra.recount_qc.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_qc.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:35 caching file sra.recount_seq_qc.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:41 caching file sra.recount_seq_qc.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_seq_qc.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:36 caching file sra.recount_pred.SRP009615.MD.gz.
+<pre><code>## ℹ 2026-12-12 19:27:42 caching file sra.recount_pred.SRP009615.MD.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_pred.SRP009615.MD.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:37 downloading and reading the feature information.
-## ℹ 2026-12-12 17:59:37 caching file human.gene_sums.G026.gtf.gz.
+<pre><code>## ℹ 2026-12-12 19:27:43 downloading and reading the feature information.
+## ℹ 2026-12-12 19:27:43 caching file human.gene_sums.G026.gtf.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G026.gtf.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:38 downloading and reading the counts: 12 samples across
+<pre><code>## ℹ 2026-12-12 19:27:45 downloading and reading the counts: 12 samples across
 ##   63856 features.
-## ℹ 2026-12-12 17:59:38 caching file sra.gene_sums.SRP009615.G026.gz.
+## ℹ 2026-12-12 19:27:46 caching file sra.gene_sums.SRP009615.G026.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/gene_sums/15/SRP009615/sra.gene_sums.SRP009615.G026.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-12 17:59:39 constructing the &lt;RangedSummarizedExperiment&gt; (`rse`)
+<pre><code>## ℹ 2026-12-12 19:27:46 constructing the &lt;RangedSummarizedExperiment&gt; (`rse`)
 ##   object.</code></pre>
 <div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="bioconductor.html#cb24-1" tabindex="-1"></a><span class="do">## Explore that RSE object</span></span>
 <span id="cb24-2"><a href="bioconductor.html#cb24-2" tabindex="-1"></a>rse_gene_SRP009615</span></code></pre></div>
 <pre><code>## class: RangedSummarizedExperiment 
 ## dim: 63856 12 
-## metadata(8): time_created recount3_version ... annotation recount3_url
+## metadata(9): time_created recount3_version ... recount3_url
+##   annotation_info
 ## assays(1): raw_counts
 ## rownames(63856): ENSG00000278704.1 ENSG00000277400.1 ...
 ##   ENSG00000182484.15_PAR_Y ENSG00000227159.8_PAR_Y
@@ -312,20 +313,48 @@ div.csl-indent {
 ## colnames(12): SRR387777 SRR387778 ... SRR389077 SRR389078
 ## colData names(175): rail_id external_id ...
 ##   recount_pred.curated.cell_line BigWigURL</code></pre>
+<p>The RSE object includes information about the reference genome and the annotation that were used. Its <code>seqinfo()</code> has the length of each chromosome or contig, which ones are circular (like <code>chrM</code>), and the UCSC name of the reference genome. For gene and exon RSE objects, <code>metadata()$annotation_info</code> describes the annotation, including a link to its documentation, which explains the columns of <code>rowRanges()</code> such as the <code>tag</code> column from GENCODE.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="bioconductor.html#cb26-1" tabindex="-1"></a><span class="do">## Information about the chromosomes and contigs</span></span>
+<span id="cb26-2"><a href="bioconductor.html#cb26-2" tabindex="-1"></a><span class="fu">seqinfo</span>(rse_gene_SRP009615)</span></code></pre></div>
+<pre><code>## Seqinfo object with 374 sequences (1 circular) from hg38 genome:
+##   seqnames   seqnames seqlengths isCircular genome
+##   1        GL000009.2     201709      FALSE   hg38
+##   2        GL000194.1     191469      FALSE   hg38
+##   3        GL000195.1     182896      FALSE   hg38
+##   4        GL000205.2     185591      FALSE   hg38
+##   5        GL000209.2     177381      FALSE   hg38
+##   ...             ...        ...        ...    ...
+##   370            chr8  145138636      FALSE   hg38
+##   371            chr9  138394717      FALSE   hg38
+##   372            chrM      16569       TRUE   hg38
+##   373            chrX  156040895      FALSE   hg38
+##   374            chrY   57227415      FALSE   hg38</code></pre>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="bioconductor.html#cb28-1" tabindex="-1"></a><span class="do">## Information about the annotation used</span></span>
+<span id="cb28-2"><a href="bioconductor.html#cb28-2" tabindex="-1"></a><span class="fu">str</span>(<span class="fu">metadata</span>(rse_gene_SRP009615)<span class="sc">$</span>annotation_info)</span></code></pre></div>
+<pre><code>## &#39;data.frame&#39;:    1 obs. of  9 variables:
+##  $ organism      : chr &quot;human&quot;
+##  $ annotation    : chr &quot;gencode_v26&quot;
+##  $ annotation_ext: chr &quot;G026&quot;
+##  $ source        : chr &quot;GENCODE&quot;
+##  $ version       : chr &quot;26 (Ensembl 88)&quot;
+##  $ genome        : chr &quot;hg38&quot;
+##  $ documentation : chr &quot;https://www.gencodegenes.org/pages/data_format.html&quot;
+##  $ gene_gtf      : chr &quot;http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G026.gtf.gz&quot;
+##  $ exon_gtf      : chr &quot;http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.G026.gtf.gz&quot;</code></pre>
 <p>You can also interactively choose your study of interest</p>
-<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="bioconductor.html#cb26-1" tabindex="-1"></a><span class="do">## Note that you can interactively explore the available projects</span></span>
-<span id="cb26-2"><a href="bioconductor.html#cb26-2" tabindex="-1"></a>proj_info_interactive <span class="ot">&lt;-</span> interactiveDisplayBase<span class="sc">::</span><span class="fu">display</span>(human_projects)</span>
-<span id="cb26-3"><a href="bioconductor.html#cb26-3" tabindex="-1"></a></span>
-<span id="cb26-4"><a href="bioconductor.html#cb26-4" tabindex="-1"></a><span class="do">## Select a single row, then hit &quot;send&quot;. The following code checks this.</span></span>
-<span id="cb26-5"><a href="bioconductor.html#cb26-5" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(proj_info_interactive) <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb26-6"><a href="bioconductor.html#cb26-6" tabindex="-1"></a></span>
-<span id="cb26-7"><a href="bioconductor.html#cb26-7" tabindex="-1"></a><span class="do">## Then create the RSE object</span></span>
-<span id="cb26-8"><a href="bioconductor.html#cb26-8" tabindex="-1"></a>rse_gene_interactive <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info_interactive)</span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="bioconductor.html#cb30-1" tabindex="-1"></a><span class="do">## Note that you can interactively explore the available projects</span></span>
+<span id="cb30-2"><a href="bioconductor.html#cb30-2" tabindex="-1"></a>proj_info_interactive <span class="ot">&lt;-</span> interactiveDisplayBase<span class="sc">::</span><span class="fu">display</span>(human_projects)</span>
+<span id="cb30-3"><a href="bioconductor.html#cb30-3" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="bioconductor.html#cb30-4" tabindex="-1"></a><span class="do">## Select a single row, then hit &quot;send&quot;. The following code checks this.</span></span>
+<span id="cb30-5"><a href="bioconductor.html#cb30-5" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(proj_info_interactive) <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb30-6"><a href="bioconductor.html#cb30-6" tabindex="-1"></a></span>
+<span id="cb30-7"><a href="bioconductor.html#cb30-7" tabindex="-1"></a><span class="do">## Then create the RSE object</span></span>
+<span id="cb30-8"><a href="bioconductor.html#cb30-8" tabindex="-1"></a>rse_gene_interactive <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info_interactive)</span></code></pre></div>
 <p>Once you have a RSE file, you can use <code>transform_counts()</code> to transform the raw coverage counts.</p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="bioconductor.html#cb27-1" tabindex="-1"></a><span class="do">## Once you have your RSE object, you can transform the raw coverage</span></span>
-<span id="cb27-2"><a href="bioconductor.html#cb27-2" tabindex="-1"></a><span class="do">## base-pair coverage counts using transform_counts().</span></span>
-<span id="cb27-3"><a href="bioconductor.html#cb27-3" tabindex="-1"></a><span class="do">## For RPKM, TPM or read outputs, check the details in transform_counts().</span></span>
-<span id="cb27-4"><a href="bioconductor.html#cb27-4" tabindex="-1"></a><span class="fu">assay</span>(rse_gene_SRP009615, <span class="st">&quot;counts&quot;</span>) <span class="ot">&lt;-</span> <span class="fu">transform_counts</span>(rse_gene_SRP009615)</span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="bioconductor.html#cb31-1" tabindex="-1"></a><span class="do">## Once you have your RSE object, you can transform the raw coverage</span></span>
+<span id="cb31-2"><a href="bioconductor.html#cb31-2" tabindex="-1"></a><span class="do">## base-pair coverage counts using transform_counts().</span></span>
+<span id="cb31-3"><a href="bioconductor.html#cb31-3" tabindex="-1"></a><span class="do">## For RPKM, TPM or read outputs, check the details in transform_counts().</span></span>
+<span id="cb31-4"><a href="bioconductor.html#cb31-4" tabindex="-1"></a><span class="fu">assay</span>(rse_gene_SRP009615, <span class="st">&quot;counts&quot;</span>) <span class="ot">&lt;-</span> <span class="fu">transform_counts</span>(rse_gene_SRP009615)</span></code></pre></div>
 <p>Now you are ready to continue with downstream analysis software.</p>
 <p><em><a href="https://bioconductor.org/packages/3.24/recount3">recount3</a></em> also supports accessing the BigWig raw coverage files as well as specific study or collection sample <strong>metadata</strong>. Please continue to the <a href="https://bioconductor.org/packages/recount3">users guide</a> for more detailed information.</p>
 </div>
@@ -333,7 +362,7 @@ div.csl-indent {
 <h2><span class="header-section-number">5.2</span> snapcount<a href="bioconductor.html#snapcount" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><em>The following information is taken from the <a href="https://bioconductor.org/packages/snapcount"><code>snapcount</code></a> documentation. As stated in the documentation, <code>snapcount</code> provides access to data from the <code>recount2</code> project, but it can also be used with the data from the <code>recount3</code> project.</em></p>
 <p>To get started, we need to load the <em><a href="https://bioconductor.org/packages/3.24/snapcount">snapcount</a></em> package into our R session. This will load all the required dependencies.</p>
-<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="bioconductor.html#cb28-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;snapcount&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="bioconductor.html#cb32-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;snapcount&quot;</span>)</span></code></pre></div>
 <p>snapcount makes it easy to query the <a href="http://snaptron.cs.jhu.edu/">Snaptron web services</a>, with results presented as <em><a href="https://bioconductor.org/packages/3.24/RangedSummarizedExperiment">RangedSummarizedExperiment</a></em> objects.
 You can query measurements for <strong>genes</strong>, <strong>exons</strong>, <strong>splice junctions</strong> and <strong>coverage vectors</strong> from the RNA-seq samples indexed in Snaptron.
 Samples are organized into compilations (e.g. <code>srav2</code>) that altogether contain the same studies and summaries in the <em><a href="https://bioconductor.org/packages/3.24/recount">recount</a></em> resource. Queries can be filtered to narrow the focus to particular genes or genomic intervals, to events with certain prevalence, to events that do or don’t appear in gene annotation, or to samples with particular metadata.</p>
@@ -355,80 +384,135 @@ Raw coverage counts are returned as the <em>counts</em> assay in the RSE Full sa
 For splice junctions, both annotated and novel junctions are queried at the same time unless one is explicitly filtered.</p>
 <p>Metadata columns will vary by compilation (e.g. TCGA vs. GTEx).
 Please be cautious with metadata. We strive to make it as complete and usable as possible, but it can still be incomplete, incorrect or inconsistently formatted (e.g. “age” in the <code>srav2</code> compilation).</p>
-<p><em>Note: the Snaptron server at <a href="https://snaptron.cs.jhu.edu" class="uri">https://snaptron.cs.jhu.edu</a> was not available when this book was last built, so the examples in this section that need it were not run.</em></p>
 <p>Start by querying for all junctions within the region of gene CD99:</p>
-<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="bioconductor.html#cb29-1" tabindex="-1"></a><span class="do">##Query coverage for gene, exon, and annotated junctions across all</span></span>
-<span id="cb29-2"><a href="bioconductor.html#cb29-2" tabindex="-1"></a><span class="co">#in the region of the CD99 gene</span></span>
-<span id="cb29-3"><a href="bioconductor.html#cb29-3" tabindex="-1"></a><span class="co">#from GTEx v6 sample compilation</span></span>
-<span id="cb29-4"><a href="bioconductor.html#cb29-4" tabindex="-1"></a><span class="co">#CD99 is chosen for its size</span></span>
-<span id="cb29-5"><a href="bioconductor.html#cb29-5" tabindex="-1"></a>sb <span class="ot">&lt;-</span> <span class="fu">QueryBuilder</span>(<span class="at">compilation=</span><span class="st">&quot;gtex&quot;</span>, <span class="at">regions=</span><span class="st">&quot;CD99&quot;</span>)</span>
-<span id="cb29-6"><a href="bioconductor.html#cb29-6" tabindex="-1"></a>cd99.gene <span class="ot">&lt;-</span> <span class="fu">query_gene</span>(sb)</span>
-<span id="cb29-7"><a href="bioconductor.html#cb29-7" tabindex="-1"></a><span class="fu">dim</span>(cd99.gene)</span>
-<span id="cb29-8"><a href="bioconductor.html#cb29-8" tabindex="-1"></a><span class="fu">head</span>(cd99.gene)</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="bioconductor.html#cb33-1" tabindex="-1"></a><span class="do">##Query coverage for gene, exon, and annotated junctions across all</span></span>
+<span id="cb33-2"><a href="bioconductor.html#cb33-2" tabindex="-1"></a><span class="co">#in the region of the CD99 gene</span></span>
+<span id="cb33-3"><a href="bioconductor.html#cb33-3" tabindex="-1"></a><span class="co">#from GTEx v6 sample compilation</span></span>
+<span id="cb33-4"><a href="bioconductor.html#cb33-4" tabindex="-1"></a><span class="co">#CD99 is chosen for its size</span></span>
+<span id="cb33-5"><a href="bioconductor.html#cb33-5" tabindex="-1"></a>sb <span class="ot">&lt;-</span> <span class="fu">QueryBuilder</span>(<span class="at">compilation=</span><span class="st">&quot;gtex&quot;</span>, <span class="at">regions=</span><span class="st">&quot;CD99&quot;</span>)</span>
+<span id="cb33-6"><a href="bioconductor.html#cb33-6" tabindex="-1"></a>cd99.gene <span class="ot">&lt;-</span> <span class="fu">query_gene</span>(sb)</span>
+<span id="cb33-7"><a href="bioconductor.html#cb33-7" tabindex="-1"></a><span class="fu">dim</span>(cd99.gene)</span></code></pre></div>
+<pre><code>## [1]    1 9662</code></pre>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="bioconductor.html#cb35-1" tabindex="-1"></a><span class="fu">head</span>(cd99.gene)</span></code></pre></div>
+<pre><code>## class: RangedSummarizedExperiment 
+## dim: 1 9662 
+## metadata(1): uri
+## assays(1): counts
+## rownames(1): 23
+## rowData names(12): DataSource:Type snaptron_id ... coverage_median
+##   compilation_id
+## colnames(9662): rail_50099 rail_50100 ... rail_59759 rail_59760
+## colData names(322): rail_id Run ... junction_coverage
+##   junction_avg_coverage</code></pre>
 <p>Now query for junctions:</p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="bioconductor.html#cb30-1" tabindex="-1"></a><span class="do">##Query all exon-exon splice junctions within the region of gene CD99</span></span>
-<span id="cb30-2"><a href="bioconductor.html#cb30-2" tabindex="-1"></a>cd99.jx.all <span class="ot">&lt;-</span> <span class="fu">query_jx</span>(sb)</span>
-<span id="cb30-3"><a href="bioconductor.html#cb30-3" tabindex="-1"></a><span class="fu">dim</span>(cd99.jx.all)</span>
-<span id="cb30-4"><a href="bioconductor.html#cb30-4" tabindex="-1"></a>cd99.jx.all</span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="bioconductor.html#cb37-1" tabindex="-1"></a><span class="do">##Query all exon-exon splice junctions within the region of gene CD99</span></span>
+<span id="cb37-2"><a href="bioconductor.html#cb37-2" tabindex="-1"></a>cd99.jx.all <span class="ot">&lt;-</span> <span class="fu">query_jx</span>(sb)</span>
+<span id="cb37-3"><a href="bioconductor.html#cb37-3" tabindex="-1"></a><span class="fu">dim</span>(cd99.jx.all)</span></code></pre></div>
+<pre><code>## [1] 3485 9662</code></pre>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="bioconductor.html#cb39-1" tabindex="-1"></a>cd99.jx.all</span></code></pre></div>
+<pre><code>## class: RangedSummarizedExperiment 
+## dim: 3485 9662 
+## metadata(1): uri
+## assays(1): counts
+## rownames(3485): 28340058 28340273 ... 28352407 28352408
+## rowData names(12): DataSource:Type snaptron_id ... coverage_median
+##   source_dataset_id
+## colnames(9662): rail_50099 rail_50100 ... rail_59759 rail_59760
+## colData names(322): rail_id Run ... junction_coverage
+##   junction_avg_coverage</code></pre>
 <p>Now query for junctions and filter by sample type: Brain:</p>
-<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="bioconductor.html#cb31-1" tabindex="-1"></a><span class="co">#now subfilter by sample tissue</span></span>
-<span id="cb31-2"><a href="bioconductor.html#cb31-2" tabindex="-1"></a><span class="co">#GTEx samples that are labeled with tissue type &quot;Brain&quot;</span></span>
-<span id="cb31-3"><a href="bioconductor.html#cb31-3" tabindex="-1"></a>sb <span class="ot">&lt;-</span> <span class="fu">set_column_filters</span>(sb, SMTS <span class="sc">==</span> <span class="st">&quot;Brain&quot;</span>)</span>
-<span id="cb31-4"><a href="bioconductor.html#cb31-4" tabindex="-1"></a>cd99.jx.all <span class="ot">&lt;-</span> <span class="fu">query_jx</span>(sb)</span>
-<span id="cb31-5"><a href="bioconductor.html#cb31-5" tabindex="-1"></a><span class="fu">dim</span>(cd99.jx.all)</span>
-<span id="cb31-6"><a href="bioconductor.html#cb31-6" tabindex="-1"></a><span class="fu">head</span>(cd99.jx.all)</span></code></pre></div>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="bioconductor.html#cb41-1" tabindex="-1"></a><span class="co">#now subfilter by sample tissue</span></span>
+<span id="cb41-2"><a href="bioconductor.html#cb41-2" tabindex="-1"></a><span class="co">#GTEx samples that are labeled with tissue type &quot;Brain&quot;</span></span>
+<span id="cb41-3"><a href="bioconductor.html#cb41-3" tabindex="-1"></a>sb <span class="ot">&lt;-</span> <span class="fu">set_column_filters</span>(sb, SMTS <span class="sc">==</span> <span class="st">&quot;Brain&quot;</span>)</span>
+<span id="cb41-4"><a href="bioconductor.html#cb41-4" tabindex="-1"></a>cd99.jx.all <span class="ot">&lt;-</span> <span class="fu">query_jx</span>(sb)</span>
+<span id="cb41-5"><a href="bioconductor.html#cb41-5" tabindex="-1"></a><span class="fu">dim</span>(cd99.jx.all)</span></code></pre></div>
+<pre><code>## [1]  637 1409</code></pre>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="bioconductor.html#cb43-1" tabindex="-1"></a><span class="fu">head</span>(cd99.jx.all)</span></code></pre></div>
+<pre><code>## class: RangedSummarizedExperiment 
+## dim: 6 1409 
+## metadata(1): uri
+## assays(1): counts
+## rownames(6): 28340058 28341126 ... 28341507 28341508
+## rowData names(12): DataSource:Type snaptron_id ... coverage_median
+##   source_dataset_id
+## colnames(1409): rail_50099 rail_50105 ... rail_59748 rail_59753
+## colData names(322): rail_id Run ... junction_coverage
+##   junction_avg_coverage</code></pre>
 <p>Same query/filter again but for exons:</p>
-<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="bioconductor.html#cb32-1" tabindex="-1"></a>cd99.exon <span class="ot">&lt;-</span> <span class="fu">query_exon</span>(sb)</span>
-<span id="cb32-2"><a href="bioconductor.html#cb32-2" tabindex="-1"></a><span class="fu">dim</span>(cd99.exon)</span>
-<span id="cb32-3"><a href="bioconductor.html#cb32-3" tabindex="-1"></a><span class="fu">head</span>(cd99.exon)</span></code></pre></div>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="bioconductor.html#cb45-1" tabindex="-1"></a>cd99.exon <span class="ot">&lt;-</span> <span class="fu">query_exon</span>(sb)</span>
+<span id="cb45-2"><a href="bioconductor.html#cb45-2" tabindex="-1"></a><span class="fu">dim</span>(cd99.exon)</span></code></pre></div>
+<pre><code>## [1]   32 1409</code></pre>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="bioconductor.html#cb47-1" tabindex="-1"></a><span class="fu">head</span>(cd99.exon)</span></code></pre></div>
+<pre><code>## class: RangedSummarizedExperiment 
+## dim: 6 1409 
+## metadata(1): uri
+## assays(1): counts
+## rownames(6): 691 692 ... 695 696
+## rowData names(12): DataSource:Type snaptron_id ... coverage_median
+##   compilation_id
+## colnames(1409): rail_50099 rail_50105 ... rail_59748 rail_59753
+## colData names(322): rail_id Run ... junction_coverage
+##   junction_avg_coverage</code></pre>
 <p>Now query junctions but further filter for only those which are fully annotated:</p>
-<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="bioconductor.html#cb33-1" tabindex="-1"></a><span class="do">###Only query junctions which are fully annotated---both left and</span></span>
-<span id="cb33-2"><a href="bioconductor.html#cb33-2" tabindex="-1"></a><span class="co">#right splice sites are found together in one or more of the</span></span>
-<span id="cb33-3"><a href="bioconductor.html#cb33-3" tabindex="-1"></a><span class="co">#Snaptron sourced annotations</span></span>
-<span id="cb33-4"><a href="bioconductor.html#cb33-4" tabindex="-1"></a>sb <span class="ot">&lt;-</span> <span class="fu">set_row_filters</span>(sb, annotated <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb33-5"><a href="bioconductor.html#cb33-5" tabindex="-1"></a>cd99.jx <span class="ot">&lt;-</span> <span class="fu">query_jx</span>(sb)</span>
-<span id="cb33-6"><a href="bioconductor.html#cb33-6" tabindex="-1"></a><span class="fu">dim</span>(cd99.jx)</span>
-<span id="cb33-7"><a href="bioconductor.html#cb33-7" tabindex="-1"></a><span class="fu">head</span>(cd99.jx)</span></code></pre></div>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="bioconductor.html#cb49-1" tabindex="-1"></a><span class="do">###Only query junctions which are fully annotated---both left and</span></span>
+<span id="cb49-2"><a href="bioconductor.html#cb49-2" tabindex="-1"></a><span class="co">#right splice sites are found together in one or more of the</span></span>
+<span id="cb49-3"><a href="bioconductor.html#cb49-3" tabindex="-1"></a><span class="co">#Snaptron sourced annotations</span></span>
+<span id="cb49-4"><a href="bioconductor.html#cb49-4" tabindex="-1"></a>sb <span class="ot">&lt;-</span> <span class="fu">set_row_filters</span>(sb, annotated <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb49-5"><a href="bioconductor.html#cb49-5" tabindex="-1"></a>cd99.jx <span class="ot">&lt;-</span> <span class="fu">query_jx</span>(sb)</span>
+<span id="cb49-6"><a href="bioconductor.html#cb49-6" tabindex="-1"></a><span class="fu">dim</span>(cd99.jx)</span></code></pre></div>
+<pre><code>## [1]   23 1409</code></pre>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="bioconductor.html#cb51-1" tabindex="-1"></a><span class="fu">head</span>(cd99.jx)</span></code></pre></div>
+<pre><code>## class: RangedSummarizedExperiment 
+## dim: 6 1409 
+## metadata(1): uri
+## assays(1): counts
+## rownames(6): 28350154 28350172 ... 28350658 28350686
+## rowData names(12): DataSource:Type snaptron_id ... coverage_median
+##   source_dataset_id
+## colnames(1409): rail_50099 rail_50105 ... rail_59748 rail_59753
+## colData names(322): rail_id Run ... junction_coverage
+##   junction_avg_coverage</code></pre>
 <p>Now check an example of the metadata stored in the RSE, InsertSize:</p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="bioconductor.html#cb34-1" tabindex="-1"></a><span class="do">##Metadata is stored directly in the RSE object.</span></span>
-<span id="cb34-2"><a href="bioconductor.html#cb34-2" tabindex="-1"></a><span class="co">#For example the library insert size can be retrieved</span></span>
-<span id="cb34-3"><a href="bioconductor.html#cb34-3" tabindex="-1"></a><span class="co">#across all runs  in the RSE</span></span>
-<span id="cb34-4"><a href="bioconductor.html#cb34-4" tabindex="-1"></a><span class="fu">head</span>(cd99.jx.all<span class="sc">$</span>InsertSize)</span></code></pre></div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="bioconductor.html#cb53-1" tabindex="-1"></a><span class="do">##Metadata is stored directly in the RSE object.</span></span>
+<span id="cb53-2"><a href="bioconductor.html#cb53-2" tabindex="-1"></a><span class="co">#For example the library insert size can be retrieved</span></span>
+<span id="cb53-3"><a href="bioconductor.html#cb53-3" tabindex="-1"></a><span class="co">#across all runs  in the RSE</span></span>
+<span id="cb53-4"><a href="bioconductor.html#cb53-4" tabindex="-1"></a><span class="fu">head</span>(cd99.jx.all<span class="sc">$</span>InsertSize)</span></code></pre></div>
+<pre><code>## [1] 162 302 163 150 223 150</code></pre>
 </div>
 </div>
 <div id="megadepth" class="section level2 hasAnchor" number="5.3">
 <h2><span class="header-section-number">5.3</span> megadepth<a href="bioconductor.html#megadepth" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><em>The following information is taken from the <a href="https://bioconductor.org/packages/megadepth"><code>megadepth</code></a> documentation.</em></p>
 <p>To get started, we need to load the <em><a href="https://bioconductor.org/packages/3.24/megadepth">megadepth</a></em> package into our R session. This will load all the required dependencies.</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="bioconductor.html#cb35-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;megadepth&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="bioconductor.html#cb55-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;megadepth&quot;</span>)</span></code></pre></div>
 <p>Once we have the R package loaded, we need to install the <a href="https://github.com/ChristopherWilks/megadepth">Megadepth</a> software. We can do so with <code>install_megadepth()</code>, which downloads a binary for your OS (Linux, Windows or macOS) <a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>. We can then use with an example BigWig file to compute the coverage at a set of regions.</p>
-<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="bioconductor.html#cb36-1" tabindex="-1"></a><span class="do">## Install the latest version of Megadepth</span></span>
-<span id="cb36-2"><a href="bioconductor.html#cb36-2" tabindex="-1"></a><span class="fu">install_megadepth</span>(<span class="at">force =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="bioconductor.html#cb56-1" tabindex="-1"></a><span class="do">## Install the latest version of Megadepth</span></span>
+<span id="cb56-2"><a href="bioconductor.html#cb56-2" tabindex="-1"></a><span class="fu">install_megadepth</span>(<span class="at">force =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## The latest megadepth version is 1.2.0</code></pre>
 <pre><code>## This is not an interactive session, therefore megadepth has been installed temporarily to 
-## /tmp/Rtmp0HozMG/megadepth</code></pre>
+## /tmp/RtmpKqmnvE/megadepth</code></pre>
 <p>Next, we might want to use <em><a href="https://bioconductor.org/packages/3.24/megadepth">megadepth</a></em> to quantify the coverage at a set of regions of the genome of interest to us. Here we will use two example files that are include in the package for illustration and testing purposes. One of them is a <a href="https://genome.ucsc.edu/goldenPath/help/bigWig.html">bigWig file</a> that contains the base-pair coverage information for a sample of interest and the second one is <a href="https://genome.ucsc.edu/FAQ/FAQformat.html#format1">BED file</a> which contains the genomic region coordinates of interest. So we first locate them.</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="bioconductor.html#cb39-1" tabindex="-1"></a><span class="do">## Next, we locate the example BigWig and annotation files</span></span>
-<span id="cb39-2"><a href="bioconductor.html#cb39-2" tabindex="-1"></a>example_bw <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;tests&quot;</span>, <span class="st">&quot;test.bam.all.bw&quot;</span>,</span>
-<span id="cb39-3"><a href="bioconductor.html#cb39-3" tabindex="-1"></a>    <span class="at">package =</span> <span class="st">&quot;megadepth&quot;</span>, <span class="at">mustWork =</span> <span class="cn">TRUE</span></span>
-<span id="cb39-4"><a href="bioconductor.html#cb39-4" tabindex="-1"></a>)</span>
-<span id="cb39-5"><a href="bioconductor.html#cb39-5" tabindex="-1"></a>annotation_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;tests&quot;</span>, <span class="st">&quot;testbw2.bed&quot;</span>,</span>
-<span id="cb39-6"><a href="bioconductor.html#cb39-6" tabindex="-1"></a>    <span class="at">package =</span> <span class="st">&quot;megadepth&quot;</span>, <span class="at">mustWork =</span> <span class="cn">TRUE</span></span>
-<span id="cb39-7"><a href="bioconductor.html#cb39-7" tabindex="-1"></a>)</span>
-<span id="cb39-8"><a href="bioconductor.html#cb39-8" tabindex="-1"></a></span>
-<span id="cb39-9"><a href="bioconductor.html#cb39-9" tabindex="-1"></a><span class="do">## Where are they?</span></span>
-<span id="cb39-10"><a href="bioconductor.html#cb39-10" tabindex="-1"></a>example_bw</span></code></pre></div>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="bioconductor.html#cb59-1" tabindex="-1"></a><span class="do">## Next, we locate the example BigWig and annotation files</span></span>
+<span id="cb59-2"><a href="bioconductor.html#cb59-2" tabindex="-1"></a>example_bw <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;tests&quot;</span>, <span class="st">&quot;test.bam.all.bw&quot;</span>,</span>
+<span id="cb59-3"><a href="bioconductor.html#cb59-3" tabindex="-1"></a>    <span class="at">package =</span> <span class="st">&quot;megadepth&quot;</span>, <span class="at">mustWork =</span> <span class="cn">TRUE</span></span>
+<span id="cb59-4"><a href="bioconductor.html#cb59-4" tabindex="-1"></a>)</span>
+<span id="cb59-5"><a href="bioconductor.html#cb59-5" tabindex="-1"></a>annotation_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;tests&quot;</span>, <span class="st">&quot;testbw2.bed&quot;</span>,</span>
+<span id="cb59-6"><a href="bioconductor.html#cb59-6" tabindex="-1"></a>    <span class="at">package =</span> <span class="st">&quot;megadepth&quot;</span>, <span class="at">mustWork =</span> <span class="cn">TRUE</span></span>
+<span id="cb59-7"><a href="bioconductor.html#cb59-7" tabindex="-1"></a>)</span>
+<span id="cb59-8"><a href="bioconductor.html#cb59-8" tabindex="-1"></a></span>
+<span id="cb59-9"><a href="bioconductor.html#cb59-9" tabindex="-1"></a><span class="do">## Where are they?</span></span>
+<span id="cb59-10"><a href="bioconductor.html#cb59-10" tabindex="-1"></a>example_bw</span></code></pre></div>
 <pre><code>## [1] &quot;/__w/_temp/Library/megadepth/tests/test.bam.all.bw&quot;</code></pre>
-<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="bioconductor.html#cb41-1" tabindex="-1"></a>annotation_file</span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="bioconductor.html#cb61-1" tabindex="-1"></a>annotation_file</span></code></pre></div>
 <pre><code>## [1] &quot;/__w/_temp/Library/megadepth/tests/testbw2.bed&quot;</code></pre>
 <p>Once we have located the example files we can proceed to calculating the base-pair coverage for our genomic regions of interest. There are several ways to do this with <em><a href="https://bioconductor.org/packages/3.24/megadepth">megadepth</a></em>, but here we use the user-friendly function <code>get_coverage()</code>. This function will perform a given operation <strong>op</strong> on the bigWig file for a given set of regions of interest (<em>annotation</em>). One of those operations is to compute the mean base-pair coverage for each input region. This is what we’ll do with our example bigWig file.</p>
-<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="bioconductor.html#cb43-1" tabindex="-1"></a><span class="do">## We can then use megadepth to compute the coverage</span></span>
-<span id="cb43-2"><a href="bioconductor.html#cb43-2" tabindex="-1"></a>bw_cov <span class="ot">&lt;-</span> <span class="fu">get_coverage</span>(</span>
-<span id="cb43-3"><a href="bioconductor.html#cb43-3" tabindex="-1"></a>    example_bw,</span>
-<span id="cb43-4"><a href="bioconductor.html#cb43-4" tabindex="-1"></a>    <span class="at">op =</span> <span class="st">&quot;mean&quot;</span>,</span>
-<span id="cb43-5"><a href="bioconductor.html#cb43-5" tabindex="-1"></a>    <span class="at">annotation =</span> annotation_file</span>
-<span id="cb43-6"><a href="bioconductor.html#cb43-6" tabindex="-1"></a>)</span>
-<span id="cb43-7"><a href="bioconductor.html#cb43-7" tabindex="-1"></a>bw_cov</span></code></pre></div>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="bioconductor.html#cb63-1" tabindex="-1"></a><span class="do">## We can then use megadepth to compute the coverage</span></span>
+<span id="cb63-2"><a href="bioconductor.html#cb63-2" tabindex="-1"></a>bw_cov <span class="ot">&lt;-</span> <span class="fu">get_coverage</span>(</span>
+<span id="cb63-3"><a href="bioconductor.html#cb63-3" tabindex="-1"></a>    example_bw,</span>
+<span id="cb63-4"><a href="bioconductor.html#cb63-4" tabindex="-1"></a>    <span class="at">op =</span> <span class="st">&quot;mean&quot;</span>,</span>
+<span id="cb63-5"><a href="bioconductor.html#cb63-5" tabindex="-1"></a>    <span class="at">annotation =</span> annotation_file</span>
+<span id="cb63-6"><a href="bioconductor.html#cb63-6" tabindex="-1"></a>)</span>
+<span id="cb63-7"><a href="bioconductor.html#cb63-7" tabindex="-1"></a>bw_cov</span></code></pre></div>
 <pre><code>## GRanges object with 4 ranges and 1 metadata column:
 ##         seqnames          ranges strand |     score
 ##            &lt;Rle&gt;       &lt;IRanges&gt;  &lt;Rle&gt; | &lt;numeric&gt;
