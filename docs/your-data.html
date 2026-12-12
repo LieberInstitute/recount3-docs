@@ -246,7 +246,7 @@ div.csl-indent {
 <ul>
 <li>the gene count text files for each annotation we support (organism-dependent)</li>
 <li>similarly, the exon count text files for each annotation</li>
-<li>the exon-exon junction files <a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a></li>
+<li>the exon-exon junction files <a href="#fn4" class="footnote-ref" id="fnref4"><sup>4</sup></a></li>
 <li>the five metadata files</li>
 <li>the bigWig files for each sample</li>
 </ul>
@@ -287,7 +287,7 @@ div.csl-indent {
 </div>
 <div id="collection-project-location" class="section level3 hasAnchor" number="9.2.2">
 <h3><span class="header-section-number">9.2.2</span> Collection project location<a href="your-data.html#collection-project-location" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>The second text file specifies the required information for locating the samples. While we had considered using this type of file, we don’t require it anymore. For historical purposes, this is how that file looked: <a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</sup></a></p>
+<p>The second text file specifies the required information for locating the samples. While we had considered using this type of file, we don’t require it anymore. For historical purposes, this is how that file looked: <a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a></p>
 <div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="your-data.html#cb56-1" tabindex="-1"></a><span class="fu">read.delim</span>(</span>
 <span id="cb56-2"><a href="your-data.html#cb56-2" tabindex="-1"></a>    recount3<span class="sc">::</span><span class="fu">file_retrieve</span>(</span>
 <span id="cb56-3"><a href="your-data.html#cb56-3" tabindex="-1"></a>        <span class="st">&quot;http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.recount_project.gz&quot;</span></span>
@@ -299,9 +299,9 @@ div.csl-indent {
 </div>
 <div class="footnotes">
 <hr />
-<ol start="5">
-<li id="fn5"><p>Hm… I think this will be tricky if new exon-exon junctions are found in someone’s data which are absent in recount3. This is VERY likely to happen!<a href="your-data.html#fnref5" class="footnote-back">↩︎</a></p></li>
-<li id="fn6"><p>Once we have more collections I can verify this!<a href="your-data.html#fnref6" class="footnote-back">↩︎</a></p></li>
+<ol start="4">
+<li id="fn4"><p>Hm… I think this will be tricky if new exon-exon junctions are found in someone’s data which are absent in recount3. This is VERY likely to happen!<a href="your-data.html#fnref4" class="footnote-back">↩︎</a></p></li>
+<li id="fn5"><p>Once we have more collections I can verify this!<a href="your-data.html#fnref5" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>
