@@ -18,6 +18,41 @@ In order to add your data to recount3, we will need all the [raw files](#raw-fil
 
 We will then need to organize your data into the directory structure expected by `recount3`.
 
+## Use your data with recount3 {#custom-organisms}
+
+You can also use your data with `recount3` without adding it to our resource. Once you organize your data into the [directory structure](#raw-files) expected by `recount3`, you can use the path to that directory as the `recount3_url` argument of functions like `available_projects()` and `create_rse()`.
+
+Starting with `recount3` version 1.25.15, this also works for organisms and annotations that `recount3` doesn't provide, such as Monorail output for zebrafish (see [this issue](https://github.com/LieberInstitute/recount3/issues/16)):
+
+* The organism is the name of its directory, such as `<recount3_url>/zebrafish`. It can only have letters, numbers, `_`, or `-`, since it's part of the file names.
+* The annotations are listed in the `<recount3_url>/<organism>/annotation_index` tab-delimited file. It has the columns `annotation` (the name you use in `create_rse()`) and `annotation_ext` (the code in the file names, like `G026` for GENCODE v26). Optionally, it can have the columns `source`, `version`, `genome`, and `documentation`, which `annotation_info()` shows. For example:
+
+```
+annotation	annotation_ext	source	version	genome
+ensembl	Z111	Ensembl	111	danRer11
+```
+
+* If a local directory doesn't have an `annotation_index` file, the annotations are the ones with a `<organism>/annotations/gene_sums/<organism>.gene_sums.<annotation_ext>.gtf.gz` file, and they are named after their `annotation_ext`.
+* For `human`, `mouse`, `rat`, `pig`, and `rabbit`, your annotations are added to the ones that `recount3` provides.
+
+```{r "custom_organism", eval = FALSE}
+## For example, with the output of Monorail for zebrafish at
+## /path/to/recount3/zebrafish and the gene annotation file at
+## /path/to/recount3/zebrafish/annotations/gene_sums/zebrafish.gene_sums.Z111.gtf.gz
+recount3::annotation_options("zebrafish", recount3_url = "/path/to/recount3")
+proj_info <- recount3::available_projects(
+    "zebrafish",
+    recount3_url = "/path/to/recount3"
+)
+rse <- recount3::create_rse(
+    proj_info[1, ],
+    annotation = "Z111",
+    recount3_url = "/path/to/recount3"
+)
+```
+
+The objects made by `create_rse()` for custom organisms don't have the chromosome lengths in their `seqinfo()`, and `create_hub()` doesn't support them. For the `recount3` servers, only the organisms and annotations that `recount3` provides are available.
+
 ## Contribute your collections
 
 As described in the [raw files](#raw-files) section, collections involve creating a metadata file for a custom set of samples across one or more studies (typically more than one study). You can find some example collections at http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/. For example, http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/ contains two files:
