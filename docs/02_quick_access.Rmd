@@ -86,6 +86,14 @@ If you are interested in exploring what are the available projects in `recount3`
 1. http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/sra.recount_project.MD.gz
 1. http://duffel.rail.bio/recount3/human/data_sources/gtex/metadata/gtex.recount_project.MD.gz
 1. http://duffel.rail.bio/recount3/human/data_sources/tcga/metadata/tcga.recount_project.MD.gz
+1. http://duffel.rail.bio/recount3/human/data_sources/ANSWER_ALS/metadata/ANSWER_ALS.recount_project.MD.gz
+1. http://duffel.rail.bio/recount3/human/data_sources/TARGET_ALS/metadata/TARGET_ALS.recount_project.MD.gz
+1. http://duffel.rail.bio/recount3/human/data_sources/ega/metadata/ega.recount_project.MD.gz
+1. http://duffel.rail.bio/recount3/human/data_sources/LIBD/metadata/LIBD.recount_project.MD.gz
+1. http://duffel.rail.bio/recount3/mouse/data_sources/sra/metadata/sra.recount_project.MD.gz
+1. http://duffel.rail.bio/recount3/rat/data_sources/sra/metadata/sra.recount_project.MD.gz
+1. http://duffel.rail.bio/recount3/pig/data_sources/sra/metadata/sra.recount_project.MD.gz
+1. http://duffel.rail.bio/recount3/rabbit/data_sources/sra/metadata/sra.recount_project.MD.gz
 
 For more details about the structure of these files, check the [Raw Files chapter](#raw-files).
 

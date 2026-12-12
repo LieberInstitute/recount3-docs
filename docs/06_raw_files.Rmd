@@ -9,15 +9,31 @@ A `data source` specifies where the data is hosted at, most commonly from the [S
 * `data_source`: samples from the original data origin
 * `collection`: manually selected samples with curated collection-specific sample metadata
 
+The `recount3` paper described the human `sra`, `gtex`, and `tcga` data sources and the mouse `sra` data source. Since then, new projects have been added to these data sources and new data sources and organisms were added:
+
+* human: `ANSWER_ALS` ([Answer ALS](https://www.answerals.org/)), `TARGET_ALS` ([Target ALS](https://www.targetals.org/)), `ega` (projects from the [European Genome-phenome Archive](https://ega-archive.org/)), and `LIBD` (projects from the [Lieber Institute for Brain Development](https://www.libd.org/)).
+* rat (`rat`), pig (`pig`), and rabbit (`rabbit`): `sra` projects.
+
+You can find the data sources for each organism at `<recount3_url>`/`<organism>`/homes_index or with `recount3::project_homes()`.
+
+```{r "project_homes"}
+library("recount3")
+lapply(
+    c("human" = "human", "mouse" = "mouse", "rat" = "rat", "pig" = "pig", "rabbit" = "rabbit"),
+    project_homes
+)
+```
+
+Note that `data_sources/NEUMORA` is listed for rat, but its files are not available yet.
+
 ## Annotation files
 
 Here are the direct links in case you are interested in downloading the annotation files directly.
 
 ```{r "ann_files", results='asis', echo = FALSE}
-library("recount3")
 library("purrr")
 
-ann_files <- map_dfr(c("human", "mouse"), function(x) {
+ann_files <- map_dfr(c("human", "mouse", "rat", "pig", "rabbit"), function(x) {
     map_dfr(c("gene", "exon"), function(y) {
         map_dfr(annotation_options(x), ~ 
                 data.frame(
@@ -47,18 +63,40 @@ The URL structure is:
 
 `<recount3_url>`/`<organism>`/annotations/`<gene|exon>`_sums/`<organism>`.`<gene|exon>`_sums.`<annotation file extension>`.gtf.gz
 
-These are the annotation file extensions; human:
+These are the annotation file extensions; human (hg38):
 
 * Gencode v26: `G026`
 * Gencode v29: `G029`
-* RefSeq: `ERCC`
+* RefSeq: `R109`
 * FANTOM6_cat: `F006`
-* ERCC: `R109`
+* ERCC: `ERCC`
 * SIRV: `SIRV`
 
-Mouse:
+Mouse (mm10):
 
 * Gencode v23: `M023`
+* ERCC: `ERCC`
+* SIRV: `SIRV`
+
+Rat (mRatBN7.2, also known as rn7):
+
+* Ensembl release 105: `M105`
+* ERCC: `ERCC`
+* SIRV: `SIRV`
+
+Pig (Sscrofa11.1, also known as susScr11):
+
+* Ensembl release 111: `MP11`
+* ERCC: `ERCC`
+* SIRV: `SIRV`
+
+Rabbit (OryCun2.0, also known as oryCun2):
+
+* Ensembl gene build from May 2019 (the same in Ensembl releases 105 to 111): `MR20`
+* ERCC: `ERCC`
+* SIRV: `SIRV`
+
+The ERCC and SIRV annotations are for the [ERCC](https://www.nist.gov/programs-projects/external-rna-controls-consortium) (92 sequences) and [SIRV](https://www.lexogen.com/sirvs/) (69 sequences) spike-in controls, which are available for all organisms.
 
 ## Project-level count files
 
@@ -73,10 +111,10 @@ All these files can be located with `recount3::locate_url()`. The following R co
 
 ```{r "project_raw_files", eval = FALSE}
 ## Obtain all available projects
-projects <- rbind(
-    recount3::available_projects("human"),
-    recount3::available_projects("mouse")
-)
+projects <- do.call(rbind, lapply(
+    c("human", "mouse", "rat", "pig", "rabbit"),
+    recount3::available_projects
+))
 
 ## Locate the project raw files at the gene level using the default annotation
 projects$gene <- apply(projects, 1, function(x)
@@ -117,7 +155,7 @@ rownames(projects) <- NULL
 
 ## Dimensions of the table
 dim(projects)
-# [1] 18830    11
+# [1] 19004    11
 
 ## Export
 write.csv(projects, file = "recount3_raw_project_files_with_default_annotation.csv", row.names = FALSE)
@@ -138,13 +176,15 @@ The URL structure is:
 
 ## Project-level metadata files
 
-Every project from an original data source has 5 different sample metadata tables. These are:
+Every project from the original `recount3` release has up to 5 different sample metadata tables. These are:
 
-* `project_meta` (`sra`, `gtex`, `tcga`): information mostly used by the R interface for locating files
-* `recount_project`: information downloaded from the original data source, such as the SRA Run Table selector
+* `project_meta` (named after the data source, such as `sra`, `gtex`, or `tcga`): information downloaded from the original data source, such as the SRA Run Table selector
+* `recount_project`: information mostly used by the R interface for locating files
 * `recount_qc`: [quality check fields](#quality-check-fields) using the QC annotation
-* `recount_seq_qc`: sequence quantily check fields
-* `recount_pred`: curated and predicted sample information described in the recount3 manuscript
+* `recount_seq_qc`: sequence quality check fields
+* `recount_pred`: curated and predicted sample information described in the recount3 manuscript. This table is not available for the `gtex` and `tcga` projects.
+
+Projects that were added after the original `recount3` release, such as those from the newer data sources and organisms, only have the `project_meta`, `recount_project`, and `recount_qc` tables.
 
 You can use the following R code to obtain the links to all these raw metadata files or use `recount3::locate_url()`.
 
@@ -160,14 +200,31 @@ metadata_files <- do.call(rbind, apply(projects, 1, function(x) {
         )
     res <- data.frame(t(x))
     colnames(res) <-
-        gsub("\\..*", "", gsub("^[a-z]+\\.", "", colnames(res)))
+        gsub("\\..*", "", gsub("^[a-zA-Z_]+\\.", "", colnames(res)))
     
     colnames(res)[colnames(res) %in% unique(projects$file_source)] <-
         "project_meta"
     return(res)
 }))
 dim(metadata_files)
-# [1] 18830     5
+# [1] 19004     5
+
+## Projects from the original recount3 release, which is what IDIES hosts
+original <- do.call(rbind, lapply(c("human", "mouse"), function(x) {
+    recount3::available_projects(
+        x,
+        recount3_url = "https://data.idies.jhu.edu/recount3/data/"
+    )
+}))
+in_original <- paste(projects$organism, projects$project_home, projects$project) %in%
+    paste(original$organism, original$project_home, original$project)
+
+## Projects added after the original release only have 3 metadata tables
+metadata_files$recount_seq_qc[!in_original] <- NA
+metadata_files$recount_pred[!in_original] <- NA
+
+## GTEx and TCGA don't have the recount_pred table
+metadata_files$recount_pred[projects$file_source %in% c("gtex", "tcga")] <- NA
 
 ## Export
 write.csv(metadata_files, file = "recount3_metadata_files.csv", row.names = FALSE)
@@ -201,4 +258,21 @@ The URL structure is:
 
 `<recount3_url>`/`<organism>`/data_sources/`<data_source>`/base_sums/`<last 2 project letters or digits>`/`<project>`/`<last 2 sample letters or digits>`/`<data_source>`.base_sums.`<project>`_`<sample>`.ALL.bw
 
-Valid `recount3_url` options we support are `http://duffel.rail.bio/recount3` and `http://idies.jhu.edu/recount3/data`.
+The data sources added after the original `recount3` release (`ANSWER_ALS`, `TARGET_ALS`, `ega`, and `LIBD` for human) as well as the rat, pig, and rabbit data have one directory per sample. For example:
+
+```{r "example_bigWig_URL_new"}
+locate_url(
+    "BSP1_DLPFC",
+    "data_sources/LIBD",
+    type = "bw",
+    sample = "R3500"
+)
+```
+
+For these, the URL structure is:
+
+`<recount3_url>`/`<organism>`/data_sources/`<data_source>`/base_sums/`<last 2 project letters or digits>`/`<project>`/`<last 2 sample letters or digits>`/`<sample>`/`<data_source>`.base_sums.`<project>`_`<sample>`.ALL.bw
+
+Note that BigWig files are not available for the projects that were added to the human and mouse `sra` data sources after the original `recount3` release.
+
+Valid `recount3_url` options we support are `http://duffel.rail.bio/recount3` and `https://recount-opendata.s3.amazonaws.com/recount3/release` (the [Registry of Open Data on AWS](https://registry.opendata.aws/recount/)). `https://data.idies.jhu.edu/recount3/data/` only has the data from the original `recount3` release for human and mouse.
