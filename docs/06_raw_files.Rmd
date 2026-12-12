@@ -273,6 +273,6 @@ For these, the URL structure is:
 
 `<recount3_url>`/`<organism>`/data_sources/`<data_source>`/base_sums/`<last 2 project letters or digits>`/`<project>`/`<last 2 sample letters or digits>`/`<sample>`/`<data_source>`.base_sums.`<project>`_`<sample>`.ALL.bw
 
-Note that BigWig files are not available for the projects that were added to the human and mouse `sra` data sources after the original `recount3` release.
+The projects that were added to the human and mouse `sra` data sources after the original `recount3` release also use one directory per sample. As of December 2026, only some of these projects have BigWig files (20 of the 125 new human projects and 5 of the 28 new mouse projects).
 
 Valid `recount3_url` options we support are `http://duffel.rail.bio/recount3` and `https://recount-opendata.s3.amazonaws.com/recount3/release` (the [Registry of Open Data on AWS](https://registry.opendata.aws/recount/)). `https://data.idies.jhu.edu/recount3/data/` only has the data from the original `recount3` release for human and mouse.
