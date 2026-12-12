@@ -2,7 +2,7 @@
 
 As part of recount3 we provide bigWig files for each sample. These files can be used to re-quantify the expression levels with new annotations using the same reference genomes. They can also be used to explore un-annotated regions of the genome. For `recount3` we suggest using the `megadepth` R/Bioconductor package (or the command-line version) available from https://bioconductor.org/packages/megadepth. 
 
-Additionally, we have written quite a bit of code for `recount3` that is is available through different GitHub repositories. You can find our main products at [**recount.bio**](https://recount.bio) ^[Test version is available at http://nellore.bio/recount-landing/.]. Some of our software related to recount3 are highlighted below.
+Additionally, we have written quite a bit of code for `recount3` that is is available through different GitHub repositories. You can find our main products at [**recount.bio**](https://recount.bio). Some of our software related to recount3 are highlighted below.
 
 R/Bioconductor related:
 
