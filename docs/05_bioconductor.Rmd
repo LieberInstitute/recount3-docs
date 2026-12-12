@@ -112,8 +112,10 @@ For splice junctions, both annotated and novel junctions are queried at the same
 Metadata columns will vary by compilation (e.g. TCGA vs. GTEx).
 Please be cautious with metadata.  We strive to make it as complete and usable as possible, but it can still be incomplete, incorrect or inconsistently formatted (e.g. "age" in the `srav2` compilation).
 
+`r snaptron_note`
+
 Start by querying for all junctions within the region of gene CD99:
-```{r 'snapcount_gene', eval = TRUE}
+```{r 'snapcount_gene', eval = snaptron_available}
 ##Query coverage for gene, exon, and annotated junctions across all
 #in the region of the CD99 gene
 #from GTEx v6 sample compilation
@@ -125,7 +127,7 @@ head(cd99.gene)
 ```
 
 Now query for junctions:
-```{r 'snapcount_jx', eval = TRUE}
+```{r 'snapcount_jx', eval = snaptron_available}
 ##Query all exon-exon splice junctions within the region of gene CD99
 cd99.jx.all <- query_jx(sb)
 dim(cd99.jx.all)
@@ -133,7 +135,7 @@ cd99.jx.all
 ```
 
 Now query for junctions and filter by sample type: Brain:
-```{r 'snapcount_jx2', eval = TRUE}
+```{r 'snapcount_jx2', eval = snaptron_available}
 #now subfilter by sample tissue
 #GTEx samples that are labeled with tissue type "Brain"
 sb <- set_column_filters(sb, SMTS == "Brain")
@@ -143,14 +145,14 @@ head(cd99.jx.all)
 ```
 
 Same query/filter again but for exons:
-```{r 'snapcount_exon', eval = TRUE}
+```{r 'snapcount_exon', eval = snaptron_available}
 cd99.exon <- query_exon(sb)
 dim(cd99.exon)
 head(cd99.exon)
 ```
 
 Now query junctions but further filter for only those which are fully annotated:
-```{r 'snapcount_jx3', eval = TRUE}
+```{r 'snapcount_jx3', eval = snaptron_available}
 ###Only query junctions which are fully annotated---both left and
 #right splice sites are found together in one or more of the
 #Snaptron sourced annotations
@@ -161,7 +163,7 @@ head(cd99.jx)
 ```
 
 Now check an example of the metadata stored in the RSE, InsertSize:
-```{r 'snapcount_md', eval = TRUE}
+```{r 'snapcount_md', eval = snaptron_available}
 ##Metadata is stored directly in the RSE object.
 #For example the library insert size can be retrieved
 #across all runs  in the RSE

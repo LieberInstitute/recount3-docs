@@ -1,5 +1,5 @@
 ---
-title: "recount3: human and mouse public RNA-seq data"
+title: "recount3: human, mouse, rat, pig, and rabbit public RNA-seq data"
 author: ""
 site: bookdown::bookdown_site
 documentclass: book
@@ -24,6 +24,23 @@ library("snapcount")
 ## Utils
 library("purrr")
 library("postcards")
+
+## Some examples need the Snaptron server at https://snaptron.cs.jhu.edu.
+## They are only run when it is available, so that the book can still be
+## built when this server is down.
+snaptron_available <- tryCatch(
+    !httr::http_error("https://snaptron.cs.jhu.edu/", httr::timeout(30)),
+    error = function(e) FALSE
+)
+snaptron_note <- if (snaptron_available) {
+    ""
+} else {
+    paste(
+        "_Note: the Snaptron server at <https://snaptron.cs.jhu.edu> was not",
+        "available when this book was last built, so the examples in this",
+        "section that need it were not run._"
+    )
+}
 ```
 
 # (PART) Get RNA-seq data! {-}

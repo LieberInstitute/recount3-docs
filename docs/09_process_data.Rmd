@@ -38,7 +38,9 @@ The `<collection_name>`.custom.gz can then contain any additional columns of int
 
 Here's how the example collection metadata file looks like:
 
-```{r "example_custom_metadata_file"}
+`r snaptron_note`
+
+```{r "example_custom_metadata_file", eval = snaptron_available}
 read.delim(
     recount3::file_retrieve(
         "http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.custom.gz"
@@ -64,7 +66,7 @@ Since this is the main file that needs to be produced for adding a collection to
 
 The second text file specifies the required information for locating the samples. While we had considered using this type of file, we don't require it anymore. For historical purposes, this is how that file looked: ^[Once we have more collections I can verify this!]
 
-```{r "example_recount_project_file"}
+```{r "example_recount_project_file", eval = snaptron_available}
 read.delim(
     recount3::file_retrieve(
         "http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.recount_project.gz"
