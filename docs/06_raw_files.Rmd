@@ -96,7 +96,24 @@ Rabbit (OryCun2.0, also known as oryCun2):
 * ERCC: `ERCC`
 * SIRV: `SIRV`
 
-The ERCC and SIRV annotations are for the [ERCC](https://www.nist.gov/programs-projects/external-rna-controls-consortium) (92 sequences) and [SIRV](https://www.lexogen.com/sirvs/) (69 sequences) spike-in controls, which are available for all organisms.
+The ERCC and SIRV annotations are for the [ERCC](https://www.nist.gov/programs-projects/external-rna-controls-consortium) (92 sequences) and [SIRV](https://www.lexogen.com/sirvs/) (7 sequences with 69 transcripts) spike-in controls, which are available for all organisms.
+
+On the R package, you can use `recount3::annotation_info()` to obtain more details about each annotation, including the URLs of its files and a link to its documentation, which explains the columns of the annotation files.
+
+```{r "annotation_info"}
+## Source, version, reference genome, and documentation of each annotation
+knitr::kable(
+    recount3::annotation_info()[, c(
+        "organism",
+        "annotation",
+        "annotation_ext",
+        "source",
+        "version",
+        "genome",
+        "documentation"
+    )]
+)
+```
 
 ## Project-level count files
 

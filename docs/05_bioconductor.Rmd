@@ -46,6 +46,16 @@ rse_gene_SRP009615 <- create_rse(proj_info)
 rse_gene_SRP009615
 ```
 
+The RSE object includes information about the reference genome and the annotation that were used. Its `seqinfo()` has the length of each chromosome or contig, which ones are circular (like `chrM`), and the UCSC name of the reference genome. For gene and exon RSE objects, `metadata()$annotation_info` describes the annotation, including a link to its documentation, which explains the columns of `rowRanges()` such as the `tag` column from GENCODE.
+
+```{r "rse_genome_annotation"}
+## Information about the chromosomes and contigs
+seqinfo(rse_gene_SRP009615)
+
+## Information about the annotation used
+str(metadata(rse_gene_SRP009615)$annotation_info)
+```
+
 You can also interactively choose your study of interest
 
 ```{r "interactive_display", eval = FALSE}
