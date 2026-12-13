@@ -196,7 +196,8 @@ div.csl-indent {
 <li class="chapter" data-level="6.2" data-path="raw-files.html"><a href="raw-files.html#annotation-files"><i class="fa fa-check"></i><b>6.2</b> Annotation files</a></li>
 <li class="chapter" data-level="6.3" data-path="raw-files.html"><a href="raw-files.html#project-level-count-files"><i class="fa fa-check"></i><b>6.3</b> Project-level count files</a>
 <ul>
-<li class="chapter" data-level="6.3.1" data-path="raw-files.html"><a href="raw-files.html#junction-files"><i class="fa fa-check"></i><b>6.3.1</b> Exon-exon junction files</a></li>
+<li class="chapter" data-level="6.3.1" data-path="raw-files.html"><a href="raw-files.html#wrong-counts"><i class="fa fa-check"></i><b>6.3.1</b> Projects with wrong gene and exon counts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="raw-files.html"><a href="raw-files.html#junction-files"><i class="fa fa-check"></i><b>6.3.2</b> Exon-exon junction files</a></li>
 </ul></li>
 <li class="chapter" data-level="6.4" data-path="raw-files.html"><a href="raw-files.html#project-level-metadata-files"><i class="fa fa-check"></i><b>6.4</b> Project-level metadata files</a>
 <ul>
@@ -273,19 +274,19 @@ ensembl Z111    Ensembl 111 danRer11</code></pre>
 <li>If a local directory doesn’t have an <code>annotation_index</code> file, the annotations are the ones with a <code>&lt;organism&gt;/annotations/gene_sums/&lt;organism&gt;.gene_sums.&lt;annotation_ext&gt;.gtf.gz</code> file, and they are named after their <code>annotation_ext</code>.</li>
 <li>For <code>human</code>, <code>mouse</code>, <code>rat</code>, <code>pig</code>, and <code>rabbit</code>, your annotations are added to the ones that <code>recount3</code> provides.</li>
 </ul>
-<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="your-data.html#cb88-1" tabindex="-1"></a><span class="do">## For example, with the output of Monorail for zebrafish at</span></span>
-<span id="cb88-2"><a href="your-data.html#cb88-2" tabindex="-1"></a><span class="do">## /path/to/recount3/zebrafish and the gene annotation file at</span></span>
-<span id="cb88-3"><a href="your-data.html#cb88-3" tabindex="-1"></a><span class="do">## /path/to/recount3/zebrafish/annotations/gene_sums/zebrafish.gene_sums.Z111.gtf.gz</span></span>
-<span id="cb88-4"><a href="your-data.html#cb88-4" tabindex="-1"></a>recount3<span class="sc">::</span><span class="fu">annotation_options</span>(<span class="st">&quot;zebrafish&quot;</span>, <span class="at">recount3_url =</span> <span class="st">&quot;/path/to/recount3&quot;</span>)</span>
-<span id="cb88-5"><a href="your-data.html#cb88-5" tabindex="-1"></a>proj_info <span class="ot">&lt;-</span> recount3<span class="sc">::</span><span class="fu">available_projects</span>(</span>
-<span id="cb88-6"><a href="your-data.html#cb88-6" tabindex="-1"></a>    <span class="st">&quot;zebrafish&quot;</span>,</span>
-<span id="cb88-7"><a href="your-data.html#cb88-7" tabindex="-1"></a>    <span class="at">recount3_url =</span> <span class="st">&quot;/path/to/recount3&quot;</span></span>
-<span id="cb88-8"><a href="your-data.html#cb88-8" tabindex="-1"></a>)</span>
-<span id="cb88-9"><a href="your-data.html#cb88-9" tabindex="-1"></a>rse <span class="ot">&lt;-</span> recount3<span class="sc">::</span><span class="fu">create_rse</span>(</span>
-<span id="cb88-10"><a href="your-data.html#cb88-10" tabindex="-1"></a>    proj_info[<span class="dv">1</span>, ],</span>
-<span id="cb88-11"><a href="your-data.html#cb88-11" tabindex="-1"></a>    <span class="at">annotation =</span> <span class="st">&quot;Z111&quot;</span>,</span>
-<span id="cb88-12"><a href="your-data.html#cb88-12" tabindex="-1"></a>    <span class="at">recount3_url =</span> <span class="st">&quot;/path/to/recount3&quot;</span></span>
-<span id="cb88-13"><a href="your-data.html#cb88-13" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="your-data.html#cb89-1" tabindex="-1"></a><span class="do">## For example, with the output of Monorail for zebrafish at</span></span>
+<span id="cb89-2"><a href="your-data.html#cb89-2" tabindex="-1"></a><span class="do">## /path/to/recount3/zebrafish and the gene annotation file at</span></span>
+<span id="cb89-3"><a href="your-data.html#cb89-3" tabindex="-1"></a><span class="do">## /path/to/recount3/zebrafish/annotations/gene_sums/zebrafish.gene_sums.Z111.gtf.gz</span></span>
+<span id="cb89-4"><a href="your-data.html#cb89-4" tabindex="-1"></a>recount3<span class="sc">::</span><span class="fu">annotation_options</span>(<span class="st">&quot;zebrafish&quot;</span>, <span class="at">recount3_url =</span> <span class="st">&quot;/path/to/recount3&quot;</span>)</span>
+<span id="cb89-5"><a href="your-data.html#cb89-5" tabindex="-1"></a>proj_info <span class="ot">&lt;-</span> recount3<span class="sc">::</span><span class="fu">available_projects</span>(</span>
+<span id="cb89-6"><a href="your-data.html#cb89-6" tabindex="-1"></a>    <span class="st">&quot;zebrafish&quot;</span>,</span>
+<span id="cb89-7"><a href="your-data.html#cb89-7" tabindex="-1"></a>    <span class="at">recount3_url =</span> <span class="st">&quot;/path/to/recount3&quot;</span></span>
+<span id="cb89-8"><a href="your-data.html#cb89-8" tabindex="-1"></a>)</span>
+<span id="cb89-9"><a href="your-data.html#cb89-9" tabindex="-1"></a>rse <span class="ot">&lt;-</span> recount3<span class="sc">::</span><span class="fu">create_rse</span>(</span>
+<span id="cb89-10"><a href="your-data.html#cb89-10" tabindex="-1"></a>    proj_info[<span class="dv">1</span>, ],</span>
+<span id="cb89-11"><a href="your-data.html#cb89-11" tabindex="-1"></a>    <span class="at">annotation =</span> <span class="st">&quot;Z111&quot;</span>,</span>
+<span id="cb89-12"><a href="your-data.html#cb89-12" tabindex="-1"></a>    <span class="at">recount3_url =</span> <span class="st">&quot;/path/to/recount3&quot;</span></span>
+<span id="cb89-13"><a href="your-data.html#cb89-13" tabindex="-1"></a>)</span></code></pre></div>
 <p>The objects made by <code>create_rse()</code> for custom organisms don’t have the chromosome lengths in their <code>seqinfo()</code>, and <code>create_hub()</code> doesn’t support them. For the <code>recount3</code> servers, only the organisms and annotations that <code>recount3</code> provides are available.</p>
 </div>
 <div id="contribute-your-collections" class="section level2 hasAnchor" number="9.3">
@@ -305,35 +306,35 @@ ensembl Z111    Ensembl 111 danRer11</code></pre>
 <h3><span class="header-section-number">9.3.1</span> Collection metadata<a href="your-data.html#collection-metadata" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The <code>&lt;collection_name&gt;</code>.custom.gz can then contain any additional columns of interest. For example, in the <a href="https://github.com/LieberInstitute/recount-brain"><code>recount-brain</code> project</a> we manually curated samples from 62 studies and standardized variables across the 62 studies.</p>
 <p>Here’s how the example collection metadata file looks like:</p>
-<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="your-data.html#cb89-1" tabindex="-1"></a><span class="fu">read.delim</span>(</span>
-<span id="cb89-2"><a href="your-data.html#cb89-2" tabindex="-1"></a>    recount3<span class="sc">::</span><span class="fu">file_retrieve</span>(</span>
-<span id="cb89-3"><a href="your-data.html#cb89-3" tabindex="-1"></a>        <span class="st">&quot;http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.custom.gz&quot;</span></span>
-<span id="cb89-4"><a href="your-data.html#cb89-4" tabindex="-1"></a>    )</span>
-<span id="cb89-5"><a href="your-data.html#cb89-5" tabindex="-1"></a>)</span></code></pre></div>
-<pre><code>## ℹ 2026-12-12 22:36:18 caching file gtex_geuvadis.custom.gz.
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="your-data.html#cb90-1" tabindex="-1"></a><span class="fu">read.delim</span>(</span>
+<span id="cb90-2"><a href="your-data.html#cb90-2" tabindex="-1"></a>    recount3<span class="sc">::</span><span class="fu">file_retrieve</span>(</span>
+<span id="cb90-3"><a href="your-data.html#cb90-3" tabindex="-1"></a>        <span class="st">&quot;http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.custom.gz&quot;</span></span>
+<span id="cb90-4"><a href="your-data.html#cb90-4" tabindex="-1"></a>    )</span>
+<span id="cb90-5"><a href="your-data.html#cb90-5" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## ℹ 2026-12-13 23:04:41 caching file gtex_geuvadis.custom.gz.
 ## adding rname &#39;http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.custom.gz&#39;</code></pre>
 <pre><code>##   rail_id               external_id     study sequencing_type  tissue
 ## 1   98371                 ERR188021 ERP001942            bulk     LCL
 ## 2  153881 GTEX-U3ZM-0826-SM-4DXU6.1   BLADDER            bulk BLADDER</code></pre>
 <p>This file has to be readble with R using the following code:</p>
-<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="your-data.html#cb92-1" tabindex="-1"></a>utils<span class="sc">::</span><span class="fu">read.delim</span>(</span>
-<span id="cb92-2"><a href="your-data.html#cb92-2" tabindex="-1"></a>    file_path,</span>
-<span id="cb92-3"><a href="your-data.html#cb92-3" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">&quot;</span><span class="sc">\t</span><span class="st">&quot;</span>,</span>
-<span id="cb92-4"><a href="your-data.html#cb92-4" tabindex="-1"></a>    <span class="at">check.names =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb92-5"><a href="your-data.html#cb92-5" tabindex="-1"></a>    <span class="at">quote =</span> <span class="st">&quot;&quot;</span>,</span>
-<span id="cb92-6"><a href="your-data.html#cb92-6" tabindex="-1"></a>    <span class="at">comment.char =</span> <span class="st">&quot;&quot;</span></span>
-<span id="cb92-7"><a href="your-data.html#cb92-7" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="your-data.html#cb93-1" tabindex="-1"></a>utils<span class="sc">::</span><span class="fu">read.delim</span>(</span>
+<span id="cb93-2"><a href="your-data.html#cb93-2" tabindex="-1"></a>    file_path,</span>
+<span id="cb93-3"><a href="your-data.html#cb93-3" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">&quot;</span><span class="sc">\t</span><span class="st">&quot;</span>,</span>
+<span id="cb93-4"><a href="your-data.html#cb93-4" tabindex="-1"></a>    <span class="at">check.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb93-5"><a href="your-data.html#cb93-5" tabindex="-1"></a>    <span class="at">quote =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb93-6"><a href="your-data.html#cb93-6" tabindex="-1"></a>    <span class="at">comment.char =</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb93-7"><a href="your-data.html#cb93-7" tabindex="-1"></a>)</span></code></pre></div>
 <p>Since this is the main file that needs to be produced for adding a collection to <code>recount3</code>, if your collection involves data that is already present in <code>recount3</code>, it will be very easy for us to add it to our resource. Otherwise we will need the <a href="raw-files.html#raw-files">raw files</a> for the corresponding new data.</p>
 </div>
 <div id="collection-project-location" class="section level3 hasAnchor" number="9.3.2">
 <h3><span class="header-section-number">9.3.2</span> Collection project location<a href="your-data.html#collection-project-location" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The second text file specifies the required information for locating the samples. While we had considered using this type of file, we don’t require it anymore. For historical purposes, this is how that file looked: <a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a></p>
-<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="your-data.html#cb93-1" tabindex="-1"></a><span class="fu">read.delim</span>(</span>
-<span id="cb93-2"><a href="your-data.html#cb93-2" tabindex="-1"></a>    recount3<span class="sc">::</span><span class="fu">file_retrieve</span>(</span>
-<span id="cb93-3"><a href="your-data.html#cb93-3" tabindex="-1"></a>        <span class="st">&quot;http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.recount_project.gz&quot;</span></span>
-<span id="cb93-4"><a href="your-data.html#cb93-4" tabindex="-1"></a>    )</span>
-<span id="cb93-5"><a href="your-data.html#cb93-5" tabindex="-1"></a>)</span></code></pre></div>
-<pre><code>## ℹ 2026-12-12 22:36:18 caching file gtex_geuvadis.recount_project.gz.
+<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="your-data.html#cb94-1" tabindex="-1"></a><span class="fu">read.delim</span>(</span>
+<span id="cb94-2"><a href="your-data.html#cb94-2" tabindex="-1"></a>    recount3<span class="sc">::</span><span class="fu">file_retrieve</span>(</span>
+<span id="cb94-3"><a href="your-data.html#cb94-3" tabindex="-1"></a>        <span class="st">&quot;http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.recount_project.gz&quot;</span></span>
+<span id="cb94-4"><a href="your-data.html#cb94-4" tabindex="-1"></a>    )</span>
+<span id="cb94-5"><a href="your-data.html#cb94-5" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## ℹ 2026-12-13 23:04:41 caching file gtex_geuvadis.recount_project.gz.
 ## adding rname &#39;http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/gtex_geuvadis/metadata/gtex_geuvadis.recount_project.gz&#39;</code></pre>
 <pre><code>##   rail_id               external_id     study   project     organism
 ## 1   98371                 ERR188021 ERP001942 ERP001942 Homo sapiens
