@@ -68,7 +68,13 @@ rsconnect::setAccountInfo(
     secret = deploy_info$secret
 )
 rsconnect::deployApp(
-    appFiles = c("ui.R", "server.R", "projects_meta.Rdata"),
+    appFiles = c(
+        "global.R",
+        "ui.R",
+        "server.R",
+        "projects_meta.Rdata",
+        list.files("www", full.names = TRUE)
+    ),
     appName = "recount3-study-explorer",
     account = "jhubiostatistics"
 )

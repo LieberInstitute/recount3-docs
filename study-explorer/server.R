@@ -1,323 +1,676 @@
-library("shiny")
-library("DT")
-library("recount3")
-library("purrr")
+## The packages, data, and helper functions are in global.R
 
-load("projects_meta.Rdata")
+## A block of code with a button to copy it
+code_block <- function(code, id, language = "R") {
+    tags$div(
+        class = "code-block",
+        tags$div(
+            class = "code-block-header",
+            tags$span(language),
+            tags$button(
+                type = "button",
+                class = "btn btn-sm copy-btn",
+                `data-target` = id,
+                title = "Copy the code",
+                icon("copy"),
+                tags$span(class = "copy-label", "Copy")
+            )
+        ),
+        tags$pre(tags$code(id = id, code, .noWS = "outside"), .noWS = "inside")
+    )
+}
 
-## Use https instead of http for duffel to resolve basically the same issue
-## as in https://github.com/leekgroup/recount-website/issues/25
-options("recount3_url" = "https://duffel.rail.bio/recount3")
+## A link to a file, with a short description
+file_item <- function(text, url, description = NULL) {
+    tags$li(
+        tags$a(href = url, icon("download"), text),
+        if (!is.null(description)) {
+            tags$div(class = "small text-muted", description)
+        }
+    )
+}
 
-## Not all projects have BigWig files or the recount_seq_qc and recount_pred
-## metadata files (see obtain_abstracts.R)
-has_bigwigs <- projects_meta$has_bigwigs
-has_seq_qc_pred <- projects_meta$has_seq_qc_pred
-
-## Projects whose gene and exon count files have wrong values for many genes
-## (see obtain_abstracts.R and
-## https://github.com/LieberInstitute/recount3/issues/62)
-has_wrong_counts <- projects_meta$has_wrong_counts
-
-## UCSC Genome Browser genome for each organism
-ucsc_genome <- c(
-    human = "hg38",
-    mouse = "mm10",
-    rat = "rn7",
-    pig = "susScr11",
-    rabbit = "oryCun2"
-)
-
-projects_meta <-
-    projects_meta[, c("organism",
-        "project_home",
-        "project",
-        "n_samples",
-        "study_title",
-        "study_abstract")]
-
-projects_meta$organism <- factor(projects_meta$organism)
-projects_meta$project_home <- factor(projects_meta$project_home)
-projects_meta$project <- factor(projects_meta$project)
+## Link to the original page of the project, when we know it
+source_url <- function(current) {
+    if (current$source == "sra" &&
+            grepl("^[SED]RP[0-9]+$", current$project)) {
+        return(list(
+            text = "View on the SRA Run Selector",
+            url = paste0(
+                "https://www.ncbi.nlm.nih.gov/Traces/study/?acc=",
+                current$project
+            )
+        ))
+    }
+    NULL
+}
 
 shinyServer(function(input, output, session) {
-    output$metadata <- DT::renderDataTable(
-        projects_meta,
-        style = 'bootstrap',
-        rownames = FALSE,
-        filter = 'top',
-        options = list(
-            pageLength = 3,
-            lengthMenu = c(1, 3, 5, 10, 25, 50, 100, nrow(projects_meta)),
-            order = list(list(3, 'desc'))
+    ## The key (organism|project_home|project) of the selected project
+    selected_key <- reactiveVal(NULL)
+
+    ## Filters ---------------------------------------------------------------
+    search_text <- debounce(reactive(input$search), 400)
+
+    observeEvent(input$organism, {
+        choices <- source_choices(input$organism)
+        updateSelectInput(
+            session,
+            "source",
+            choices = choices,
+            selected = if (input$source %in% choices) input$source else ""
         )
-    )
+    }, ignoreInit = TRUE)
+
+    observeEvent(input$reset, {
+        updateTextInput(session, "search", value = "")
+        updateSelectInput(session, "organism", selected = "")
+        updateSelectInput(session, "source", choices = source_choices(), selected = "")
+        updateNumericInput(session, "min_samples", value = NA)
+        updateNumericInput(session, "max_samples", value = NA)
+    })
+
+    filtered <- reactive({
+        meta <- projects_meta
+        if (isTruthy(input$organism)) {
+            meta <- meta[meta$organism == input$organism, ]
+        }
+        if (isTruthy(input$source)) {
+            meta <- meta[meta$source == input$source, ]
+        }
+        if (isTruthy(input$min_samples)) {
+            meta <- meta[meta$n_samples >= input$min_samples, ]
+        }
+        if (isTruthy(input$max_samples)) {
+            meta <- meta[meta$n_samples <= input$max_samples, ]
+        }
+        words <- strsplit(tolower(trimws(search_text())), "\\s+")[[1]]
+        for (word in words[nzchar(words)]) {
+            meta <- meta[grepl(word, meta$search_text, fixed = TRUE), ]
+        }
+        meta
+    })
+
+    output$n_shown <- renderText({
+        n <- nrow(filtered())
+        if (n == n_projects) {
+            paste("All", fmt_num(n), "projects")
+        } else {
+            paste(fmt_num(n), "of", fmt_num(n_projects), "projects match your filters")
+        }
+    })
 
     output$downloadData <- downloadHandler(
         filename = function() {
-            paste0('recount3_selection_', Sys.time(),
-                '.csv')
+            paste0("recount3_projects_", format(Sys.Date()), ".csv")
         },
         content = function(file) {
-            current <- projects_meta[input$metadata_rows_all,]
-            write.csv(current, file, row.names = FALSE)
+            write.csv(
+                filtered()[, c(
+                    "organism",
+                    "project_home",
+                    "project",
+                    "n_samples",
+                    "study_title",
+                    "study_abstract"
+                )],
+                file,
+                row.names = FALSE
+            )
         }
     )
 
-    get_current <- reactive({
-        info <- input$metadata_cell_clicked
-        if (is.null(info$value))
-            return()
-
-        current <- projects_meta[info$row,]
-        current$project <- as.character(current$project)
-        current$project_home <- as.character(current$project_home)
-        current$organism <- as.character(current$organism)
-        current$has_bigwigs <- has_bigwigs[info$row]
-        current$has_seq_qc_pred <- has_seq_qc_pred[info$row]
-        current$has_wrong_counts <- has_wrong_counts[info$row]
-
-        return(current)
+    ## Table of projects -----------------------------------------------------
+    output$metadata <- renderDT({
+        meta <- filtered()
+        selected <- match(isolate(selected_key()), meta$key, nomatch = 0)
+        datatable(
+            meta[, c(
+                "project_html",
+                "organism",
+                "source_short",
+                "n_samples",
+                "study_title",
+                "abstract_short"
+            )],
+            colnames = c("Project", "Organism", "Source", "Samples", "Title", "Abstract"),
+            rownames = FALSE,
+            escape = -1, # the project column has HTML
+            extensions = "Responsive",
+            selection = list(
+                mode = "single",
+                target = "row",
+                selected = if (length(selected) == 1 && selected > 0) selected
+            ),
+            options = list(
+                pageLength = 10,
+                lengthMenu = c(5, 10, 25, 50, 100),
+                order = list(list(3, "desc")),
+                dom = "rt<'dt-bottom'ilp>",
+                autoWidth = TRUE,
+                columnDefs = list(
+                    list(responsivePriority = 1, targets = 0),
+                    list(responsivePriority = 2, targets = 4),
+                    list(responsivePriority = 3, targets = 3),
+                    list(responsivePriority = 4, targets = 1),
+                    list(responsivePriority = 5, targets = 2),
+                    list(responsivePriority = 6, targets = 5),
+                    list(className = "dt-nowrap", targets = c(0, 1, 2, 3)),
+                    list(width = "30%", targets = 4),
+                    list(width = "32%", targets = 5),
+                    list(className = "abstract-cell", targets = 5)
+                ),
+                language = list(
+                    info = "Showing _START_ to _END_ of _TOTAL_ projects",
+                    infoEmpty = "No projects",
+                    infoFiltered = "",
+                    lengthMenu = "Show _MENU_ per page",
+                    zeroRecords = "No projects match your filters. Try a different search or reset the filters.",
+                    emptyTable = "No projects match your filters. Try a different search or reset the filters."
+                )
+            )
+        ) |>
+            formatRound("n_samples", digits = 0, mark = ",")
     })
 
-    observeEvent(input$metadata_cell_clicked, {
-        info <- input$metadata_cell_clicked
-        if (is.null(info$value))
+    observeEvent(input$metadata_rows_selected, {
+        key <- filtered()$key[input$metadata_rows_selected]
+        if (length(key) == 1 && !identical(key, selected_key())) {
+            selected_key(key)
+            session$sendCustomMessage("scroll_to", "project-details")
+        }
+    })
+
+    ## Select a project from the address of the page, such as
+    ## ?project=SRP009615 or
+    ## ?organism=human&project_home=data_sources/sra&project=SRP009615
+    observeEvent(session$clientData$url_search, {
+        query <- parseQueryString(session$clientData$url_search)
+        if (!isTruthy(query$project)) {
             return()
-
-        current <- get_current()
-
-        ## Get the available annotation options for the chosen organism
-        ann_options <-
-            recount3::annotation_options(current[["organism"]])
-
-        curr_ann <- input$annotation
-        if (!curr_ann %in% ann_options) {
-            ## Update annotation options if necessary
-            updateSelectInput(
-                inputId = "annotation",
-                choices = ann_options,
-                selected = ann_options[1]
+        }
+        hit <- projects_meta$project == query$project
+        if (isTruthy(query$organism)) {
+            hit <- hit & projects_meta$organism == query$organism
+        }
+        if (isTruthy(query$project_home)) {
+            hit <- hit & projects_meta$project_home == query$project_home
+        }
+        if (any(hit)) {
+            selected_key(projects_meta$key[which(hit)[1]])
+            updateTextInput(session, "search", value = query$project)
+        } else {
+            showNotification(
+                paste("Project", query$project, "was not found."),
+                type = "warning"
             )
         }
+    }, once = TRUE)
+
+    current <- reactive({
+        req(selected_key())
+        as.list(projects_meta[match(selected_key(), projects_meta$key), ])
     })
 
-    output$raw_file_links <- renderUI({
-        info <- input$metadata_cell_clicked
-        if (is.null(info$value))
-            return()
+    ## Keep the address of the page in sync with the selected project
+    observeEvent(current(), {
+        cur <- current()
+        updateQueryString(
+            paste0(
+                "?organism=",
+                cur$organism,
+                "&project_home=",
+                cur$project_home,
+                "&project=",
+                cur$project
+            ),
+            mode = "replace"
+        )
+    })
 
-        current <- get_current()
-
-        ## Get the available annotation options for the chosen organism
-        ann_options <-
-            recount3::annotation_options(current[["organism"]])
-
-        curr_ann <- input$annotation
-        if (!curr_ann %in% ann_options) {
-            ## Avoid issues with changing organisms across multiple clicks
-            curr_ann <- ann_options[1]
+    ## Annotation for the selected project, with the default one if the
+    ## current choice is not available for its organism
+    annotation <- reactive({
+        options <- recount3::annotation_options(current()$organism)
+        if (isTruthy(input$annotation) && input$annotation %in% options) {
+            input$annotation
+        } else {
+            options[1]
         }
+    })
 
-        project_urls <-
-            unlist(purrr::map(
-                c("gene", "exon", "jxn", "metadata"),
-                ~ recount3::locate_url(
-                    project = current[["project"]],
-                    project_home = current[["project_home"]],
-                    type = .x,
-                    organism = current[["organism"]],
-                    annotation = curr_ann
+    ## Project details -------------------------------------------------------
+    output$project_details <- renderUI({
+        if (is.null(selected_key())) {
+            return(card(
+                class = "empty-state",
+                card_body(
+                    class = "text-center py-5",
+                    tags$div(class = "empty-icon", icon("table-list")),
+                    tags$h2(class = "h5", "2. Get the data"),
+                    tags$p(
+                        class = "text-muted mb-0",
+                        "Select a project by clicking a row in the table above. You will then see the R code and the links to download its data."
+                    )
                 )
             ))
-
-        ann_urls <-
-            purrr::map_chr(
-                c("gene", "exon"),
-                ~ recount3::locate_url_ann(
-                    type = .x,
-                    organism = current[["organism"]],
-                    annotation = curr_ann
-                )
-            )
-
-        ucsc_url <-
-            paste0(
-                "https://genome.ucsc.edu/cgi-bin/hgTracks?db=",
-                ucsc_genome[[current[["organism"]]]],
-                "&lastVirtModeType=default&lastVirtModeExtraState=&virtModeType=default&virtMode=0&nonVirtPosition=&position=chr1&hubUrl=https://raw.githubusercontent.com/LieberInstitute/recount3-docs/master/UCSC_hubs/",
-                current[["organism"]],
-                "/",
-                basename(current[["project_home"]]),
-                "_",
-                current[["project"]],
-                "/hub.txt"
-            )
-
-        url_text <-
-            purrr::map2_chr(
-                c(project_urls, ann_urls),
-                c(paste(
-                    current[["project"]],
-                    c(
-                        paste(c(
-                            "gene counts for",
-                            "exon counts for"
-                        ),
-                            curr_ann),
-                        "junctions (MM)",
-                        "junctions (RR)",
-                        "junctions (ID)",
-                        "metadata (proj_meta)",
-                        "metadata (recount_project)",
-                        "metadata (recount_qc)",
-                        "metadata (recount_seq_qc)",
-                        "metadata (pred)"
-                    )
-                ),
-                    paste(
-                        c("Gene annotation for",
-                            "Exon annotation for"),
-                        curr_ann
-                    )),
-                ~
-                    paste0('<li><b><a href="', .x, '">', .y, "</a></b></li>")
-            )
-        if (!current[["has_seq_qc_pred"]]) {
-            url_text <- url_text[!grepl(
-                "recount_seq_qc|recount_pred",
-                c(project_urls, ann_urls)
-            )]
         }
 
-        ## Create R code for downloading the study with R
-        output$recount3_code <- renderText({
-            ## Construct R code for creating the RSE object with R
-            paste0(
-                'recount3::create_rse_manual(\n    project = "',
-                current[["project"]],
-                '",\n    project_home = "',
-                current[["project_home"]],
-                '",\n    organism = "',
-                current[["organism"]],
-                '",\n    annotation = "',
-                curr_ann,
-                '",\n    type = "gene"\n)'
-            )
+        cur <- current()
+        source_link <- source_url(cur)
+        choices <- annotation_choices(cur$organism)
+        ann_selected <- isolate(input$annotation)
+        if (!isTruthy(ann_selected) || !ann_selected %in% choices) {
+            ann_selected <- choices[[1]]
+        }
 
-        })
-
-        ## Download BigWig file URLs
-        output$downloadBigWigList <- downloadHandler(
-            filename = function() {
-                gsub(":", "-", gsub(
-                    " ",
-                    "_",
-                    paste0(
-                        "recount3_study-explorer_BigWig_list_",
-                        current[["organism"]],
-                        "_",
-                        basename(current[["project_home"]]),
-                        "_",
-                        current[["project"]],
-                        ".csv"
-                    )
-                ))
-            },
-            content = function(file) {
-                ## Locate all metadata files
-                meta_urls <- locate_url(
-                    project = current[["project"]],
-                    project_home = current[["project_home"]],
-                    type = "metadata",
-                    organism = current[["organism"]]
+        card(
+            class = "project-card",
+            card_header(
+                class = "d-flex flex-wrap justify-content-between align-items-center gap-2",
+                tags$span(
+                    class = "card-step",
+                    "2. Get the data for ",
+                    tags$span(class = "project-id", cur$project)
+                ),
+                tags$button(
+                    type = "button",
+                    class = "btn btn-sm btn-outline-primary copy-link-btn",
+                    title = "Copy a link to this project",
+                    icon("link"),
+                    tags$span(class = "copy-label", "Copy link to this project")
                 )
-
-                ## Just read in the most basic one
-                meta_proj <-
-                    read_metadata(metadata_files = file_retrieve(meta_urls[grep("recount_project", names(meta_urls))]))
-
-                ## Locate BigWig URLs
-                meta_proj$BigWigURL <- locate_url(
-                    project = current[["project"]],
-                    project_home = current[["project_home"]],
-                    type = "bw",
-                    organism = current[["organism"]],
-                    sample = meta_proj$external_id
-                )
-
-                ## Finish with a basic recount3 metadata file structure:
-                ## rail_id, external_id, study
-                ## plus the BigWigURL
-                write.csv(meta_proj[, c("rail_id", "external_id", "study", "BigWigURL")], file, row.names = FALSE)
-            }
-        )
-
-        tagList(
-            if (current[["has_wrong_counts"]]) {
+            ),
+            card_body(
+                tags$h2(class = "project-title", cur$study_title),
                 tags$div(
-                    class = "alert alert-danger",
-                    role = "alert",
-                    HTML(
-                        paste0(
-                            "<b>Warning:</b> the gene and exon count files of ",
-                            current[["project"]],
-                            " have wrong values for many genes. For each sample, the counts are correct for the first chromosomes in alphabetical order, but starting at some point many counts don't match the base-pair coverage BigWig files, which are correct. This affects 1,843 mouse SRA projects with IDs ending in 3 or 5. Until these files are fixed, you can compute the counts from the BigWig files. See the <a href='https://rna.recount.bio/docs/raw-files.html#wrong-counts'>recount3 documentation</a> and <a href='https://github.com/LieberInstitute/recount3/issues/62'>this issue</a> for the details and any updates."
+                    class = "project-facts",
+                    tags$span(class = "fact", icon("dna"), cur$organism),
+                    tags$span(
+                        class = "fact",
+                        icon("database"),
+                        data_sources$long[data_sources$source == cur$source]
+                    ),
+                    tags$span(
+                        class = "fact",
+                        icon("vials"),
+                        fmt_num(cur$n_samples),
+                        if (cur$n_samples == 1) " sample" else " samples"
+                    ),
+                    if (!is.null(source_link)) {
+                        ext_link(
+                            tagList(icon("arrow-up-right-from-square"), source_link$text),
+                            source_link$url,
+                            class = "fact"
+                        )
+                    }
+                ),
+                if (nzchar(cur$study_abstract)) {
+                    tags$details(
+                        class = "abstract",
+                        tags$summary("Read the study abstract"),
+                        tags$p(cur$study_abstract)
+                    )
+                },
+                if (cur$has_wrong_counts) {
+                    tags$div(
+                        class = "alert alert-danger d-flex gap-3 align-items-start",
+                        role = "alert",
+                        icon("triangle-exclamation", class = "fa-lg mt-1"),
+                        tags$div(
+                            tags$strong("The gene and exon counts of this project are wrong for many genes."),
+                            " For each sample, the counts are correct for the first chromosomes in alphabetical order, but starting at some point many counts don't match the base-pair coverage BigWig files, which are correct. This affects 1,843 mouse SRA projects with IDs ending in 3 or 5. Until these files are fixed, you can compute the counts from the BigWig files. See the ",
+                            docs_link("recount3 documentation", "raw-files", "wrong-counts"),
+                            " and ",
+                            ext_link(
+                                "this issue",
+                                "https://github.com/LieberInstitute/recount3/issues/62"
+                            ),
+                            " for the details and any updates."
                         )
                     )
-                )
-            },
-            tags$h3("R code for this study (recommended option)"),
-            helpText(
-                "You can use the following R code to obtain the data for this study:"
-            ),
-            verbatimTextOutput("recount3_code"),
-            helpText(
-                "Change the 'type' argument from 'gene' to 'exon' or 'jxn' to download the exon or exon-exon junction data instead of the gene data."
-            ),
-            helpText(
-                HTML(
-                    "Check the <a href='http://rna.recount.bio/docs/quick-access.html'>recount3 quick access documentation</a> for more information on installing the recount3 R/Bioconductor package."
-                )
-            ),
-            tags$hr(),
-            tags$h3("UCSC Genome Browser for this study"),
-            if (current[["has_bigwigs"]]) {
-                tagList(
-                    helpText(
-                        "You can view the base-pair coverage BigWig files on the UCSC Genome Browser by opening the link below in a new tab."
+                },
+                tags$div(
+                    class = "annotation-picker",
+                    selectInput(
+                        "annotation",
+                        "Gene annotation",
+                        choices = choices,
+                        selected = ann_selected,
+                        width = "100%"
                     ),
-                    tags$ul(HTML(
-                        paste0(
-                            '<li><b><a href="',
-                            ucsc_url,
-                            '">BigWig UCSC track hub</a></b></li>'
-                        )
-                    ))
-                )
-            } else {
-                helpText(
-                    "The base-pair coverage BigWig files are not available for this study."
-                )
-            },
-            tags$hr(),
-            tags$h3("Raw files for this study"),
-            helpText(
-                "If you prefer to access the raw files, you can download them manually through the following links. These raw files are used by recount3::create_rse() and recount3::create_rse_manual() so most users will not interact with these files directly."
-            ),
-            tags$ul(HTML(url_text)),
-            if (current[["has_bigwigs"]]) {
-                downloadButton(
-                    "downloadBigWigList",
-                    "Base-pair coverage BigWig file URLs"
-                )
-            },
-            helpText(
-                HTML(
-                    "Check the <a href='http://rna.recount.bio/docs/quick-access.html'>recount3 quick access documentation</a> for more information on the raw files provided by recount3."
+                    tags$div(
+                        class = "form-text mt-n2",
+                        "Which genes and exons are counted. It only changes the gene and exon counts. If you are not sure, keep the default. ",
+                        docs_link("About the annotations", "raw-files", "annotation-files")
+                    )
+                ),
+                navset_underline(
+                    id = "access_tabs",
+                    nav_panel(
+                        tagList(icon("code"), " Use R (recommended)"),
+                        value = "r",
+                        uiOutput("r_access")
+                    ),
+                    nav_panel(
+                        tagList(icon("download"), " Download files"),
+                        value = "files",
+                        uiOutput("file_access")
+                    ),
+                    nav_panel(
+                        tagList(icon("chart-area"), " Genome browser"),
+                        value = "ucsc",
+                        uiOutput("ucsc_access")
+                    )
                 )
             )
         )
     })
 
+    ## R code ----------------------------------------------------------------
+    output$r_access <- renderUI({
+        cur <- current()
+        ann <- annotation()
+        rse_code <- paste0(
+            "library(\"recount3\")\n\n",
+            "## Download the gene counts and the sample information\n",
+            "rse_gene <- create_rse_manual(\n",
+            "    project = \"", cur$project, "\",\n",
+            "    project_home = \"", cur$project_home, "\",\n",
+            "    organism = \"", cur$organism, "\",\n",
+            "    annotation = \"", ann, "\",\n",
+            "    type = \"gene\"\n",
+            ")\n\n",
+            "## Scale the base-pair coverage counts to read counts\n",
+            "assay(rse_gene, \"counts\") <- transform_counts(rse_gene)\n\n",
+            "## Information about each sample\n",
+            "colData(rse_gene)"
+        )
+        tags$div(
+            class = "pt-3",
+            tags$p(
+                "recount3 is an R/Bioconductor package. This code downloads the data of ",
+                cur$project,
+                " into a single R object (a ",
+                tags$em("RangedSummarizedExperiment", .noWS = "outside"),
+                ") with the counts, the information about each sample, and the information about each gene."
+            ),
+            tags$h3(class = "h6", "Install recount3 (only once)"),
+            code_block(
+                paste0(
+                    "if (!requireNamespace(\"BiocManager\", quietly = TRUE)) {\n",
+                    "    install.packages(\"BiocManager\")\n",
+                    "}\n",
+                    "BiocManager::install(\"recount3\")"
+                ),
+                "install-code"
+            ),
+            tags$h3(class = "h6", "Download the data"),
+            code_block(rse_code, "rse-code"),
+            tags$ul(
+                class = "small tips",
+                tags$li(
+                    "For the exon counts or the exon-exon junction counts, change ",
+                    tags$code("type = \"gene\""),
+                    " to ",
+                    tags$code("type = \"exon\""),
+                    " or ",
+                    tags$code("type = \"jxn\""),
+                    ". Exon data uses a lot of memory."
+                ),
+                tags$li(
+                    "The gene and exon counts are the sum of the base-pair coverage, not read counts. ",
+                    tags$code("transform_counts()"),
+                    " scales them so they behave like read counts. See its documentation for other options, including RPKM and TPM."
+                ),
+                tags$li(
+                    "The files are downloaded once and cached on your computer, so running the code again is fast."
+                )
+            ),
+            tags$p(
+                class = "small mb-0",
+                "More: ",
+                docs_link("Quick Access", "quick-access"),
+                " · ",
+                docs_link("recount3 with Bioconductor", "bioconductor", "recount3"),
+                " · ",
+                ext_link(
+                    "recount3 package vignette",
+                    "https://bioconductor.org/packages/release/bioc/vignettes/recount3/inst/doc/recount3-quickstart.html"
+                )
+            )
+        )
+    })
+
+    ## Raw files -------------------------------------------------------------
+    output$file_access <- renderUI({
+        cur <- current()
+        ann <- annotation()
+        project_url <- function(type) {
+            recount3::locate_url(
+                project = cur$project,
+                project_home = cur$project_home,
+                type = type,
+                organism = cur$organism,
+                annotation = ann
+            )
+        }
+        ann_url <- function(type) {
+            recount3::locate_url_ann(
+                type = type,
+                organism = cur$organism,
+                annotation = ann
+            )
+        }
+        jxn_urls <- project_url("jxn")
+        meta_urls <- project_url("metadata")
+        meta_url <- function(table) meta_urls[grep(paste0("\\.", table, "\\."), names(meta_urls))]
+
+        tags$div(
+            class = "pt-3",
+            tags$p(
+                "These are the files that the R code uses. Most people don't need them, but they are useful if you work with Python or other tools. They are gzip-compressed text files. ",
+                docs_link("How the raw files are organized", "raw-files")
+            ),
+            layout_columns(
+                col_widths = breakpoints(sm = 12, lg = c(6, 6)),
+                tags$div(
+                    tags$h3(class = "h6", paste0("Counts (", ann, ")")),
+                    tags$ul(
+                        class = "file-list",
+                        file_item(
+                            "Gene counts",
+                            project_url("gene"),
+                            "One row per gene and one column per sample."
+                        ),
+                        file_item(
+                            "Exon counts",
+                            project_url("exon"),
+                            "One row per exon and one column per sample."
+                        )
+                    ),
+                    tags$h3(class = "h6", "Exon-exon junctions"),
+                    tags$ul(
+                        class = "file-list",
+                        file_item(
+                            "Junction counts (MM)",
+                            jxn_urls[grep("\\.MM\\.", names(jxn_urls))],
+                            "Sparse matrix with the number of reads for each junction and sample."
+                        ),
+                        file_item(
+                            "Junction information (RR)",
+                            jxn_urls[grep("\\.RR\\.", names(jxn_urls))],
+                            "Coordinates of each junction (the rows of the MM file)."
+                        ),
+                        file_item(
+                            "Junction sample IDs (ID)",
+                            jxn_urls[grep("\\.ID\\.", names(jxn_urls))],
+                            "rail_id of each sample (the columns of the MM file)."
+                        )
+                    ),
+                    tags$p(
+                        class = "small",
+                        docs_link("How to combine the 3 junction files", "raw-files", "junction-files")
+                    )
+                ),
+                tags$div(
+                    tags$h3(class = "h6", "Sample metadata"),
+                    tags$ul(
+                        class = "file-list",
+                        file_item(
+                            paste0("Original metadata (", cur$source, ")"),
+                            meta_urls[1],
+                            "Information from the original data source."
+                        ),
+                        file_item(
+                            "recount_project",
+                            meta_url("recount_project"),
+                            "Sample IDs and other information used to locate the files."
+                        ),
+                        file_item(
+                            "recount_qc",
+                            meta_url("recount_qc"),
+                            "Quality check fields, such as the number of mapped reads."
+                        ),
+                        if (cur$has_seq_qc_pred) {
+                            tagList(
+                                file_item(
+                                    "recount_seq_qc",
+                                    meta_url("recount_seq_qc"),
+                                    "Sequence quality check fields."
+                                ),
+                                file_item(
+                                    "recount_pred",
+                                    meta_url("recount_pred"),
+                                    "Curated and predicted sample information."
+                                )
+                            )
+                        }
+                    ),
+                    tags$p(
+                        class = "small",
+                        docs_link("About the metadata files", "raw-files", "project-level-metadata-files")
+                    ),
+                    tags$h3(class = "h6", paste0("Annotation (", ann, ")")),
+                    tags$ul(
+                        class = "file-list",
+                        file_item("Gene annotation (GTF)", ann_url("gene")),
+                        file_item("Exon annotation (GTF)", ann_url("exon"))
+                    )
+                )
+            ),
+            tags$h3(class = "h6", "Base-pair coverage (BigWig files)"),
+            if (cur$has_bigwigs) {
+                tagList(
+                    tags$p(
+                        class = "small",
+                        "One BigWig file per sample. This CSV file has the link to the BigWig file of each sample. ",
+                        docs_link("About the BigWig files", "raw-files", "sample-level-bigwig-files")
+                    ),
+                    downloadButton(
+                        "downloadBigWigList",
+                        "Download the list of BigWig files (CSV)",
+                        class = "btn-outline-primary btn-sm"
+                    )
+                )
+            } else {
+                tags$p(
+                    class = "small text-muted",
+                    "The BigWig files are not available for this project."
+                )
+            }
+        )
+    })
+
+    output$downloadBigWigList <- downloadHandler(
+        filename = function() {
+            cur <- current()
+            paste0(
+                "recount3_BigWig_list_",
+                cur$organism,
+                "_",
+                cur$source,
+                "_",
+                cur$project,
+                ".csv"
+            )
+        },
+        content = function(file) {
+            cur <- current()
+            ## Locate all metadata files
+            meta_urls <- recount3::locate_url(
+                project = cur$project,
+                project_home = cur$project_home,
+                type = "metadata",
+                organism = cur$organism
+            )
+
+            ## Just read in the most basic one
+            meta_proj <- recount3::read_metadata(
+                metadata_files = recount3::file_retrieve(
+                    meta_urls[grep("recount_project", names(meta_urls))]
+                )
+            )
+
+            ## Locate BigWig URLs
+            meta_proj$BigWigURL <- recount3::locate_url(
+                project = cur$project,
+                project_home = cur$project_home,
+                type = "bw",
+                organism = cur$organism,
+                sample = meta_proj$external_id
+            )
+
+            ## Finish with a basic recount3 metadata file structure:
+            ## rail_id, external_id, study plus the BigWigURL
+            write.csv(
+                meta_proj[, c("rail_id", "external_id", "study", "BigWigURL")],
+                file,
+                row.names = FALSE
+            )
+        }
+    )
+
+    ## UCSC Genome Browser ---------------------------------------------------
+    output$ucsc_access <- renderUI({
+        cur <- current()
+        if (!cur$has_bigwigs) {
+            return(tags$p(
+                class = "pt-3 text-muted",
+                "The BigWig coverage files are not available for this project, so it can't be shown in the UCSC Genome Browser."
+            ))
+        }
+        ucsc_url <- paste0(
+            "https://genome.ucsc.edu/cgi-bin/hgTracks?db=",
+            ucsc_genome[[cur$organism]],
+            "&lastVirtModeType=default&lastVirtModeExtraState=&virtModeType=default&virtMode=0&nonVirtPosition=&position=chr1&hubUrl=https://raw.githubusercontent.com/LieberInstitute/recount3-docs/master/UCSC_hubs/",
+            cur$organism,
+            "/",
+            cur$source,
+            "_",
+            cur$project,
+            "/hub.txt"
+        )
+        tags$div(
+            class = "pt-3",
+            tags$p(
+                "Look at the read coverage of every sample of ",
+                cur$project,
+                paste0(
+                    " in the UCSC Genome Browser (",
+                    ucsc_genome[[cur$organism]],
+                    " genome), without downloading anything. Each sample is a track."
+                )
+            ),
+            ext_link(
+                tagList(icon("arrow-up-right-from-square"), " Open in the UCSC Genome Browser"),
+                ucsc_url,
+                class = "btn btn-primary"
+            ),
+            tags$p(
+                class = "small text-muted mt-2 mb-0",
+                "The browser opens at chromosome 1. Type a gene name in its search box to go to that gene. Projects with many samples can take a while to load."
+            )
+        )
+    })
 })
