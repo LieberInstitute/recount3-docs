@@ -1,16 +1,67 @@
-## Workaround for rtracklayer
+## Deploy the recount3 study explorer to shinyapps.io
+##
+## shinyapps.io installs each package that the app uses from source, at the
+## same version as in the local R library used for deploying it. Run this
+## script from a fresh R session.
+##
+## * recount3: in December 2026, the Bioconductor 3.24 source repository still
+## had recount3 1.23.0, so recount3 was installed from GitHub with:
+## BiocManager::install("LieberInstitute/recount3@RELEASE_3_24")
+## For a recount3 installed from GitHub, shinyapps.io installs it from GitHub
+## too, at the same commit.
+##
+## Notes from deploying the app in December 2026 (Bioconductor 3.24):
+##
+## * rtracklayer: the Bioconductor 3.24 binaries of rtracklayer are version
+## 1.74.0, but its build fails on the Bioconductor 3.24 builders, so its
+## source tarball was never published and the source repository still has
+## rtracklayer 1.73.0. shinyapps.io can't install rtracklayer 1.74.0 ("Error
+## fetching rtracklayer (1.74.0) source"). The workaround is to install
+## rtracklayer 1.73.0 from source in a separate library, used only for
+## deploying the app, so the main R library keeps rtracklayer 1.74.0. Once
+## Bioconductor publishes the rtracklayer 1.74.x source, this workaround is no
+## longer needed. Check with:
+## available.packages(repos = BiocManager::repositories()[["BioCsoft"]], type = "source")["rtracklayer", "Version"]
+##
+## * renv: rsconnect uses renv to find the versions of the packages, and renv
+## refuses rtracklayer 1.73.0 because it's not the latest Bioconductor 3.24
+## version ("the following package(s) appear to be from a different
+## Bioconductor release: rtracklayer"). Skipping this check with
+## options(renv.config.snapshot.validate = FALSE) makes rsconnect record
+## rtracklayer 1.73.0 from the Bioconductor 3.24 source repository, which
+## shinyapps.io can install.
+##
+## * GitHub: if shinyapps.io fails with "Error accessing GitHub repository
+## LieberInstitute/recount3. HTTP 401: Unauthorized", even though the
+## repository is public, reconnect (or disconnect) GitHub in the shinyapps.io
+## account settings (Account > Profile) of jhubiostatistics and deploy again.
+##
+## * Credentials: .deploy_info.Rdata (not in git) has a list called
+## deploy_info with the shinyapps.io token and secret. If shinyapps.io rejects
+## them (HTTP 401 from setAccountInfo()), get new ones from the shinyapps.io
+## dashboard and save them again with:
+## deploy_info <- list(token = "<token>", secret = "<secret>")
+## save(deploy_info, file = here::here("study-explorer", ".deploy_info.Rdata"))
+
+## Workaround for rtracklayer: install rtracklayer 1.73.0 from source in a
+## separate library that is only used for deploying the app
 deploy_lib <- "~/R/recount3-study-explorer-deploy"
 dir.create(deploy_lib, recursive = TRUE, showWarnings = FALSE)
 .libPaths(c(deploy_lib, .libPaths()))
 options(repos = BiocManager::repositories())
-install.packages("rtracklayer", lib = deploy_lib, type = "source")
+if (!"rtracklayer" %in% rownames(installed.packages(lib.loc = deploy_lib))) {
+    install.packages("rtracklayer", lib = deploy_lib, type = "source")
+}
 packageVersion("rtracklayer") # should be 1.73.0
 
+## Workaround for renv: don't stop because rtracklayer 1.73.0 is not the
+## latest Bioconductor 3.24 version
+options(renv.config.snapshot.validate = FALSE)
+
 ## Continue deploying
-library('rsconnect')
-options(repos = BiocManager::repositories())
+library("rsconnect")
 setwd(here::here("study-explorer"))
-load('.deploy_info.Rdata')
+load(".deploy_info.Rdata")
 rsconnect::setAccountInfo(
     name = "jhubiostatistics",
     token = deploy_info$token,
