@@ -330,6 +330,7 @@ page_navbar(
             name = "description",
             content = "Find recount3 RNA-seq projects and get the R code or links to download their data."
         ),
+        tags$script(src = "google-analytics.js"),
         tags$link(rel = "stylesheet", href = "styles.css"),
         tags$script(src = "app.js")
     ),

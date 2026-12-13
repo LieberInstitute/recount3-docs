@@ -7,7 +7,9 @@ links:
   - label: Study Explorer
     url: "https://jhubiostatistics.shinyapps.io/recount3-study-explorer/"
 output:
-  postcards::trestles
+  postcards::trestles:
+    includes:
+      in_header: google-analytics.html
 ---
 
 <img src="logos/logo.png" width="100%"/>

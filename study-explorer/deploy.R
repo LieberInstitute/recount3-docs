@@ -67,6 +67,8 @@ rsconnect::setAccountInfo(
     token = deploy_info$token,
     secret = deploy_info$secret
 )
+## www has the styles, the JavaScript code, the favicon, and the Google
+## Analytics tag (google-analytics.js), which only runs on shinyapps.io
 rsconnect::deployApp(
     appFiles = c(
         "global.R",

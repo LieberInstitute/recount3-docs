@@ -6,6 +6,8 @@ documentclass: book
 output:
   bookdown::gitbook:
     css: ["css/styles.css"]
+    includes:
+      in_header: ../google-analytics.html
 bibliography: ["recount3.bib"]
 biblio-style: "apalike"
 link-citations: true

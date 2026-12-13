@@ -178,6 +178,15 @@ shinyServer(function(input, output, session) {
         if (length(key) == 1 && !identical(key, selected_key())) {
             selected_key(key)
             session$sendCustomMessage("scroll_to", "project-details")
+            cur <- projects_meta[match(key, projects_meta$key), ]
+            session$sendCustomMessage("track", list(
+                name = "select_project",
+                params = list(
+                    project = cur$project,
+                    organism = cur$organism,
+                    data_source = cur$source
+                )
+            ))
         }
     })
 
