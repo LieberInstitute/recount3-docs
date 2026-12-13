@@ -227,6 +227,22 @@ projects_meta$study_title[projects_meta$file_source == "tcga"] <- paste(
 )
 projects_meta$study_abstract[projects_meta$file_source == "tcga"] <- "The Cancer Genome Atlas (TCGA), a landmark cancer genomics program, molecularly characterized over 20,000 primary cancer and matched normal samples spanning 33 cancer types. This joint effort between the National Cancer Institute and the National Human Genome Research Institute began in 2006, bringing together researchers from diverse disciplines and multiple institutions. Check <https://www.cancer.gov/about-nci/organization/ccg/research/structural-genomics/tcga> for more information on the TCGA project."
 
+## Mark the projects whose gene and exon count files have wrong values for
+## many genes, so the app can warn about them. The list is maintained in the
+## recount3 R package (inst/extdata/wrong_counts_projects.csv). See
+## https://github.com/LieberInstitute/recount3/issues/62
+wrong_counts <- read.csv("https://raw.githubusercontent.com/LieberInstitute/recount3/devel/inst/extdata/wrong_counts_projects.csv")
+projects_meta$has_wrong_counts <-
+    project_key(projects_meta) %in% project_key(wrong_counts)
+table(projects_meta$organism, projects_meta$has_wrong_counts)
+#
+#          FALSE  TRUE
+#   human   8882     0
+#   mouse   8273  1843
+#   pig        2     0
+#   rabbit     3     0
+#   rat        1     0
+
 save(projects_meta,
     file = here::here("study-explorer", "projects_meta.Rdata")
 )

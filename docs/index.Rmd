@@ -72,7 +72,9 @@ Annotations:
 
 * Gencode v23
 
-## Study explorer
+The gene and exon counts of 1,843 mouse SRA projects with IDs ending in 3 or 5 are wrong for many genes, while their BigWig files are correct. See [Projects with wrong gene and exon counts](#wrong-counts) for the details.
+
+## Study explorer {#study-explorer}
 
 You can also open the study explorer independently through [shinyapps.io](https://jhubiostatistics.shinyapps.io/recount3-study-explorer/).
 

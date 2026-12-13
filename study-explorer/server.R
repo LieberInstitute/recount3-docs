@@ -14,6 +14,11 @@ options("recount3_url" = "https://duffel.rail.bio/recount3")
 has_bigwigs <- projects_meta$has_bigwigs
 has_seq_qc_pred <- projects_meta$has_seq_qc_pred
 
+## Projects whose gene and exon count files have wrong values for many genes
+## (see obtain_abstracts.R and
+## https://github.com/LieberInstitute/recount3/issues/62)
+has_wrong_counts <- projects_meta$has_wrong_counts
+
 ## UCSC Genome Browser genome for each organism
 ucsc_genome <- c(
     human = "hg38",
@@ -70,6 +75,7 @@ shinyServer(function(input, output, session) {
         current$organism <- as.character(current$organism)
         current$has_bigwigs <- has_bigwigs[info$row]
         current$has_seq_qc_pred <- has_seq_qc_pred[info$row]
+        current$has_wrong_counts <- has_wrong_counts[info$row]
 
         return(current)
     })
@@ -248,6 +254,19 @@ shinyServer(function(input, output, session) {
         )
 
         tagList(
+            if (current[["has_wrong_counts"]]) {
+                tags$div(
+                    class = "alert alert-danger",
+                    role = "alert",
+                    HTML(
+                        paste0(
+                            "<b>Warning:</b> the gene and exon count files of ",
+                            current[["project"]],
+                            " have wrong values for many genes. For each sample, the counts are correct for the first chromosomes in alphabetical order, but starting at some point many counts don't match the base-pair coverage BigWig files, which are correct. This affects 1,843 mouse SRA projects with IDs ending in 3 or 5. Until these files are fixed, you can compute the counts from the BigWig files. See the <a href='https://rna.recount.bio/docs/raw-files.html#wrong-counts'>recount3 documentation</a> and <a href='https://github.com/LieberInstitute/recount3/issues/62'>this issue</a> for the details and any updates."
+                        )
+                    )
+                )
+            },
             tags$h3("R code for this study (recommended option)"),
             helpText(
                 "You can use the following R code to obtain the data for this study:"
