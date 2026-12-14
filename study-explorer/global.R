@@ -33,6 +33,26 @@ ext_link <- function(text, href, ...) {
     )
 }
 
+## A block of code with a button to copy it
+code_block <- function(code, id, language = "R") {
+    tags$div(
+        class = "code-block",
+        tags$div(
+            class = "code-block-header",
+            tags$span(language),
+            tags$button(
+                type = "button",
+                class = "btn btn-sm copy-btn",
+                `data-target` = id,
+                title = "Copy the code",
+                icon("copy"),
+                tags$span(class = "copy-label", "Copy")
+            )
+        ),
+        tags$pre(tags$code(id = id, code, .noWS = "outside"), .noWS = "inside")
+    )
+}
+
 ## A link to the recount3 documentation
 docs_link <- function(text, page = "index", anchor = NULL) {
     ext_link(text, docs_url(page, anchor))
@@ -167,3 +187,13 @@ visitors_report_url <-
     "https://datastudio.google.com/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d"
 visitors_embed_url <-
     "https://datastudio.google.com/embed/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d/page/oJUFG"
+
+## R session information, shown at the end of the Help tab because it's
+## useful for diagnosing problems with the app. It's computed once, when the
+## app starts, after loading all the packages.
+session_info_code <- "options(width = 120)\nsessioninfo::session_info()"
+session_info_text <- local({
+    old <- options(width = 120)
+    on.exit(options(old))
+    paste(utils::capture.output(print(sessioninfo::session_info())), collapse = "\n")
+})

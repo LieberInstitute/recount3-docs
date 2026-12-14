@@ -171,6 +171,23 @@ visitors_card <- card(
     )
 )
 
+## R session information, to help diagnose problems with the app
+session_info_card <- card(
+    card_header("App information"),
+    card_body(
+        tags$p(
+            class = "text-muted",
+            "The versions of R and of the R packages that this app uses, from this R code. If you report a problem with the app, please include this information."
+        ),
+        code_block(session_info_code, "session-info-code"),
+        tags$details(
+            class = "session-info",
+            tags$summary("Show the R session information"),
+            code_block(session_info_text, "session-info", language = "Output")
+        )
+    )
+)
+
 help_panel <- tags$div(
     class = "container-lg py-3 help-page",
     tags$h1(class = "hero-title", "How to use the study explorer"),
@@ -335,9 +352,9 @@ help_panel <- tags$div(
                 )
             )
         )
-    )
-,
-    visitors_card
+    ),
+    visitors_card,
+    session_info_card
 )
 
 page_navbar(

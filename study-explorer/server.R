@@ -1,25 +1,5 @@
 ## The packages, data, and helper functions are in global.R
 
-## A block of code with a button to copy it
-code_block <- function(code, id, language = "R") {
-    tags$div(
-        class = "code-block",
-        tags$div(
-            class = "code-block-header",
-            tags$span(language),
-            tags$button(
-                type = "button",
-                class = "btn btn-sm copy-btn",
-                `data-target` = id,
-                title = "Copy the code",
-                icon("copy"),
-                tags$span(class = "copy-label", "Copy")
-            )
-        ),
-        tags$pre(tags$code(id = id, code, .noWS = "outside"), .noWS = "inside")
-    )
-}
-
 ## A link to a file, with a short description
 file_item <- function(text, url, description = NULL) {
     tags$li(

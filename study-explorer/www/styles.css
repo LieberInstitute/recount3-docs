@@ -378,3 +378,14 @@ table.dataTable tr.selected .mobile-title {
     aspect-ratio: 1000 / 450;
     border: 0;
 }
+
+/* R session information */
+details.session-info summary {
+    cursor: pointer;
+    color: var(--bs-primary);
+    margin-bottom: 0.5rem;
+}
+details.session-info pre {
+    max-height: 32rem;
+    font-size: 0.78rem;
+}
