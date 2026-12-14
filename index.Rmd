@@ -9,7 +9,7 @@ links:
 output:
   postcards::trestles:
     includes:
-      in_header: google-analytics.html
+      in_header: [google-analytics.html, favicon.html]
 ---
 
 <img src="logos/logo.png" width="100%"/>

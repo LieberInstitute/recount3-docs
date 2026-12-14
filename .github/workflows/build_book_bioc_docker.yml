@@ -197,6 +197,10 @@ jobs:
           mv index.html website/
           mv docs/_book website/docs
           cp CNAME website/
+          ## The favicon files, used by the book. favicon.ico also goes at the
+          ## top, where browsers look for it by default.
+          cp -r favicons website/
+          cp favicons/favicon.ico website/
           touch website/.nojekyll
 
       - name: Install deploy dependencies

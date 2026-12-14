@@ -7,7 +7,7 @@ output:
   bookdown::gitbook:
     css: ["css/styles.css"]
     includes:
-      in_header: ../google-analytics.html
+      in_header: [../google-analytics.html, favicon.html]
 bibliography: ["recount3.bib"]
 biblio-style: "apalike"
 link-citations: true

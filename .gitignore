@@ -3,3 +3,6 @@
 .RData
 .Ruserdata
 _book
+## Copied by bookdown when building the book locally (the website uses the
+## favicons folder at the top)
+docs/favicons
