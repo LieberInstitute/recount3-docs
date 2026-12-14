@@ -59,3 +59,9 @@ Previous `ReCount` projects:
 * [Jeff Leek's lab at JHBSPH Biostatistics Deparment](http://jtleek.com/)
 * Data hosted by the [Registry of Open Data on AWS](https://registry.opendata.aws/recount/) and [SciServer from IDIES at JHU](https://www.sciserver.org/). The default `recount3_url` uses the [duffel](https://github.com/nellore/digitalocean-duffel) permalinks, which redirect to the files on AWS since January 2023.
 
+
+## Where our visitors come from
+
+The number of visitors to the `recount3` websites (this website, the [documentation](docs/), the [study explorer](https://jhubiostatistics.shinyapps.io/recount3-study-explorer/), and the [recount3 R package website](https://research.libd.org/recount3/)) by country, from Google Analytics. We started collecting this information in December 2026. You can also open the [full report](https://datastudio.google.com/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d).
+
+<iframe data-external="1" src="https://datastudio.google.com/embed/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d/page/oJUFG" title="Visitors to the recount3 websites by country" loading="lazy" style="width: 100%; aspect-ratio: 1000 / 450; border: 0;" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>

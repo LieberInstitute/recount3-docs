@@ -143,6 +143,34 @@ find_panel <- layout_sidebar(
     tags$div(id = "project-details", uiOutput("project_details"))
 )
 
+## Map of the visitors to the recount3 websites, shown at the end of the Help
+## tab. loading = "lazy" only loads it when the Help tab is opened.
+visitors_card <- card(
+    card_header("Where recount3 visitors come from"),
+    card_body(
+        tags$p(
+            class = "text-muted",
+            "The number of visitors to the recount3 websites (this app, ",
+            ext_link("rna.recount.bio", "https://rna.recount.bio/"),
+            ", the ",
+            docs_link("documentation", "index"),
+            ", and the ",
+            ext_link("recount3 R package website", "https://research.libd.org/recount3/"),
+            ") by country, from Google Analytics. We started collecting this information in December 2026. ",
+            ext_link("Open the full report", visitors_report_url),
+            "."
+        ),
+        tags$iframe(
+            src = visitors_embed_url,
+            title = "Visitors to the recount3 websites by country",
+            loading = "lazy",
+            class = "visitors-map",
+            allowfullscreen = NA,
+            sandbox = "allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        )
+    )
+)
+
 help_panel <- tags$div(
     class = "container-lg py-3 help-page",
     tags$h1(class = "hero-title", "How to use the study explorer"),
@@ -308,6 +336,8 @@ help_panel <- tags$div(
             )
         )
     )
+,
+    visitors_card
 )
 
 page_navbar(

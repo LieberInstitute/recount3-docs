@@ -371,3 +371,10 @@ table.dataTable tr.selected .mobile-title {
     color: #666;
     margin-bottom: 0.1rem;
 }
+
+/* Map of the visitors, embedded from Data Studio */
+.visitors-map {
+    width: 100%;
+    aspect-ratio: 1000 / 450;
+    border: 0;
+}

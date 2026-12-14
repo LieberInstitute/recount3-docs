@@ -160,3 +160,10 @@ annotation_choices <- function(organism) {
     label[1] <- paste(label[1], "(default)")
     setNames(info$annotation, label)
 }
+
+## Data Studio (formerly Looker Studio) report with the visitors to the
+## recount3 websites by country, from Google Analytics
+visitors_report_url <-
+    "https://datastudio.google.com/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d"
+visitors_embed_url <-
+    "https://datastudio.google.com/embed/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d/page/oJUFG"
