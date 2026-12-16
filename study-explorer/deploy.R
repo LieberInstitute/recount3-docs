@@ -31,6 +31,23 @@
 ## rtracklayer 1.73.0 from the Bioconductor 3.24 source repository, which
 ## shinyapps.io can install.
 ##
+## * BiocParallel: on 2026-12-16, shinyapps.io failed with "Error fetching
+## BiocParallel (1.48.0) source". Two problems were behind it:
+##   1. BiocParallel 1.48.0 (Bioconductor 3.24) doesn't compile with BH
+##   1.93.0-1, the CRAN version since December 2026 ("no matching member
+##   function for call to 'construct_n'" in boost_patch_1_87).
+##   2. CRAN put a patched BiocParallel 1.48.0.1 in its src/contrib/Transit
+##   folder. rsconnect keeps only the highest version of each package across
+##   all repositories, so it recorded BiocParallel as coming from CRAN, where
+##   shinyapps.io can't fetch it. An update can also install 1.48.0.1 in the
+##   main R library from there.
+## The workaround is to install BH 1.90.0-1 (from the CRAN archive) and then
+## BiocParallel 1.48.0 (from Bioconductor) in the deploy library, and to make
+## rsconnect ignore CRAN's Transit folder. Once Bioconductor publishes a
+## BiocParallel that compiles with BH 1.93, this workaround is no longer
+## needed. Check with:
+## available.packages(repos = BiocManager::repositories()[["BioCsoft"]], type = "source")["BiocParallel", "Version"]
+##
 ## * GitHub: if shinyapps.io fails with "Error accessing GitHub repository
 ## LieberInstitute/recount3. HTTP 401: Unauthorized", even though the
 ## repository is public, reconnect (or disconnect) GitHub in the shinyapps.io
@@ -53,6 +70,28 @@ if (!"rtracklayer" %in% rownames(installed.packages(lib.loc = deploy_lib))) {
     install.packages("rtracklayer", lib = deploy_lib, type = "source")
 }
 packageVersion("rtracklayer") # should be 1.73.0
+
+## Workaround for BiocParallel: BH 1.90.0-1 and BiocParallel 1.48.0 from
+## Bioconductor (not CRAN's patched 1.48.0.1) in the deploy library
+deploy_pkgs <- installed.packages(lib.loc = deploy_lib)[, "Version"]
+if (!identical(unname(deploy_pkgs["BH"]), "1.90.0-1")) {
+    install.packages(
+        "https://cran.r-project.org/src/contrib/Archive/BH/BH_1.90.0-1.tar.gz",
+        repos = NULL, type = "source", lib = deploy_lib
+    )
+}
+if (!"BiocParallel" %in% names(deploy_pkgs)) {
+    install.packages(
+        "BiocParallel",
+        repos = BiocManager::repositories()[["BioCsoft"]],
+        type = "source", lib = deploy_lib
+    )
+}
+packageVersion("BH") # should be 1.90.0.1
+packageVersion("BiocParallel") # should be 1.48.0
+options(rsconnect.available_packages_filters = list(function(db) {
+    db[!grepl("/src/contrib/Transit$", db[, "Repository"]), , drop = FALSE]
+}))
 
 ## Workaround for renv: don't stop because rtracklayer 1.73.0 is not the
 ## latest Bioconductor 3.24 version
