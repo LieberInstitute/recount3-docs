@@ -150,13 +150,13 @@ visitors_card <- card(
     card_body(
         tags$p(
             class = "text-muted",
-            "The number of visitors to the recount3 websites (this app, ",
+            "The number of engaged visits to the recount3 websites (this app, ",
             ext_link("rna.recount.bio", "https://rna.recount.bio/"),
             ", the ",
             docs_link("documentation", "index"),
             ", and the ",
             ext_link("recount3 R package website", "https://research.libd.org/recount3/"),
-            ") by country, from Google Analytics. We started collecting this information in December 2026. ",
+            ") by country over the last 12 months, from Google Analytics. Engaged visits last longer than 10 seconds or view more than one page, which leaves out most visits from bots. We started collecting this information in December 2026. ",
             ext_link("Open the full report", visitors_report_url),
             "."
         ),
