@@ -276,48 +276,48 @@ div.csl-indent {
 <div id="quick-recount3" class="section level2 hasAnchor" number="2.1">
 <h2><span class="header-section-number">2.1</span> Quick recount3<a href="quick-access.html#quick-recount3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>If you want to access the data <em><a href="https://bioconductor.org/packages/3.24/recount3">recount3</a></em>, here’s some R code that you can use. See the <a href="bioconductor.html#bioconductor">Bioconductor chapter</a> for the full output of these commands and more details.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="quick-access.html#cb4-1" tabindex="-1"></a><span class="do">## Install the recount3 R/Bioconductor package</span></span>
-<span id="cb4-2"><a href="quick-access.html#cb4-2" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">&quot;BiocManager&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb4-3"><a href="quick-access.html#cb4-3" tabindex="-1"></a>    <span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
-<span id="cb4-4"><a href="quick-access.html#cb4-4" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;recount3&quot;</span>)</span>
-<span id="cb4-5"><a href="quick-access.html#cb4-5" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="quick-access.html#cb4-6" tabindex="-1"></a><span class="do">## Load recount3 R package</span></span>
-<span id="cb4-7"><a href="quick-access.html#cb4-7" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;recount3&quot;</span>)</span>
-<span id="cb4-8"><a href="quick-access.html#cb4-8" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="quick-access.html#cb4-9" tabindex="-1"></a><span class="do">## Find all available human projects</span></span>
-<span id="cb4-10"><a href="quick-access.html#cb4-10" tabindex="-1"></a>human_projects <span class="ot">&lt;-</span> <span class="fu">available_projects</span>()</span>
-<span id="cb4-11"><a href="quick-access.html#cb4-11" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="quick-access.html#cb4-12" tabindex="-1"></a><span class="do">## Find the project you are interested in,</span></span>
-<span id="cb4-13"><a href="quick-access.html#cb4-13" tabindex="-1"></a><span class="do">## here we use SRP009615 as an example</span></span>
-<span id="cb4-14"><a href="quick-access.html#cb4-14" tabindex="-1"></a>proj_info <span class="ot">&lt;-</span> <span class="fu">subset</span>(</span>
-<span id="cb4-15"><a href="quick-access.html#cb4-15" tabindex="-1"></a>    human_projects,</span>
-<span id="cb4-16"><a href="quick-access.html#cb4-16" tabindex="-1"></a>    project <span class="sc">==</span> <span class="st">&quot;SRP009615&quot;</span> <span class="sc">&amp;</span> project_type <span class="sc">==</span> <span class="st">&quot;data_sources&quot;</span></span>
-<span id="cb4-17"><a href="quick-access.html#cb4-17" tabindex="-1"></a>)</span>
-<span id="cb4-18"><a href="quick-access.html#cb4-18" tabindex="-1"></a></span>
-<span id="cb4-19"><a href="quick-access.html#cb4-19" tabindex="-1"></a><span class="do">## Create a RangedSummarizedExperiment (RSE) object at the gene level</span></span>
-<span id="cb4-20"><a href="quick-access.html#cb4-20" tabindex="-1"></a>rse_gene_SRP009615 <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info)</span>
-<span id="cb4-21"><a href="quick-access.html#cb4-21" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="quick-access.html#cb4-22" tabindex="-1"></a><span class="do">## Explore that RSE object</span></span>
-<span id="cb4-23"><a href="quick-access.html#cb4-23" tabindex="-1"></a>rse_gene_SRP009615</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="quick-access.html#cb6-1" tabindex="-1"></a><span class="do">## Install the recount3 R/Bioconductor package</span></span>
+<span id="cb6-2"><a href="quick-access.html#cb6-2" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">&quot;BiocManager&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb6-3"><a href="quick-access.html#cb6-3" tabindex="-1"></a>    <span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
+<span id="cb6-4"><a href="quick-access.html#cb6-4" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;recount3&quot;</span>)</span>
+<span id="cb6-5"><a href="quick-access.html#cb6-5" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="quick-access.html#cb6-6" tabindex="-1"></a><span class="do">## Load recount3 R package</span></span>
+<span id="cb6-7"><a href="quick-access.html#cb6-7" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;recount3&quot;</span>)</span>
+<span id="cb6-8"><a href="quick-access.html#cb6-8" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="quick-access.html#cb6-9" tabindex="-1"></a><span class="do">## Find all available human projects</span></span>
+<span id="cb6-10"><a href="quick-access.html#cb6-10" tabindex="-1"></a>human_projects <span class="ot">&lt;-</span> <span class="fu">available_projects</span>()</span>
+<span id="cb6-11"><a href="quick-access.html#cb6-11" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="quick-access.html#cb6-12" tabindex="-1"></a><span class="do">## Find the project you are interested in,</span></span>
+<span id="cb6-13"><a href="quick-access.html#cb6-13" tabindex="-1"></a><span class="do">## here we use SRP009615 as an example</span></span>
+<span id="cb6-14"><a href="quick-access.html#cb6-14" tabindex="-1"></a>proj_info <span class="ot">&lt;-</span> <span class="fu">subset</span>(</span>
+<span id="cb6-15"><a href="quick-access.html#cb6-15" tabindex="-1"></a>    human_projects,</span>
+<span id="cb6-16"><a href="quick-access.html#cb6-16" tabindex="-1"></a>    project <span class="sc">==</span> <span class="st">&quot;SRP009615&quot;</span> <span class="sc">&amp;</span> project_type <span class="sc">==</span> <span class="st">&quot;data_sources&quot;</span></span>
+<span id="cb6-17"><a href="quick-access.html#cb6-17" tabindex="-1"></a>)</span>
+<span id="cb6-18"><a href="quick-access.html#cb6-18" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="quick-access.html#cb6-19" tabindex="-1"></a><span class="do">## Create a RangedSummarizedExperiment (RSE) object at the gene level</span></span>
+<span id="cb6-20"><a href="quick-access.html#cb6-20" tabindex="-1"></a>rse_gene_SRP009615 <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info)</span>
+<span id="cb6-21"><a href="quick-access.html#cb6-21" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="quick-access.html#cb6-22" tabindex="-1"></a><span class="do">## Explore that RSE object</span></span>
+<span id="cb6-23"><a href="quick-access.html#cb6-23" tabindex="-1"></a>rse_gene_SRP009615</span></code></pre></div>
 </div>
 <div id="quick-snapcount" class="section level2 hasAnchor" number="2.2">
 <h2><span class="header-section-number">2.2</span> Quick snapcount<a href="quick-access.html#quick-snapcount" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>If you want to access the data through queries such as a set of regions or annotation features instead of downloading the data at a project-level, we recommend using <em><a href="https://bioconductor.org/packages/3.24/snapcount">snapcount</a></em>. It is an R/Bioconductor package for interfacing with Snaptron’s REST API. Here’s some example code you can use to get started with <code>snapcount</code>.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="quick-access.html#cb5-1" tabindex="-1"></a><span class="do">## Install the snapcount R/Bioconductor package</span></span>
-<span id="cb5-2"><a href="quick-access.html#cb5-2" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">&quot;BiocManager&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb5-3"><a href="quick-access.html#cb5-3" tabindex="-1"></a>    <span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
-<span id="cb5-4"><a href="quick-access.html#cb5-4" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;snapcount&quot;</span>)</span>
-<span id="cb5-5"><a href="quick-access.html#cb5-5" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="quick-access.html#cb5-6" tabindex="-1"></a><span class="do">## Load snapcount R package</span></span>
-<span id="cb5-7"><a href="quick-access.html#cb5-7" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;snapcount&quot;</span>)</span>
-<span id="cb5-8"><a href="quick-access.html#cb5-8" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="quick-access.html#cb5-9" tabindex="-1"></a><span class="do">## snapcount can be used with either a procedural interface</span></span>
-<span id="cb5-10"><a href="quick-access.html#cb5-10" tabindex="-1"></a><span class="fu">query_jx</span>(<span class="at">compilation =</span> <span class="st">&quot;gtex&quot;</span>, <span class="at">regions =</span> <span class="st">&quot;CD99&quot;</span>)</span>
-<span id="cb5-11"><a href="quick-access.html#cb5-11" tabindex="-1"></a><span class="fu">query_jx</span>(<span class="at">compilation =</span> <span class="st">&quot;gtex&quot;</span>, <span class="at">regions =</span> <span class="st">&quot;CD99&quot;</span>, <span class="at">range_filters =</span> samples_count <span class="sc">==</span> <span class="dv">10</span>)</span>
-<span id="cb5-12"><a href="quick-access.html#cb5-12" tabindex="-1"></a></span>
-<span id="cb5-13"><a href="quick-access.html#cb5-13" tabindex="-1"></a><span class="do">## or using the query-builder class</span></span>
-<span id="cb5-14"><a href="quick-access.html#cb5-14" tabindex="-1"></a>sb <span class="ot">&lt;-</span> SnaptronQueryBuilder<span class="sc">$</span><span class="fu">new</span>()</span>
-<span id="cb5-15"><a href="quick-access.html#cb5-15" tabindex="-1"></a>sb<span class="sc">$</span><span class="fu">compilation</span>(<span class="st">&quot;gtex&quot;</span>)<span class="sc">$</span><span class="fu">regions</span>(<span class="st">&quot;CD99&quot;</span>)<span class="sc">$</span><span class="fu">query_jx</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="quick-access.html#cb7-1" tabindex="-1"></a><span class="do">## Install the snapcount R/Bioconductor package</span></span>
+<span id="cb7-2"><a href="quick-access.html#cb7-2" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">&quot;BiocManager&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb7-3"><a href="quick-access.html#cb7-3" tabindex="-1"></a>    <span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
+<span id="cb7-4"><a href="quick-access.html#cb7-4" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;snapcount&quot;</span>)</span>
+<span id="cb7-5"><a href="quick-access.html#cb7-5" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="quick-access.html#cb7-6" tabindex="-1"></a><span class="do">## Load snapcount R package</span></span>
+<span id="cb7-7"><a href="quick-access.html#cb7-7" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;snapcount&quot;</span>)</span>
+<span id="cb7-8"><a href="quick-access.html#cb7-8" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="quick-access.html#cb7-9" tabindex="-1"></a><span class="do">## snapcount can be used with either a procedural interface</span></span>
+<span id="cb7-10"><a href="quick-access.html#cb7-10" tabindex="-1"></a><span class="fu">query_jx</span>(<span class="at">compilation =</span> <span class="st">&quot;gtex&quot;</span>, <span class="at">regions =</span> <span class="st">&quot;CD99&quot;</span>)</span>
+<span id="cb7-11"><a href="quick-access.html#cb7-11" tabindex="-1"></a><span class="fu">query_jx</span>(<span class="at">compilation =</span> <span class="st">&quot;gtex&quot;</span>, <span class="at">regions =</span> <span class="st">&quot;CD99&quot;</span>, <span class="at">range_filters =</span> samples_count <span class="sc">==</span> <span class="dv">10</span>)</span>
+<span id="cb7-12"><a href="quick-access.html#cb7-12" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="quick-access.html#cb7-13" tabindex="-1"></a><span class="do">## or using the query-builder class</span></span>
+<span id="cb7-14"><a href="quick-access.html#cb7-14" tabindex="-1"></a>sb <span class="ot">&lt;-</span> SnaptronQueryBuilder<span class="sc">$</span><span class="fu">new</span>()</span>
+<span id="cb7-15"><a href="quick-access.html#cb7-15" tabindex="-1"></a>sb<span class="sc">$</span><span class="fu">compilation</span>(<span class="st">&quot;gtex&quot;</span>)<span class="sc">$</span><span class="fu">regions</span>(<span class="st">&quot;CD99&quot;</span>)<span class="sc">$</span><span class="fu">query_jx</span>()</span></code></pre></div>
 </div>
 <div id="quick-raw-files" class="section level2 hasAnchor" number="2.3">
 <h2><span class="header-section-number">2.3</span> Quick raw files<a href="quick-access.html#quick-raw-files" class="anchor-section" aria-label="Anchor link to header"></a></h2>
