@@ -184,9 +184,9 @@ annotation_choices <- function(organism) {
 ## Data Studio (formerly Looker Studio) report with the visitors to the
 ## recount3 websites by country, from Google Analytics
 visitors_report_url <-
-    "https://datastudio.google.com/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d"
+    "https://datastudio.google.com/reporting/b3b9b74d-96d9-4ab2-ad39-6a0e99265664"
 visitors_embed_url <-
-    "https://datastudio.google.com/embed/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d/page/oJUFG"
+    "https://datastudio.google.com/embed/reporting/b3b9b74d-96d9-4ab2-ad39-6a0e99265664/page/U2eFG"
 
 ## R session information, shown at the end of the Help tab because it's
 ## useful for diagnosing problems with the app. It's computed once, when the

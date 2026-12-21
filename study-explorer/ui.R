@@ -167,8 +167,8 @@ visitors_card <- card(
             class = "ga-map visitors-map",
             `data-src` = visitors_embed_url,
             `data-title` = "Visitors to the recount3 websites by country",
-            `data-canvas` = "1000x450",
-            `data-parts` = "map:22,29,635,400;table:657,29,331,400"
+            `data-canvas` = "1000x449",
+            `data-parts` = "map:15,30,552,405;table:567,30,400,405"
         )
     )
 )
