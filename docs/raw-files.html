@@ -1229,11 +1229,11 @@ div.csl-indent {
 <span id="cb71-5"><a href="raw-files.html#cb71-5" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;jxn&quot;</span></span>
 <span id="cb71-6"><a href="raw-files.html#cb71-6" tabindex="-1"></a>)</span>
 <span id="cb71-7"><a href="raw-files.html#cb71-7" tabindex="-1"></a>jxn_files <span class="ot">&lt;-</span> <span class="fu">vapply</span>(jxn_files, recount3<span class="sc">::</span>file_retrieve, <span class="fu">character</span>(<span class="dv">1</span>))</span></code></pre></div>
-<pre><code>## ℹ 2026-12-21 18:49:42 caching file sra.junctions.SRP009615.ALL.MM.gz.
+<pre><code>## ℹ 2026-12-22 01:02:18 caching file sra.junctions.SRP009615.ALL.MM.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/junctions/15/SRP009615/sra.junctions.SRP009615.ALL.MM.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-21 18:49:43 caching file sra.junctions.SRP009615.ALL.RR.gz.
+<pre><code>## ℹ 2026-12-22 01:02:19 caching file sra.junctions.SRP009615.ALL.RR.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/junctions/15/SRP009615/sra.junctions.SRP009615.ALL.RR.gz&#39;</code></pre>
-<pre><code>## ℹ 2026-12-21 18:49:44 caching file sra.junctions.SRP009615.ALL.ID.gz.
+<pre><code>## ℹ 2026-12-22 01:02:20 caching file sra.junctions.SRP009615.ALL.ID.gz.
 ## adding rname &#39;http://duffel.rail.bio/recount3/human/data_sources/sra/junctions/15/SRP009615/sra.junctions.SRP009615.ALL.ID.gz&#39;</code></pre>
 <div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="raw-files.html#cb75-1" tabindex="-1"></a><span class="do">## The first lines of the MM file</span></span>
 <span id="cb75-2"><a href="raw-files.html#cb75-2" tabindex="-1"></a><span class="fu">readLines</span>(jxn_files[<span class="fu">grep</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">.MM</span><span class="sc">\\</span><span class="st">.gz$&quot;</span>, jxn_files)], <span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div>
@@ -1265,7 +1265,7 @@ div.csl-indent {
 <span id="cb77-21"><a href="raw-files.html#cb77-21" tabindex="-1"></a>jxn_metadata <span class="ot">&lt;-</span> recount3<span class="sc">::</span><span class="fu">read_metadata</span>(recount3<span class="sc">::</span><span class="fu">file_retrieve</span>(</span>
 <span id="cb77-22"><a href="raw-files.html#cb77-22" tabindex="-1"></a>    metadata_files[<span class="fu">grep</span>(<span class="st">&quot;recount_project&quot;</span>, metadata_files)]</span>
 <span id="cb77-23"><a href="raw-files.html#cb77-23" tabindex="-1"></a>))</span></code></pre></div>
-<pre><code>## ℹ 2026-12-21 18:49:47 caching file sra.recount_project.SRP009615.MD.gz.</code></pre>
+<pre><code>## ℹ 2026-12-22 01:02:25 caching file sra.recount_project.SRP009615.MD.gz.</code></pre>
 <div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="raw-files.html#cb79-1" tabindex="-1"></a>jxn_counts <span class="ot">&lt;-</span> jxn_counts[, <span class="fu">match</span>(jxn_metadata<span class="sc">$</span>rail_id, jxn_samples<span class="sc">$</span>rail_id)]</span>
 <span id="cb79-2"><a href="raw-files.html#cb79-2" tabindex="-1"></a><span class="fu">colnames</span>(jxn_counts) <span class="ot">&lt;-</span> jxn_metadata<span class="sc">$</span>external_id</span>
 <span id="cb79-3"><a href="raw-files.html#cb79-3" tabindex="-1"></a></span>
@@ -1275,20 +1275,20 @@ div.csl-indent {
 <span id="cb79-7"><a href="raw-files.html#cb79-7" tabindex="-1"></a>    <span class="at">project_home =</span> <span class="st">&quot;data_sources/sra&quot;</span>,</span>
 <span id="cb79-8"><a href="raw-files.html#cb79-8" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;jxn&quot;</span></span>
 <span id="cb79-9"><a href="raw-files.html#cb79-9" tabindex="-1"></a>)</span></code></pre></div>
-<pre><code>## ℹ 2026-12-21 18:49:47 downloading and reading the metadata.
-## ℹ 2026-12-21 18:49:47 caching file sra.sra.SRP009615.MD.gz.
-## ℹ 2026-12-21 18:49:48 caching file sra.recount_project.SRP009615.MD.gz.
-## ℹ 2026-12-21 18:49:48 caching file sra.recount_qc.SRP009615.MD.gz.
-## ℹ 2026-12-21 18:49:48 caching file sra.recount_seq_qc.SRP009615.MD.gz.
-## ℹ 2026-12-21 18:49:48 caching file sra.recount_pred.SRP009615.MD.gz.
-## ℹ 2026-12-21 18:49:49 downloading and reading the feature information.
-## ℹ 2026-12-21 18:49:49 caching file sra.junctions.SRP009615.ALL.RR.gz.
-## ℹ 2026-12-21 18:49:51 downloading and reading the counts: 12 samples across
+<pre><code>## ℹ 2026-12-22 01:02:25 downloading and reading the metadata.
+## ℹ 2026-12-22 01:02:25 caching file sra.sra.SRP009615.MD.gz.
+## ℹ 2026-12-22 01:02:25 caching file sra.recount_project.SRP009615.MD.gz.
+## ℹ 2026-12-22 01:02:26 caching file sra.recount_qc.SRP009615.MD.gz.
+## ℹ 2026-12-22 01:02:26 caching file sra.recount_seq_qc.SRP009615.MD.gz.
+## ℹ 2026-12-22 01:02:27 caching file sra.recount_pred.SRP009615.MD.gz.
+## ℹ 2026-12-22 01:02:27 downloading and reading the feature information.
+## ℹ 2026-12-22 01:02:27 caching file sra.junctions.SRP009615.ALL.RR.gz.
+## ℹ 2026-12-22 01:02:30 downloading and reading the counts: 12 samples across
 ##   281448 features.
-## ℹ 2026-12-21 18:49:51 caching file sra.junctions.SRP009615.ALL.MM.gz.
-## ℹ 2026-12-21 18:49:52 matching exon-exon junction counts with the metadata.
-## ℹ 2026-12-21 18:49:52 caching file sra.junctions.SRP009615.ALL.ID.gz.
-## ℹ 2026-12-21 18:49:52 constructing the &lt;RangedSummarizedExperiment&gt; (`rse`)
+## ℹ 2026-12-22 01:02:30 caching file sra.junctions.SRP009615.ALL.MM.gz.
+## ℹ 2026-12-22 01:02:30 matching exon-exon junction counts with the metadata.
+## ℹ 2026-12-22 01:02:31 caching file sra.junctions.SRP009615.ALL.ID.gz.
+## ℹ 2026-12-22 01:02:31 constructing the &lt;RangedSummarizedExperiment&gt; (`rse`)
 ##   object.</code></pre>
 <div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="raw-files.html#cb81-1" tabindex="-1"></a><span class="do">## (create_rse() combines several metadata files, so its samples can be in a</span></span>
 <span id="cb81-2"><a href="raw-files.html#cb81-2" tabindex="-1"></a><span class="do">## different order)</span></span>
