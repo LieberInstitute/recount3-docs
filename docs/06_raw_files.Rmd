@@ -67,7 +67,9 @@ These are the annotation file extensions; human (hg38):
 
 * Gencode v26: `G026`
 * Gencode v29: `G029`
-* RefSeq: `R109`
+* Gencode v50: `G050` ([new](#new-annotations))
+* RefSeq (annotation release 109): `R109`
+* RefSeq (`RS_2026_11`): `R202611` ([new](#new-annotations))
 * FANTOM6_cat: `F006`
 * ERCC: `ERCC`
 * SIRV: `SIRV`
@@ -75,6 +77,7 @@ These are the annotation file extensions; human (hg38):
 Mouse (mm10):
 
 * Gencode v23: `M023`
+* Gencode v25: `M025` ([new](#new-annotations))
 * ERCC: `ERCC`
 * SIRV: `SIRV`
 
@@ -191,15 +194,15 @@ The URL structure is:
 * exon: `<recount3_url>`/`<organism>`/data_sources/`<data_source>`/exon_sums/`<last 2 project letters or digits>`/`<project>`/`<data_source>`.exon_sums.`<project>`.`<annotation file extension>`.gz
 * junctions: `<recount3_url>`/`<organism>`/data_sources/`<data_source>`/junctions/`<last 2 project letters or digits>`/`<project>`/`<data_source>`.junctions.`<project>`.`<junction type: typically ALL>`.`<junction file extension: RR, MM or ID>`.gz ^[Only GTEx and TCGA have junction type `UNIQUE` available in addition to `ALL`.]
 
-### Projects with wrong gene and exon counts {#wrong-counts}
+### Projects that had wrong gene and exon counts {#wrong-counts}
 
-The gene and exon count files of 1,843 mouse SRA projects from the original `recount3` release have wrong values for many genes. All of these projects have IDs ending in 3 (866 projects) or 5 (977 projects), such as [SRP170963](https://github.com/LieberInstitute/recount3/issues/62), since they were processed together by Monorail. For each sample, the counts are correct for the first chromosomes in alphabetical order (like `chr1` and `chr10` to `chr14`), but starting at some point (like `chr15`, `chr16` or `chr5`), many genes have values that don't match the base-pair coverage BigWig files. `chrM` is always affected. The wrong values can make the counts of a sample several times larger than its coverage. The BigWig files and the `recount_qc` sample metadata of these projects are correct. No human project is affected, nor any other mouse project that we could check (a few projects don't have BigWig files).
+The original `recount3` release had wrong gene and exon counts for 2,197 mouse SRA projects, such as the one reported in [this issue](https://github.com/LieberInstitute/recount3/issues/62), and wrong exon counts for 805 human SRA projects. **These files have been corrected.** See [What's New](#whats-new) for the list of affected projects and samples, what to do if you used them, and all the other corrections.
 
-We found these projects by comparing the `chrM` gene counts of the first and last samples of every human and mouse project to their BigWig files. The list of affected projects is available in the `recount3` R/Bioconductor package with `system.file("extdata", "wrong_counts_projects.csv", package = "recount3")`, and the code we used and the results for every project are in the [`data-raw/wrong_counts_projects`](https://github.com/LieberInstitute/recount3/tree/devel/data-raw/wrong_counts_projects) directory of the `recount3` GitHub repository. Starting with `recount3` versions 1.25.16 (Bioconductor devel) and 1.24.13 (Bioconductor 3.24), `recount3::create_rse()` and `recount3::create_rse_manual()` warn you when you load the gene or exon counts of one of these projects, and the [study explorer](#study-explorer) shows a warning when you select one of them.
+### Gene counts from the BigWig files {#counts-from-bigwig}
 
-We are working with the Monorail authors to regenerate the gene and exon count files of these projects from the Monorail output of each sample, which is correct. Check [this issue](https://github.com/LieberInstitute/recount3/issues/62) for any updates. Until then, you can compute the gene counts from the BigWig files, since the `recount3` gene counts are the base-pair coverage over the reduced exons of each gene. For example, with [`megadepth`](https://bioconductor.org/packages/megadepth):
+The `recount3` gene counts are the base-pair coverage over the reduced exons of each gene, so you can also compute them from the BigWig files, for example for your own annotation. With [`megadepth`](https://bioconductor.org/packages/megadepth):
 
-```{r "wrong_counts_bigwig", eval = FALSE}
+```{r "counts_from_bigwig", eval = FALSE}
 library("recount3")
 library("megadepth")
 library("rtracklayer")
@@ -233,7 +236,7 @@ stopifnot(identical(end(cov), end(rexons)))
 gene_counts <- tapply(cov$score, names(rexons), sum)
 ```
 
-For the genes that are not affected, these values are exactly the same as the `recount3` gene counts.
+These values are the same as the `recount3` gene counts.
 
 ### Exon-exon junction files {#junction-files}
 
@@ -374,7 +377,7 @@ The URL structure is:
 
 ## Sample-level BigWig files
 
-Each sample in recount3 (that is, each sample in the [metadata tables](#missing-runs)) has a bigWig file publicly available and whose URL can be obtained using `recount3::locate_url()`. Below we show the URL for one such sample. 
+Nearly all the samples in recount3 (that is, the samples in the [metadata tables](#missing-runs)) have a bigWig file publicly available, whose URL can be obtained using `recount3::locate_url()`. The exceptions are [12,145 samples](#new-annotations) of projects that were added after the original release. Below we show the URL for one such sample. 
 
 ```{r "example_bigWig_URL"}
 locate_url(

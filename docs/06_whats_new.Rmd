@@ -1,0 +1,110 @@
+# What's New {#whats-new}
+
+```{r "whats_new_date", include = FALSE}
+## TODO before publishing this page: the date when the files were uploaded to AWS
+upload_date <- "UPLOAD DATE"
+```
+
+On `r upload_date` we made the first large update of the human and mouse files since the original `recount3` release:
+
+* [**New annotations**](#new-annotations): gene and exon counts for GENCODE v50 and a 2026 version of RefSeq for human, and for GENCODE M25 for mouse.
+* [**Corrected files**](#corrected-files): gene and exon counts of 2,197 mouse projects, exon counts of 805 human projects, and a few other files.
+
+The rat, pig, and rabbit files did not change.
+
+## What you need to do {#whats-new-to-do}
+
+1. **Update the `recount3` R/Bioconductor package** to version 1.24.23 or later (Bioconductor 3.24), or 1.25.26 or later (Bioconductor devel):
+
+    ```{r "whats_new_install", eval = FALSE}
+    BiocManager::install("recount3")
+    packageVersion("recount3")
+    ```
+
+    | To use | Bioconductor 3.24 | Bioconductor devel |
+    | --- | --- | --- |
+    | The new annotations | 1.24.23 | 1.25.26 |
+    | Automatic download of the corrected files, if you have the old ones in your cache | 1.24.23 | 1.25.26 |
+    | The corrected files, without old ones in your cache | Any version | Any version |
+
+    Older versions of the package keep using the files that you downloaded before. If you can't update it, remove them with `recount3::recount3_cache_rm()`.
+
+2. **Check if the projects that you used are affected**, with the list of all the samples that changed:
+
+    ```{r "whats_new_check", eval = FALSE}
+    changed <- read.delim(gzcon(url(
+        "https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/changed_samples.tsv.gz"
+    )))
+
+    ## The samples of your project of interest, and what changed for each one:
+    ## genes, exons, junctions, recount_qc or BigWig
+    subset(changed, project == "SRP170963")
+    ```
+
+3. **If they are, download the data and run your analysis again.** In the affected parts of the genome, the old counts of a sample are those of another sample, so the results can change a lot, and also those of the genes that are not affected, because of the library sizes. Objects that you saved before, like the ones by `create_rse()`, still have the old counts.
+
+## New annotations {#new-annotations}
+
+| Organism | Annotation | `annotation` in `create_rse()` | File extension | Genes | Exons |
+| --- | --- | --- | --- | --- | --- |
+| human (hg38) | GENCODE v50 | `"gencode_v50"` | `G050` | 78,941 | 1,122,047 |
+| human (hg38) | RefSeq `RS_2026_11` | `"refseq_r202611"` | `R202611` | 59,274 | 388,596 |
+| mouse (mm10) | GENCODE M25, the last version for mm10 | `"gencode_v25"` | `M025` | 55,487 | 447,978 |
+
+```{r "whats_new_gencode_v50", eval = FALSE}
+## Gene counts with GENCODE v50
+proj_info <- subset(available_projects(), project == "SRP009615")
+rse <- create_rse(proj_info, annotation = "gencode_v50")
+```
+
+The default annotations are the same as before (GENCODE v26 for human and M23 for mouse), so your code gives the same genes unless you choose another one. The counts were made from the BigWig file of each sample, and mean the same as the others: base-pair coverage counts that you can transform with `recount3::transform_counts()`. There are some differences with the older annotations:
+
+* **The exon files have one row for each unique exon.** In the older GENCODE files, an exon is repeated for each of its transcripts. An exon of several genes has all of their ids in `gene_id`, separated by commas.
+* **They don't include the ERCC and SIRV spike-ins,** which have their own annotations.
+* **Don't compare library sizes between annotations.** Each one has different ribosomal and other very abundant RNAs. In some projects, the sum of the counts is up to 2.6 times larger in human with GENCODE v50 and RefSeq than with GENCODE v26, and up to 25% smaller in mouse with M25 than with M23.
+* **12,145 samples don't have them,** because their BigWig files are not available: those of 105 human and 23 mouse SRA projects that were added to `recount3` after 2020, and 831 samples of `ANSWER_ALS`. `create_rse()` drops these samples with a warning, or stops if the project has no other samples. They still have counts for the older annotations. [Here is the list](https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/release/samples_without_new_counts.tsv.gz).
+
+## Corrected files {#corrected-files}
+
+[Matthew Hirschey](https://github.com/matthewhirschey) reported in late 2026 that the counts of a mouse project [were wrong](https://github.com/LieberInstitute/recount3/issues/62). While correcting it, we checked the files of every human and mouse project, and found other errors:
+
+| What was wrong | Organism | Projects | Samples |
+| --- | --- | --- | --- |
+| **Gene and exon counts** of another sample in several chromosomes, always including `chrM` | mouse | 1,843, with IDs ending in 3 or 5 | 102,776 |
+| **Gene and exon counts** of another sample, only at the end of `chrY` (9 genes) | mouse | 354, with IDs ending in 8 | 9,468 |
+| **Exon counts** of another sample in `chr5` (from 34.9 Mb), `chr6` to `chr9`, `chrX`, `chrY`, and `chrM` | human | 467, with IDs ending in 4 | 15,472 |
+| **Exon counts** of another sample, only at the end of `chrY` | human | 338, with IDs ending in 9 | 7,751 |
+| **Samples missing** from the count files, which made `create_rse()` fail | mouse | 28 | 38 |
+| **Exon-exon junction counts** given to the wrong samples | human | 3: `BSP1_DLPFC`, `BSP2_DLPFC`, and `BSP2_HIPPO` | 1,203 |
+| **Exon-exon junction counts** incomplete | both | 9: SRP133209 (human), SRP029933, SRP117703, SRP118713, SRP126833, SRP150473, SRP165933, SRP200633, and SRP201993 | 9 |
+| **Gene counts** too small in up to 118 genes | human | 1: SRP076277 | 1 |
+| **BigWig files** that were damaged or empty | both | 27 mouse and 2 human | 264 |
+| **`recount_qc` values** that were 0 or incomplete | both | 34 mouse and 2 human | 48 |
+
+The human gene counts were right, except for one sample. In the gene and exon count errors, each affected sample had its own counts up to some row of the file, and from there on, the counts of another sample, which can be from a different study.
+
+Also:
+
+* The `recount_qc` metadata of most mouse projects had a typo in a column name: `Iintron_sum_%` is now `intron_sum_%`. The `recount3` package uses the right name for the old files too.
+* The `LIBD` project `DGGCL` (263 samples) had files, but was missing from the list of projects of `available_projects()`.
+* `create_rse()` no longer drops the 13,137 samples of 423 human projects that are not in the `recount_pred` metadata. Their `recount_pred` columns are `NA`.
+
+## How sure are we that the files are right now? {#whats-new-checks}
+
+Very sure for 98.5% of the 791 thousand human and mouse samples. For these, we compared the public files, after correcting them, with data that were not made from them:
+
+* **Gene and exon counts:** they are the ones from the output of Monorail for each sample, or from its BigWig file. We checked every sample, in all the chromosomes. For the exons of the human annotations other than the default one, we checked every row in 200 SRA projects chosen at random, and in the corrected projects.
+* **Exon-exon junctions:** the number of junctions and of reads of every sample are the ones in its `recount_qc` metadata, and the files that STAR made for each sample are complete.
+* **BigWig files:** the total coverage of each sample is the one in its `recount_qc` metadata, which was calculated from the alignments.
+* **New annotations:** the genes and exons that are the same in the old and new annotations have the same counts.
+
+For the other 1.5%, which are the 12,145 samples without BigWig files, we could only check that their files are complete and agree with each other. We didn't find any problem in them.
+
+We kept one known error: in the GENCODE M23 (default) gene counts of mouse, `ENSMUSG00000074994.5` (_Qser1_) has the counts of `ENSMUSG00000118575.1`, which has the same exons and one more. In the samples that we looked at, it makes them 0.02% larger, or doesn't change them. This is in all the mouse projects, and the GENCODE M25 counts don't have it. In addition, the `bp_length` of 39 genes of GENCODE v26 and 1 of M23 is not the length of their exons, which only changes their RPKM and TPM values.
+
+All the details are in the [`fix_counts_recount3_issue_62`](https://github.com/LieberInstitute/fix_counts_recount3_issue_62) repository:
+
+* [`CHECKS.md`](https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/CHECKS.md): all the checks, their results, and what we couldn't check.
+* [`release/README.md`](https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/release/README.md): the list of files and samples that changed.
+
+If you find something that looks wrong, please let us know [with a new issue](https://github.com/LieberInstitute/recount3/issues).

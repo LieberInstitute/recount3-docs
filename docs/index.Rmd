@@ -63,7 +63,8 @@ Annotations:
 
 * Gencode v26
 * Gencode v29
-* RefSeq
+* Gencode v50
+* RefSeq (annotation release 109, and `RS_2026_11`)
 * FANTOM6_cat
 * ERCC
 * SIRV
@@ -73,8 +74,9 @@ Annotations:
 Annotations:
 
 * Gencode v23
+* Gencode v25
 
-The gene and exon counts of 1,843 mouse SRA projects with IDs ending in 3 or 5 are wrong for many genes, while their BigWig files are correct. See [Projects with wrong gene and exon counts](#wrong-counts) for the details.
+**The files of some human and mouse projects were corrected, and new annotations were added.** If you used `recount3` before, see [What's New](#whats-new).
 
 ## Study explorer {#study-explorer}
 
