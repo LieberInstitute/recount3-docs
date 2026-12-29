@@ -65,8 +65,26 @@ get_proj_desc <-
 ## desc_human <- do.call(rbind, get_proj_desc(projects_human, meta_human))
 ## (and the same for mouse)
 ##
-## Since then, it is updated by only looking up the projects that are new.
+## Since then, it is updated by only looking up the projects that are new, and
+## updating the number of samples of the others.
 library("recount3")
+
+## The lists of projects and samples come from the recount3 server. To prepare
+## an update before the files are public, set RECOUNT3_PROJECTS_URL to a local
+## folder with the homes_index files and the lists of samples
+## (<organism>/data_sources/<source>/metadata/<source>.recount_project.MD.gz)
+projects_url <- Sys.getenv(
+    "RECOUNT3_PROJECTS_URL",
+    getOption("recount3_url", "http://duffel.rail.bio/recount3")
+)
+
+## The samples without BigWig files, which don't have counts for the
+## annotations added in December 2026 (GENCODE v50, RefSeq R202611 and
+## GENCODE M25)
+samples_without_bigwigs_file <- Sys.getenv(
+    "SAMPLES_WITHOUT_BIGWIGS",
+    "https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/samples_without_new_counts.tsv.gz"
+)
 
 ## Older versions of projects_meta lack these columns. All projects from the
 ## original recount3 release (human and mouse) have BigWig files as well as
@@ -79,22 +97,37 @@ if (!"has_seq_qc_pred" %in% colnames(projects_meta)) {
     projects_meta$has_seq_qc_pred <- TRUE
 }
 
+## Not used anymore: the wrong counts were corrected in the December 2026
+## update. n_bigwigs is calculated again below.
+projects_meta$has_wrong_counts <- NULL
+projects_meta$n_bigwigs <- NULL
+
 ## All the projects currently available from recount3
 projects <- do.call(rbind, lapply(
     c("human", "mouse", "rat", "pig", "rabbit"),
-    available_projects
+    available_projects,
+    recount3_url = projects_url
 ))
 dim(projects)
-# [1] 19004     6
+# [1] 19005     6
 
 ## Find the new projects
 project_key <- function(x) {
     paste(x$organism, x$project_home, x$project)
 }
 stopifnot(all(project_key(projects_meta) %in% project_key(projects)))
+
+## Update the number of samples of the projects that we already had
+n_samples <- as.integer(projects$n_samples)[
+    match(project_key(projects_meta), project_key(projects))
+]
+table(n_samples - as.integer(projects_meta$n_samples))
+projects_meta$n_samples <- n_samples
+projects$n_samples <- as.integer(projects$n_samples)
 projects_new <-
     projects[!project_key(projects) %in% project_key(projects_meta), ]
 table(projects_new$organism, projects_new$file_source)
+## In December 2026, only human LIBD DGGCL. Before that:
 #
 #          ANSWER_ALS ega LIBD sra TARGET_ALS
 #   human           4   3    3 125          5
@@ -106,14 +139,18 @@ table(projects_new$organism, projects_new$file_source)
 ## Get the title and abstract of the new sra projects. For the projects from
 ## other data sources, get_proj_desc() returns placeholders that are replaced
 ## below.
+projects_new <- projects_new[order(projects_new$organism), ]
 desc_new <- do.call(rbind, purrr::map(
     split(projects_new, projects_new$organism),
     function(x) {
         do.call(rbind, get_proj_desc(x, get_metadata_files(x)))
     }
 ))
-projects_new <- projects_new[order(projects_new$organism), ]
-projects_new <- cbind(projects_new, desc_new)
+projects_new <- cbind(
+    projects_new,
+    study_title = as.character(desc_new$study_title),
+    study_abstract = as.character(desc_new$study_abstract)
+)
 
 ## Add titles and abstracts for the data sources added after the original
 ## recount3 release
@@ -147,7 +184,8 @@ for (source in names(new_sources)) {
 ## for the first sample of each project
 samples <- do.call(rbind, lapply(
     c("human", "mouse", "rat", "pig", "rabbit"),
-    available_samples
+    available_samples,
+    recount3_url = projects_url
 ))
 projects_new$has_bigwigs <-
     purrr::map_lgl(seq_len(nrow(projects_new)), function(i) {
@@ -212,8 +250,43 @@ projects_meta <- rbind(
     projects_meta,
     projects_new[, colnames(projects_meta)]
 )
+
+## Number of samples with BigWig files, which are also the ones with counts for
+## the annotations added in December 2026. It can be lower than n_samples: in
+## ANSWER_ALS_V5, it's 452 of the 1,117 samples.
+samples_without_bigwigs <- read.delim(
+    if (grepl("^https?://", samples_without_bigwigs_file)) {
+        gzcon(url(samples_without_bigwigs_file))
+    } else {
+        samples_without_bigwigs_file
+    },
+    colClasses = "character"
+)
+samples_without_bigwigs$key <- paste(
+    samples_without_bigwigs$organism,
+    paste0("data_sources/", samples_without_bigwigs$source),
+    samples_without_bigwigs$project
+)
+stopifnot(all(samples_without_bigwigs$key %in% project_key(projects_meta)))
+projects_meta$n_bigwigs <- projects_meta$n_samples - tabulate(
+    match(samples_without_bigwigs$key, project_key(projects_meta)),
+    nbins = nrow(projects_meta)
+)
+stopifnot(all(projects_meta$n_bigwigs >= 0))
+## The projects where the first sample has a BigWig file
+table(first = projects_meta$has_bigwigs, any = projects_meta$n_bigwigs > 0)
+projects_meta$has_bigwigs <- projects_meta$n_bigwigs > 0
+
+## The samples without BigWig files of the projects where others have them
+samples_without_bigwigs <- samples_without_bigwigs[
+    samples_without_bigwigs$key %in%
+        project_key(projects_meta)[projects_meta$has_bigwigs],
+    c("organism", "source", "project", "external_id")
+]
+rownames(projects_meta) <- NULL
+rownames(samples_without_bigwigs) <- NULL
 dim(projects_meta)
-# [1] 19004    10
+# [1] 19005    11
 
 ## Add manually the abstract and titles for GTEx
 projects_meta$study_title[projects_meta$file_source == "gtex"] <- paste(
@@ -227,7 +300,7 @@ projects_meta$study_title[projects_meta$file_source == "tcga"] <- paste(
 )
 projects_meta$study_abstract[projects_meta$file_source == "tcga"] <- "The Cancer Genome Atlas (TCGA), a landmark cancer genomics program, molecularly characterized over 20,000 primary cancer and matched normal samples spanning 33 cancer types. This joint effort between the National Cancer Institute and the National Human Genome Research Institute began in 2006, bringing together researchers from diverse disciplines and multiple institutions. Check <https://www.cancer.gov/about-nci/organization/ccg/research/structural-genomics/tcga> for more information on the TCGA project."
 
-save(projects_meta,
+save(projects_meta, samples_without_bigwigs,
     file = here::here("study-explorer", "projects_meta.Rdata")
 )
 
