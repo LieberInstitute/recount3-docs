@@ -119,11 +119,6 @@ projects_meta$project_html <- paste0(
     "<span class='project-id'>",
     projects_meta$project,
     "</span>",
-    ifelse(
-        projects_meta$has_wrong_counts,
-        "<span class='badge text-bg-danger ms-1' title='The gene and exon counts of this project have known problems'>counts issue</span>",
-        ""
-    ),
     ## Only shown on phones, where the Title column is hidden
     "<div class='mobile-title d-sm-none'>",
     htmltools::htmlEscape(projects_meta$study_title),

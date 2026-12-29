@@ -131,11 +131,7 @@ find_panel <- layout_sidebar(
             tags$p(
                 class = "small text-muted mb-2",
                 icon("hand-pointer"),
-                " Click a row to select a project. Projects marked ",
-                tags$span(class = "badge text-bg-danger", "counts issue"),
-                " have ",
-                docs_link("known problems in their gene and exon counts", "raw-files", "wrong-counts"),
-                "."
+                " Click a row to select a project."
             ),
             DTOutput("metadata", height = "auto", fill = FALSE)
         )
@@ -345,10 +341,10 @@ help_panel <- tags$div(
                     )
                 ),
                 glossary_item(
-                    "Counts issue",
+                    "Corrected files",
                     tags$p(
-                        "1,843 mouse SRA projects with IDs ending in 3 or 5 have wrong values for many genes in their gene and exon count files. Their BigWig coverage files are correct, so you can compute the counts from them. ",
-                        docs_link("Projects with wrong gene and exon counts", "raw-files", "wrong-counts"),
+                        "The gene and exon counts of some projects were wrong in the original release, and have been corrected. If you used recount3 before, see ",
+                        docs_link("What's New", "whats-new", "corrected-files"),
                         "."
                     )
                 )

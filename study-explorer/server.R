@@ -301,24 +301,6 @@ shinyServer(function(input, output, session) {
                         tags$p(cur$study_abstract)
                     )
                 },
-                if (cur$has_wrong_counts) {
-                    tags$div(
-                        class = "alert alert-danger d-flex gap-3 align-items-start",
-                        role = "alert",
-                        icon("triangle-exclamation", class = "fa-lg mt-1"),
-                        tags$div(
-                            tags$strong("The gene and exon counts of this project are wrong for many genes."),
-                            " For each sample, the counts are correct for the first chromosomes in alphabetical order, but starting at some point many counts don't match the base-pair coverage BigWig files, which are correct. This affects 1,843 mouse SRA projects with IDs ending in 3 or 5. Until these files are fixed, you can compute the counts from the BigWig files. See the ",
-                            docs_link("recount3 documentation", "raw-files", "wrong-counts"),
-                            " and ",
-                            ext_link(
-                                "this issue",
-                                "https://github.com/LieberInstitute/recount3/issues/62"
-                            ),
-                            " for the details and any updates."
-                        )
-                    )
-                },
                 tags$div(
                     class = "annotation-picker",
                     selectInput(
