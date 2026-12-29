@@ -79,6 +79,7 @@ The default annotations are the same as before (GENCODE v26 for human and M23 fo
 | **Exon-exon junction counts** incomplete | both | 9: SRP133209 (human), SRP029933, SRP117703, SRP118713, SRP126833, SRP150473, SRP165933, SRP200633, and SRP201993 | 9 |
 | **Gene counts** too small in up to 118 genes | human | 1: SRP076277 | 1 |
 | **BigWig files** that were damaged or empty | both | 27 mouse and 2 human | 264 |
+| **BigWig files** of another alignment of the same sample, almost the same as the one of its counts | both | 2 mouse and 2 human | 7 |
 | **`recount_qc` values** that were 0 or incomplete | both | 34 mouse and 2 human | 48 |
 
 The human gene counts were right, except for one sample. In the gene and exon count errors, each affected sample had its own counts up to some row of the file, and from there on, the counts of another sample, which can be from a different study.
