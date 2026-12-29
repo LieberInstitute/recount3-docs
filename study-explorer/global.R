@@ -4,7 +4,7 @@ library("bslib")
 library("DT")
 library("recount3")
 
-## projects_meta is made by obtain_abstracts.R
+## projects_meta and samples_without_bigwigs are made by obtain_abstracts.R
 load("projects_meta.Rdata")
 
 ## Use https instead of http for duffel to resolve basically the same issue
@@ -157,11 +157,21 @@ source_choices <- function(organism = "") {
     )
 }
 
+## Annotations added in December 2026, and the versions of recount3 that have
+## them. Their counts were made from the BigWig files, so the samples without
+## BigWig files don't have them.
+new_annotations <- c("gencode_v50", "refseq_r202611", "gencode_v25")
+new_annotations_version <- "1.24.23 or later (Bioconductor 3.24), or 1.25.26 or later (Bioconductor devel)"
+
 ## Annotation choices for an organism, from recount3::annotation_info(). The
-## first one is the default.
+## first one is the default. has_new is FALSE for the projects without counts
+## for the new annotations.
 ann_info <- recount3::annotation_info()
-annotation_choices <- function(organism) {
+annotation_choices <- function(organism, has_new = TRUE) {
     info <- ann_info[ann_info$organism == organism, ]
+    if (!has_new) {
+        info <- info[!info$annotation %in% new_annotations, ]
+    }
     label <- paste0(
         info$annotation,
         ": ",

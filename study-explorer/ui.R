@@ -102,6 +102,17 @@ find_panel <- layout_sidebar(
             docs_link("Learn more about recount3.")
         ),
         tags$div(
+            class = "alert alert-info d-flex gap-3 align-items-start py-2 whats-new-note",
+            role = "note",
+            icon("circle-info", class = "mt-1"),
+            tags$div(
+                tags$strong("New: "),
+                "counts for GENCODE v50, a 2026 version of RefSeq, and GENCODE M25, and corrected files for many human and mouse projects. If you used recount3 before, ",
+                docs_link("check what changed", "whats-new"),
+                "."
+            )
+        ),
+        tags$div(
             class = "how-steps",
             how_step(
                 "1",
@@ -282,7 +293,7 @@ help_panel <- tags$div(
                 glossary_item(
                     "Annotation",
                     tags$p(
-                        "The list of genes and exons used for counting, such as GENCODE v26 for human. The ERCC and SIRV annotations are for spike-in controls added to some samples. The annotation only changes the gene and exon counts, not the exon-exon junctions or the coverage. ",
+                        "The list of genes and exons used for counting, such as GENCODE v26 or v50 for human. The ERCC and SIRV annotations are for spike-in controls added to some samples. The annotation only changes the gene and exon counts, not the exon-exon junctions or the coverage. ",
                         docs_link("Annotation files", "raw-files", "annotation-files"),
                         "."
                     )

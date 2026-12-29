@@ -220,7 +220,10 @@ shinyServer(function(input, output, session) {
     ## Annotation for the selected project, with the default one if the
     ## current choice is not available for its organism
     annotation <- reactive({
-        options <- recount3::annotation_options(current()$organism)
+        options <- unname(annotation_choices(
+            current()$organism,
+            has_new = current()$has_bigwigs
+        ))
         if (isTruthy(input$annotation) && input$annotation %in% options) {
             input$annotation
         } else {
@@ -247,7 +250,7 @@ shinyServer(function(input, output, session) {
 
         cur <- current()
         source_link <- source_url(cur)
-        choices <- annotation_choices(cur$organism)
+        choices <- annotation_choices(cur$organism, has_new = cur$has_bigwigs)
         ann_selected <- isolate(input$annotation)
         if (!isTruthy(ann_selected) || !ann_selected %in% choices) {
             ann_selected <- choices[[1]]
@@ -314,7 +317,15 @@ shinyServer(function(input, output, session) {
                         class = "form-text mt-n2",
                         "Which genes and exons are counted. It only changes the gene and exon counts. If you are not sure, keep the default. ",
                         docs_link("About the annotations", "raw-files", "annotation-files")
-                    )
+                    ),
+                    if (!cur$has_bigwigs && cur$organism %in% c("human", "mouse")) {
+                        tags$div(
+                            class = "form-text",
+                            "This project doesn't have counts for the ",
+                            docs_link("annotations added in December 2026", "whats-new", "new-annotations"),
+                            "."
+                        )
+                    }
                 ),
                 navset_underline(
                     id = "access_tabs",
@@ -342,6 +353,7 @@ shinyServer(function(input, output, session) {
     output$r_access <- renderUI({
         cur <- current()
         ann <- annotation()
+        is_new <- ann %in% new_annotations
         rse_code <- paste0(
             "library(\"recount3\")\n\n",
             "## Download the gene counts and the sample information\n",
@@ -376,6 +388,32 @@ shinyServer(function(input, output, session) {
                 ),
                 "install-code"
             ),
+            if (is_new) {
+                tags$p(
+                    class = "small",
+                    "The ",
+                    tags$code(ann),
+                    paste0(
+                        " annotation needs recount3 version ",
+                        new_annotations_version,
+                        ". Check yours with "
+                    ),
+                    tags$code("packageVersion(\"recount3\")", .noWS = "after"),
+                    "."
+                )
+            },
+            if (is_new && cur$n_bigwigs < cur$n_samples) {
+                tags$p(
+                    class = "small",
+                    paste0(
+                        "Only ",
+                        fmt_num(cur$n_bigwigs),
+                        " of the ",
+                        fmt_num(cur$n_samples),
+                        " samples of this project have counts for this annotation. To get all the samples, choose one of the older annotations."
+                    )
+                )
+            },
             tags$h3(class = "h6", "Download the data"),
             code_block(rse_code, "rse-code"),
             tags$ul(
@@ -535,7 +573,17 @@ shinyServer(function(input, output, session) {
                 tagList(
                     tags$p(
                         class = "small",
-                        "One BigWig file per sample. This CSV file has the link to the BigWig file of each sample. ",
+                        if (cur$n_bigwigs < cur$n_samples) {
+                            paste0(
+                                "BigWig files are available for ",
+                                fmt_num(cur$n_bigwigs),
+                                " of the ",
+                                fmt_num(cur$n_samples),
+                                " samples. This CSV file has the link to each of them. "
+                            )
+                        } else {
+                            "One BigWig file per sample. This CSV file has the link to the BigWig file of each sample. "
+                        },
                         docs_link("About the BigWig files", "raw-files", "sample-level-bigwig-files")
                     ),
                     downloadButton(
@@ -583,6 +631,15 @@ shinyServer(function(input, output, session) {
                 )
             )
 
+            ## Drop the samples without BigWig files
+            meta_proj <- meta_proj[
+                !paste(cur$organism, cur$source, cur$project, meta_proj$external_id) %in%
+                    with(
+                        samples_without_bigwigs,
+                        paste(organism, source, project, external_id)
+                    ),
+            ]
+
             ## Locate BigWig URLs
             meta_proj$BigWigURL <- recount3::locate_url(
                 project = cur$project,
@@ -625,7 +682,15 @@ shinyServer(function(input, output, session) {
         tags$div(
             class = "pt-3",
             tags$p(
-                "Look at the read coverage of every sample of ",
+                if (cur$n_bigwigs < cur$n_samples) {
+                    paste0(
+                        "Look at the read coverage of the ",
+                        fmt_num(cur$n_bigwigs),
+                        " samples with BigWig files of "
+                    )
+                } else {
+                    "Look at the read coverage of every sample of "
+                },
                 cur$project,
                 paste0(
                     " in the UCSC Genome Browser (",
