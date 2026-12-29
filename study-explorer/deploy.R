@@ -4,6 +4,11 @@
 ## same version as in the local R library used for deploying it. Run this
 ## script from a fresh R session.
 ##
+## * The December 2026 update needs recount3 1.24.23 or later. After pushing it
+## to GitHub, install it with the command below, also if Bioconductor doesn't
+## have it yet. check_public.R checks this version, and that all the files and
+## pages that the app uses are public.
+##
 ## * recount3: in December 2026, the Bioconductor 3.24 source repository still
 ## had recount3 1.23.0, so recount3 was installed from GitHub with:
 ## BiocManager::install("LieberInstitute/recount3@RELEASE_3_24")
@@ -23,6 +28,9 @@
 ## dashboard and save them again with:
 ## deploy_info <- list(token = "<token>", secret = "<secret>")
 ## save(deploy_info, file = here::here("study-explorer", ".deploy_info.Rdata"))
+
+## Stop here if something is not public yet
+source(here::here("study-explorer", "check_public.R"))
 
 ## Deploy
 library("rsconnect")
