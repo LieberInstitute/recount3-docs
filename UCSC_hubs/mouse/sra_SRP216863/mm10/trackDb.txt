@@ -2542,6 +2542,14 @@ type bigWig
 visibility hide
 autoScale on
 
+track SRR9864210
+bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/63/SRP216863/10/sra.base_sums.SRP216863_SRR9864210.ALL.bw
+shortLabel SRR9864210
+longLabel recount3 coverage bigWig for external id SRR9864210 project SRP216863 file source sra
+type bigWig
+visibility hide
+autoScale on
+
 track SRR9864211
 bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/63/SRP216863/11/sra.base_sums.SRP216863_SRR9864211.ALL.bw
 shortLabel SRR9864211
@@ -5054,6 +5062,14 @@ type bigWig
 visibility hide
 autoScale on
 
+track SRR9863457
+bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/63/SRP216863/57/sra.base_sums.SRP216863_SRR9863457.ALL.bw
+shortLabel SRR9863457
+longLabel recount3 coverage bigWig for external id SRR9863457 project SRP216863 file source sra
+type bigWig
+visibility hide
+autoScale on
+
 track SRR9864457
 bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/63/SRP216863/57/sra.base_sums.SRP216863_SRR9864457.ALL.bw
 shortLabel SRR9864457
@@ -7098,6 +7114,14 @@ track SRR9863585
 bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/63/SRP216863/85/sra.base_sums.SRP216863_SRR9863585.ALL.bw
 shortLabel SRR9863585
 longLabel recount3 coverage bigWig for external id SRR9863585 project SRP216863 file source sra
+type bigWig
+visibility hide
+autoScale on
+
+track SRR9864585
+bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/63/SRP216863/85/sra.base_sums.SRP216863_SRR9864585.ALL.bw
+shortLabel SRR9864585
+longLabel recount3 coverage bigWig for external id SRR9864585 project SRP216863 file source sra
 type bigWig
 visibility hide
 autoScale on

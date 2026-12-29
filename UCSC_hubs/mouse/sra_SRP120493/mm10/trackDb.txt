@@ -198,6 +198,14 @@ type bigWig
 visibility hide
 autoScale on
 
+track SRR6189957
+bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/93/SRP120493/57/sra.base_sums.SRP120493_SRR6189957.ALL.bw
+shortLabel SRR6189957
+longLabel recount3 coverage bigWig for external id SRR6189957 project SRP120493 file source sra
+type bigWig
+visibility hide
+autoScale on
+
 track SRR6189958
 bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/93/SRP120493/58/sra.base_sums.SRP120493_SRR6189958.ALL.bw
 shortLabel SRR6189958

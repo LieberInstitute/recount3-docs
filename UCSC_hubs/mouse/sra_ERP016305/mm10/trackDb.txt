@@ -30,12 +30,20 @@ type bigWig
 visibility show
 autoScale on
 
+track ERR1512979
+bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/05/ERP016305/79/sra.base_sums.ERP016305_ERR1512979.ALL.bw
+shortLabel ERR1512979
+longLabel recount3 coverage bigWig for external id ERR1512979 project ERP016305 file source sra
+type bigWig
+visibility show
+autoScale on
+
 track ERR1512980
 bigDataUrl http://duffel.rail.bio/recount3/mouse/data_sources/sra/base_sums/05/ERP016305/80/sra.base_sums.ERP016305_ERR1512980.ALL.bw
 shortLabel ERR1512980
 longLabel recount3 coverage bigWig for external id ERR1512980 project ERP016305 file source sra
 type bigWig
-visibility show
+visibility hide
 autoScale on
 
 track ERR1512981
