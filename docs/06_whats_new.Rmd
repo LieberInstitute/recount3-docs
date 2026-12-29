@@ -27,7 +27,7 @@ The rat, pig, and rabbit files did not change.
     | Automatic download of the corrected files, if you have the old ones in your cache | 1.24.23 | 1.25.26 |
     | The corrected files, without old ones in your cache | Any version | Any version |
 
-    Older versions of the package keep using the files that you downloaded before. If you can't update it, remove them with `recount3::recount3_cache_rm()`.
+    The default server of `recount3` already has the corrected files. The copy at IDIES can take longer to have them. Older versions of the package keep using the files that you downloaded before. If you can't update it, remove them with `recount3::recount3_cache_rm()`.
 
 2. **Check if the projects that you used are affected**, with the list of all the samples that changed:
 
@@ -87,7 +87,7 @@ Also:
 
 * The `recount_qc` metadata of most mouse projects had a typo in a column name: `Iintron_sum_%` is now `intron_sum_%`. The `recount3` package uses the right name for the old files too.
 * The `LIBD` project `DGGCL` (263 samples) had files, but was missing from the list of projects of `available_projects()`.
-* `create_rse()` no longer drops the 13,137 samples of 423 human projects that are not in the `recount_pred` metadata. Their `recount_pred` columns are `NA`.
+* `create_rse()` no longer drops the samples that are not in the `recount_pred` metadata, when other samples of their project are: 1,754 samples of 59 human projects. Their `recount_pred` columns are `NA`.
 
 ## How sure are we that the files are right now? {#whats-new-checks}
 
