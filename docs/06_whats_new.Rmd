@@ -69,7 +69,7 @@ The default annotations are the same as before (GENCODE v26 for human and M23 fo
 [Matthew Hirschey](https://github.com/matthewhirschey) reported in late 2026 that the counts of a mouse project [were wrong](https://github.com/LieberInstitute/recount3/issues/62). While correcting it, we checked the files of every human and mouse project, and found other errors:
 
 | What was wrong | Organism | Projects | Samples |
-| --- | --- | --- | --- |
+| ---------------------------------- | ------- | ----------------- | ------- |
 | **Gene and exon counts** of another sample in several chromosomes, always including `chrM` | mouse | 1,843, with IDs ending in 3 or 5 | 102,776 |
 | **Gene and exon counts** of another sample, only at the end of `chrY` (9 genes) | mouse | 354, with IDs ending in 8 | 9,468 |
 | **Exon counts** of another sample in `chr5` (from 34.9 Mb), `chr6` to `chr9`, `chrX`, `chrY`, and `chrM` | human | 467, with IDs ending in 4 | 15,472 |
