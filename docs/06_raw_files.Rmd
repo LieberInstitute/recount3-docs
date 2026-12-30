@@ -175,7 +175,7 @@ rownames(projects) <- NULL
 
 ## Dimensions of the table
 dim(projects)
-# [1] 19004    11
+# [1] 19005    11
 
 ## Export
 write.csv(projects, file = "recount3_raw_project_files_with_default_annotation.csv", row.names = FALSE)
@@ -341,7 +341,7 @@ metadata_files <- do.call(rbind, apply(projects, 1, function(x) {
     return(res)
 }))
 dim(metadata_files)
-# [1] 19004     5
+# [1] 19005     5
 
 ## Projects from the original recount3 release, which is what IDIES hosts
 original <- do.call(rbind, lapply(c("human", "mouse"), function(x) {
