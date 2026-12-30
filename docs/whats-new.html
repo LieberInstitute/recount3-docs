@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>7 What’s New | recount3: human, mouse, rat, pig, and rabbit public RNA-seq data</title>
+  <meta name="description" content="7 What’s New | recount3: human, mouse, rat, pig, and rabbit public RNA-seq data" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="7 What’s New | recount3: human, mouse, rat, pig, and rabbit public RNA-seq data" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="7 What’s New | recount3: human, mouse, rat, pig, and rabbit public RNA-seq data" />
+  
+  
+  
+
+<meta name="author" content="" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="raw-files.html"/>
+<link rel="next" href="related-software.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<!-- Google tag for recount3 (GTM-KKHG2J3Q), which sends the data to the
+recount3 GA4 property (G-1DXM4RQR03). It's not loaded when you preview the
+website on your computer. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (['', 'localhost', '127.0.0.1', '[::1]'].indexOf(window.location.hostname) === -1) {
+    gtag('js', new Date());
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KKHG2J3Q';
+    document.head.appendChild(gtagScript);
+  }
+</script>
+<!-- recount3 favicon (the same as the study explorer's). The book is at
+https://rna.recount.bio/docs/ and the files are at
+https://rna.recount.bio/favicons/ (copied by build_book_bioc_docker.yml). -->
+<link rel="icon" type="image/svg+xml" href="../favicons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../favicons/apple-touch-icon.png">
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="css/styles.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="part"><span><b>I Get RNA-seq data!</b></span></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Data</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#human"><i class="fa fa-check"></i><b>1.1</b> Human</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#mouse"><i class="fa fa-check"></i><b>1.2</b> Mouse</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#study-explorer"><i class="fa fa-check"></i><b>1.3</b> Study explorer</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#how-to-cite-recount3"><i class="fa fa-check"></i><b>1.4</b> How to cite <code>recount3</code></a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="quick-access.html"><a href="quick-access.html"><i class="fa fa-check"></i><b>2</b> Quick Access</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="quick-access.html"><a href="quick-access.html#quick-recount3"><i class="fa fa-check"></i><b>2.1</b> Quick recount3</a></li>
+<li class="chapter" data-level="2.2" data-path="quick-access.html"><a href="quick-access.html#quick-snapcount"><i class="fa fa-check"></i><b>2.2</b> Quick snapcount</a></li>
+<li class="chapter" data-level="2.3" data-path="quick-access.html"><a href="quick-access.html#quick-raw-files"><i class="fa fa-check"></i><b>2.3</b> Quick raw files</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="how-to-ask-for-help.html"><a href="how-to-ask-for-help.html"><i class="fa fa-check"></i><b>3</b> How to ask for help</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="how-to-ask-for-help.html"><a href="how-to-ask-for-help.html#gitter"><i class="fa fa-check"></i><b>3.1</b> Gitter</a></li>
+<li class="chapter" data-level="3.2" data-path="how-to-ask-for-help.html"><a href="how-to-ask-for-help.html#bioconductor-support-website"><i class="fa fa-check"></i><b>3.2</b> Bioconductor Support website</a></li>
+<li class="chapter" data-level="3.3" data-path="how-to-ask-for-help.html"><a href="how-to-ask-for-help.html#github-issues"><i class="fa fa-check"></i><b>3.3</b> GitHub Issues</a></li>
+</ul></li>
+<li class="part"><span><b>II Details</b></span></li>
+<li class="chapter" data-level="4" data-path="quality-check-fields.html"><a href="quality-check-fields.html"><i class="fa fa-check"></i><b>4</b> Quality check fields</a></li>
+<li class="chapter" data-level="5" data-path="bioconductor.html"><a href="bioconductor.html"><i class="fa fa-check"></i><b>5</b> Bioconductor</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="bioconductor.html"><a href="bioconductor.html#recount3"><i class="fa fa-check"></i><b>5.1</b> recount3</a></li>
+<li class="chapter" data-level="5.2" data-path="bioconductor.html"><a href="bioconductor.html#snapcount"><i class="fa fa-check"></i><b>5.2</b> snapcount</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="bioconductor.html"><a href="bioconductor.html#basic-queries"><i class="fa fa-check"></i><b>5.2.1</b> Basic queries</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="bioconductor.html"><a href="bioconductor.html#megadepth"><i class="fa fa-check"></i><b>5.3</b> megadepth</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="raw-files.html"><a href="raw-files.html"><i class="fa fa-check"></i><b>6</b> Raw Files</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="raw-files.html"><a href="raw-files.html#data-source-vs-collection"><i class="fa fa-check"></i><b>6.1</b> Data source vs collection</a></li>
+<li class="chapter" data-level="6.2" data-path="raw-files.html"><a href="raw-files.html#annotation-files"><i class="fa fa-check"></i><b>6.2</b> Annotation files</a></li>
+<li class="chapter" data-level="6.3" data-path="raw-files.html"><a href="raw-files.html#project-level-count-files"><i class="fa fa-check"></i><b>6.3</b> Project-level count files</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="raw-files.html"><a href="raw-files.html#wrong-counts"><i class="fa fa-check"></i><b>6.3.1</b> Projects that had wrong gene and exon counts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="raw-files.html"><a href="raw-files.html#counts-from-bigwig"><i class="fa fa-check"></i><b>6.3.2</b> Gene counts from the BigWig files</a></li>
+<li class="chapter" data-level="6.3.3" data-path="raw-files.html"><a href="raw-files.html#junction-files"><i class="fa fa-check"></i><b>6.3.3</b> Exon-exon junction files</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="raw-files.html"><a href="raw-files.html#project-level-metadata-files"><i class="fa fa-check"></i><b>6.4</b> Project-level metadata files</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="raw-files.html"><a href="raw-files.html#missing-runs"><i class="fa fa-check"></i><b>6.4.1</b> Runs that are not in recount3</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="raw-files.html"><a href="raw-files.html#sample-level-bigwig-files"><i class="fa fa-check"></i><b>6.5</b> Sample-level BigWig files</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="whats-new.html"><a href="whats-new.html"><i class="fa fa-check"></i><b>7</b> What’s New</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="whats-new.html"><a href="whats-new.html#whats-new-to-do"><i class="fa fa-check"></i><b>7.1</b> What you need to do</a></li>
+<li class="chapter" data-level="7.2" data-path="whats-new.html"><a href="whats-new.html#new-annotations"><i class="fa fa-check"></i><b>7.2</b> New annotations</a></li>
+<li class="chapter" data-level="7.3" data-path="whats-new.html"><a href="whats-new.html#corrected-files"><i class="fa fa-check"></i><b>7.3</b> Corrected files</a></li>
+<li class="chapter" data-level="7.4" data-path="whats-new.html"><a href="whats-new.html#whats-new-checks"><i class="fa fa-check"></i><b>7.4</b> How sure are we that the files are right now?</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="related-software.html"><a href="related-software.html"><i class="fa fa-check"></i><b>8</b> Related software</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="related-software.html"><a href="related-software.html#beyond-recount3"><i class="fa fa-check"></i><b>8.1</b> Beyond recount3</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="related-analyses.html"><a href="related-analyses.html"><i class="fa fa-check"></i><b>9</b> Related analyses</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="related-analyses.html"><a href="related-analyses.html#beyond-recount3-1"><i class="fa fa-check"></i><b>9.1</b> Beyond recount3</a></li>
+</ul></li>
+<li class="part"><span><b>III Expand <code>ReCount</code></b></span></li>
+<li class="chapter" data-level="10" data-path="your-data.html"><a href="your-data.html"><i class="fa fa-check"></i><b>10</b> Your data</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="your-data.html"><a href="your-data.html#process-your-data"><i class="fa fa-check"></i><b>10.1</b> Process your data</a></li>
+<li class="chapter" data-level="10.2" data-path="your-data.html"><a href="your-data.html#custom-organisms"><i class="fa fa-check"></i><b>10.2</b> Use your data with recount3</a></li>
+<li class="chapter" data-level="10.3" data-path="your-data.html"><a href="your-data.html#contribute-your-collections"><i class="fa fa-check"></i><b>10.3</b> Contribute your collections</a>
+<ul>
+<li class="chapter" data-level="10.3.1" data-path="your-data.html"><a href="your-data.html#collection-metadata"><i class="fa fa-check"></i><b>10.3.1</b> Collection metadata</a></li>
+<li class="chapter" data-level="10.3.2" data-path="your-data.html"><a href="your-data.html#collection-project-location"><i class="fa fa-check"></i><b>10.3.2</b> Collection project location</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="join-the-recount-team.html"><a href="join-the-recount-team.html"><i class="fa fa-check"></i><b>11</b> Join the <code>ReCount</code> team!</a></li>
+<li class="chapter" data-level="" data-path="r-session-information.html"><a href="r-session-information.html"><i class="fa fa-check"></i>R session information</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">recount3: human, mouse, rat, pig, and rabbit public RNA-seq data</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="whats-new" class="section level1 hasAnchor" number="7">
+<h1><span class="header-section-number">7</span> What’s New<a href="whats-new.html#whats-new" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>On December 29, 2026 we made the first large update of the human and mouse files since the original <code>recount3</code> release:</p>
+<ul>
+<li><a href="whats-new.html#new-annotations"><strong>New annotations</strong></a>: gene and exon counts for GENCODE v50 and a 2026 version of RefSeq for human, and for GENCODE M25 for mouse.</li>
+<li><a href="whats-new.html#corrected-files"><strong>Corrected files</strong></a>: gene and exon counts of 2,197 mouse projects, exon counts of 805 human projects, and a few other files.</li>
+</ul>
+<p>The rat, pig, and rabbit files did not change.</p>
+<div id="whats-new-to-do" class="section level2 hasAnchor" number="7.1">
+<h2><span class="header-section-number">7.1</span> What you need to do<a href="whats-new.html#whats-new-to-do" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ol style="list-style-type: decimal">
+<li><p><strong>Update the <code>recount3</code> R/Bioconductor package</strong> to version 1.24.23 or later (Bioconductor 3.24), or 1.25.26 or later (Bioconductor devel):</p>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="whats-new.html#cb87-1" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;recount3&quot;</span>)</span>
+<span id="cb87-2"><a href="whats-new.html#cb87-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;recount3&quot;</span>)</span></code></pre></div>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>To use</th>
+<th>Bioconductor 3.24</th>
+<th>Bioconductor devel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The new annotations</td>
+<td>1.24.23</td>
+<td>1.25.26</td>
+</tr>
+<tr class="even">
+<td>Automatic download of the corrected files, if you have the old ones in your cache</td>
+<td>1.24.23</td>
+<td>1.25.26</td>
+</tr>
+<tr class="odd">
+<td>The corrected files, without old ones in your cache</td>
+<td>Any version</td>
+<td>Any version</td>
+</tr>
+</tbody>
+</table>
+<p>The default server of <code>recount3</code> already has the corrected files. The copy at IDIES can take longer to have them. Older versions of the package keep using the files that you downloaded before. If you can’t update it, remove them with <code>recount3::recount3_cache_rm()</code>.</p></li>
+<li><p><strong>Check if the projects that you used are affected</strong>, with the list of all the samples that changed:</p>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="whats-new.html#cb88-1" tabindex="-1"></a>changed <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">gzcon</span>(<span class="fu">url</span>(</span>
+<span id="cb88-2"><a href="whats-new.html#cb88-2" tabindex="-1"></a>    <span class="st">&quot;https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/changed_samples.tsv.gz&quot;</span></span>
+<span id="cb88-3"><a href="whats-new.html#cb88-3" tabindex="-1"></a>)))</span>
+<span id="cb88-4"><a href="whats-new.html#cb88-4" tabindex="-1"></a></span>
+<span id="cb88-5"><a href="whats-new.html#cb88-5" tabindex="-1"></a><span class="do">## The samples of your project of interest, and what changed for each one:</span></span>
+<span id="cb88-6"><a href="whats-new.html#cb88-6" tabindex="-1"></a><span class="do">## genes, exons, junctions, recount_qc or BigWig</span></span>
+<span id="cb88-7"><a href="whats-new.html#cb88-7" tabindex="-1"></a><span class="fu">subset</span>(changed, project <span class="sc">==</span> <span class="st">&quot;SRP170963&quot;</span>)</span></code></pre></div></li>
+<li><p><strong>If they are, download the data and run your analysis again.</strong> In the affected parts of the genome, the old counts of a sample are those of another sample, so the results can change a lot, and also those of the genes that are not affected, because of the library sizes. Objects that you saved before, like the ones by <code>create_rse()</code>, still have the old counts.</p></li>
+</ol>
+</div>
+<div id="new-annotations" class="section level2 hasAnchor" number="7.2">
+<h2><span class="header-section-number">7.2</span> New annotations<a href="whats-new.html#new-annotations" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table style="width:99%;">
+<colgroup>
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organism</th>
+<th>Annotation</th>
+<th><code>annotation</code> in <code>create_rse()</code></th>
+<th>File extension</th>
+<th>Genes</th>
+<th>Exons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>human (hg38)</td>
+<td>GENCODE v50</td>
+<td><code>"gencode_v50"</code></td>
+<td><code>G050</code></td>
+<td>78,941</td>
+<td>1,122,047</td>
+</tr>
+<tr class="even">
+<td>human (hg38)</td>
+<td>RefSeq <code>RS_2026_11</code></td>
+<td><code>"refseq_r202611"</code></td>
+<td><code>R202611</code></td>
+<td>59,274</td>
+<td>388,596</td>
+</tr>
+<tr class="odd">
+<td>mouse (mm10)</td>
+<td>GENCODE M25, the last version for mm10</td>
+<td><code>"gencode_v25"</code></td>
+<td><code>M025</code></td>
+<td>55,487</td>
+<td>447,978</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="whats-new.html#cb89-1" tabindex="-1"></a><span class="do">## Gene counts with GENCODE v50</span></span>
+<span id="cb89-2"><a href="whats-new.html#cb89-2" tabindex="-1"></a>proj_info <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">available_projects</span>(), project <span class="sc">==</span> <span class="st">&quot;SRP009615&quot;</span>)</span>
+<span id="cb89-3"><a href="whats-new.html#cb89-3" tabindex="-1"></a>rse <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info, <span class="at">annotation =</span> <span class="st">&quot;gencode_v50&quot;</span>)</span></code></pre></div>
+<p>The default annotations are the same as before (GENCODE v26 for human and M23 for mouse), so your code gives the same genes unless you choose another one. The counts were made from the BigWig file of each sample, and mean the same as the others: base-pair coverage counts that you can transform with <code>recount3::transform_counts()</code>. There are some differences with the older annotations:</p>
+<ul>
+<li><strong>The exon files have one row for each unique exon.</strong> In the older GENCODE files, an exon is repeated for each of its transcripts. An exon of several genes has all of their ids in <code>gene_id</code>, separated by commas.</li>
+<li><strong>They don’t include the ERCC and SIRV spike-ins,</strong> which have their own annotations.</li>
+<li><strong>Don’t compare library sizes between annotations.</strong> Each one has different ribosomal and other very abundant RNAs. In some projects, the sum of the counts is up to 2.6 times larger in human with GENCODE v50 and RefSeq than with GENCODE v26, and up to 25% smaller in mouse with M25 than with M23.</li>
+<li><strong>12,145 samples don’t have them,</strong> because their BigWig files are not available: those of 105 human and 23 mouse SRA projects that were added to <code>recount3</code> after 2020, and 831 samples of <code>ANSWER_ALS</code>. <code>create_rse()</code> drops these samples with a warning, or stops if the project has no other samples. They still have counts for the older annotations. <a href="https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/release/samples_without_new_counts.tsv.gz">Here is the list</a>.</li>
+</ul>
+</div>
+<div id="corrected-files" class="section level2 hasAnchor" number="7.3">
+<h2><span class="header-section-number">7.3</span> Corrected files<a href="whats-new.html#corrected-files" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><a href="https://github.com/matthewhirschey">Matthew Hirschey</a> reported in late 2026 that the counts of a mouse project <a href="https://github.com/LieberInstitute/recount3/issues/62">were wrong</a>. While correcting it, we checked the files of every human and mouse project, and found other errors:</p>
+<table>
+<colgroup>
+<col width="52%" />
+<col width="10%" />
+<col width="26%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What was wrong</th>
+<th>Organism</th>
+<th>Projects</th>
+<th>Samples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Gene and exon counts</strong> of another sample in several chromosomes, always including <code>chrM</code></td>
+<td>mouse</td>
+<td>1,843, with IDs ending in 3 or 5</td>
+<td>102,776</td>
+</tr>
+<tr class="even">
+<td><strong>Gene and exon counts</strong> of another sample, only at the end of <code>chrY</code> (9 genes)</td>
+<td>mouse</td>
+<td>354, with IDs ending in 8</td>
+<td>9,468</td>
+</tr>
+<tr class="odd">
+<td><strong>Exon counts</strong> of another sample in <code>chr5</code> (from 34.9 Mb), <code>chr6</code> to <code>chr9</code>, <code>chrX</code>, <code>chrY</code>, and <code>chrM</code></td>
+<td>human</td>
+<td>467, with IDs ending in 4</td>
+<td>15,472</td>
+</tr>
+<tr class="even">
+<td><strong>Exon counts</strong> of another sample, only at the end of <code>chrY</code></td>
+<td>human</td>
+<td>338, with IDs ending in 9</td>
+<td>7,751</td>
+</tr>
+<tr class="odd">
+<td><strong>Samples missing</strong> from the count files, which made <code>create_rse()</code> fail</td>
+<td>mouse</td>
+<td>28</td>
+<td>38</td>
+</tr>
+<tr class="even">
+<td><strong>Exon-exon junction counts</strong> given to the wrong samples</td>
+<td>human</td>
+<td>3: <code>BSP1_DLPFC</code>, <code>BSP2_DLPFC</code>, and <code>BSP2_HIPPO</code></td>
+<td>1,203</td>
+</tr>
+<tr class="odd">
+<td><strong>Exon-exon junction counts</strong> incomplete</td>
+<td>both</td>
+<td>9: SRP133209 (human), SRP029933, SRP117703, SRP118713, SRP126833, SRP150473, SRP165933, SRP200633, and SRP201993</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td><strong>Gene counts</strong> too small in up to 118 genes</td>
+<td>human</td>
+<td>1: SRP076277</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>BigWig files</strong> that were damaged or empty</td>
+<td>both</td>
+<td>27 mouse and 2 human</td>
+<td>264</td>
+</tr>
+<tr class="even">
+<td><strong>BigWig files</strong> of another alignment of the same sample, almost the same as the one of its counts</td>
+<td>both</td>
+<td>2 mouse and 2 human</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td><strong><code>recount_qc</code> values</strong> that were 0 or incomplete</td>
+<td>both</td>
+<td>34 mouse and 2 human</td>
+<td>48</td>
+</tr>
+</tbody>
+</table>
+<p>The human gene counts were right, except for one sample. In the gene and exon count errors, each affected sample had its own counts up to some row of the file, and from there on, the counts of another sample, which can be from a different study.</p>
+<p>Also:</p>
+<ul>
+<li>The <code>recount_qc</code> metadata of most mouse projects had a typo in a column name: <code>Iintron_sum_%</code> is now <code>intron_sum_%</code>. The <code>recount3</code> package uses the right name for the old files too.</li>
+<li>The <code>LIBD</code> project <code>DGGCL</code> (263 samples) had files, but was missing from the list of projects of <code>available_projects()</code>.</li>
+<li><code>create_rse()</code> no longer drops the samples that are not in the <code>recount_pred</code> metadata, when other samples of their project are: 1,754 samples of 59 human projects. Their <code>recount_pred</code> columns are <code>NA</code>.</li>
+</ul>
+</div>
+<div id="whats-new-checks" class="section level2 hasAnchor" number="7.4">
+<h2><span class="header-section-number">7.4</span> How sure are we that the files are right now?<a href="whats-new.html#whats-new-checks" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Very sure for 98.5% of the 791 thousand human and mouse samples. For these, we compared the public files, after correcting them, with data that were not made from them:</p>
+<ul>
+<li><strong>Gene and exon counts:</strong> they are the ones from the output of Monorail for each sample, or from its BigWig file. We checked every sample, in all the chromosomes. For the exons of the human annotations other than the default one, we checked every row in 200 SRA projects chosen at random, and in the corrected projects.</li>
+<li><strong>Exon-exon junctions:</strong> the number of junctions and of reads of every sample are the ones in its <code>recount_qc</code> metadata, and the files that STAR made for each sample are complete.</li>
+<li><strong>BigWig files:</strong> the total coverage of each sample is the one in its <code>recount_qc</code> metadata, which was calculated from the alignments.</li>
+<li><strong>New annotations:</strong> the genes and exons that are the same in the old and new annotations have the same counts.</li>
+</ul>
+<p>For the other 1.5%, which are the 12,145 samples without BigWig files, we could only check that their files are complete and agree with each other. We didn’t find any problem in them.</p>
+<p>We kept one known error: in the GENCODE M23 (default) gene counts of mouse, <code>ENSMUSG00000074994.5</code> (<em>Qser1</em>) has the counts of <code>ENSMUSG00000118575.1</code>, which has the same exons and one more. In the samples that we looked at, it makes them 0.02% larger, or doesn’t change them. This is in all the mouse projects, and the GENCODE M25 counts don’t have it. In addition, the <code>bp_length</code> of 39 genes of GENCODE v26 and 1 of M23 is not the length of their exons, which only changes their RPKM and TPM values.</p>
+<p>All the details are in the <a href="https://github.com/LieberInstitute/fix_counts_recount3_issue_62"><code>fix_counts_recount3_issue_62</code></a> repository:</p>
+<ul>
+<li><a href="https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/CHECKS.md"><code>CHECKS.md</code></a>: all the checks, their results, and what we couldn’t check.</li>
+<li><a href="https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/release/README.md"><code>release/README.md</code></a>: the list of files and samples that changed.</li>
+</ul>
+<p>If you find something that looks wrong, please let us know <a href="https://github.com/LieberInstitute/recount3/issues">with a new issue</a>.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="raw-files.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="related-software.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>
