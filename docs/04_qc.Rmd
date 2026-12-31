@@ -74,10 +74,10 @@ Fragment length distribution is based on a special read filter only applied for 
 
 
 1. **`bc_auc.all_reads_all_bases`**: Area under coverage (total depth of coverage evaluated at all bases) for all alignments
-1. **`bc_auc.all_reads_annotated_bases`**: Area under coverage for all alignments, but only for bases in annotated exons
+1. **`bc_auc.all_reads_annotated_bases`**: Area under coverage for all alignments, but only for bases in annotated exons. It can be larger than `bc_auc.all_reads_all_bases`, since [exons that overlap in opposite strands](#overlapping-genes) are counted separately
 1. **`bc_auc.unique_reads_all_bases`**: Area under coverage for uniquely aligned reads
-1. **`bc_auc.unique_reads_annotated_bases`**: Area under coverage for uniquely aligned reads, but only for bases in annotated exons
-1. **`bc_auc.all_%`**: `bc_auc.all_reads_annotated_bases` divided by `bc_auc.all_reads_all_bases`
+1. **`bc_auc.unique_reads_annotated_bases`**: Area under coverage for uniquely aligned reads, but only for bases in annotated exons. It can also be larger than `bc_auc.unique_reads_all_bases`
+1. **`bc_auc.all_%`**: `bc_auc.all_reads_annotated_bases` divided by `bc_auc.all_reads_all_bases`. It can be larger than 100
 1. **`bc_auc.unique_%`**: `bc_auc.unique_reads_annotated_bases` divided by `bc_auc.unique_reads_all_bases`
 1. **`bc_frag.count`**: Total number of read fragments in BAM after filtering
 1. **`bc_frag.kallisto_count`**: Number of read fragments (< 1000) bp in length in BAM after filtering

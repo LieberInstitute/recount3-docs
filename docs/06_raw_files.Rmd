@@ -238,6 +238,14 @@ gene_counts <- tapply(cov$score, names(rexons), sum)
 
 These values are the same as the `recount3` gene counts.
 
+### Totals larger than the coverage of a sample {#overlapping-genes}
+
+The total of the gene counts of a sample can be **larger than its total coverage**, which is `bc_auc.all_reads_all_bases` in the [`recount_qc` table](#quality-check-fields). This is expected, and not an error in the files. When the exons of several genes overlap, even in opposite strands, the same bases are part of the counts of each of these genes. The total of the exon counts can be even larger, since exons of the same gene also overlap, and some annotations list the same exon once for each of its transcripts.
+
+The difference is largest when genes that overlap have a lot of the coverage of a sample, like the ones from ribosomal RNA (rRNA). For example, in the mouse project SRP170963 with GENCODE M23, the total of the gene counts is larger than the coverage in 362 of the 369 samples. Nearly all the difference is from 3 genes in an rRNA repeat of chr17: _Gm42418_, _AY036118_, and _CT010467.1_.
+
+So a total larger than the coverage doesn't mean that a sample has the wrong data. It also doesn't change the scaling factors of `recount3::transform_counts()`, since `bc_auc.all_reads_all_bases` counts each base of the genome only once. The [counts guide](https://research.libd.org/recount3/articles/recount3-counts.html#overlapping-genes) of the `recount3` package explains what this means for your analysis.
+
 ### Exon-exon junction files {#junction-files}
 
 The 3 exon-exon junction files of a project work together:
