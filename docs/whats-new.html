@@ -231,7 +231,8 @@ div.csl-indent {
 <li class="chapter" data-level="7.1" data-path="whats-new.html"><a href="whats-new.html#whats-new-to-do"><i class="fa fa-check"></i><b>7.1</b> What you need to do</a></li>
 <li class="chapter" data-level="7.2" data-path="whats-new.html"><a href="whats-new.html#new-annotations"><i class="fa fa-check"></i><b>7.2</b> New annotations</a></li>
 <li class="chapter" data-level="7.3" data-path="whats-new.html"><a href="whats-new.html#corrected-files"><i class="fa fa-check"></i><b>7.3</b> Corrected files</a></li>
-<li class="chapter" data-level="7.4" data-path="whats-new.html"><a href="whats-new.html#whats-new-checks"><i class="fa fa-check"></i><b>7.4</b> How sure are we that the files are right now?</a></li>
+<li class="chapter" data-level="7.4" data-path="whats-new.html"><a href="whats-new.html#added-data"><i class="fa fa-check"></i><b>7.4</b> Data added after the original release</a></li>
+<li class="chapter" data-level="7.5" data-path="whats-new.html"><a href="whats-new.html#whats-new-checks"><i class="fa fa-check"></i><b>7.5</b> How sure are we that the files are right now?</a></li>
 </ul></li>
 <li class="chapter" data-level="8" data-path="related-software.html"><a href="related-software.html"><i class="fa fa-check"></i><b>8</b> Related software</a>
 <ul>
@@ -280,12 +281,13 @@ div.csl-indent {
 <li><a href="whats-new.html#corrected-files"><strong>Corrected files</strong></a>: gene and exon counts of 2,197 mouse projects, exon counts of 805 human projects, and a few other files.</li>
 </ul>
 <p>The rat, pig, and rabbit files did not change.</p>
+<p>This page also describes the <a href="whats-new.html#added-data">data added after the original release</a>: 169 human and mouse projects, and the first ones for rat, pig, and rabbit.</p>
 <div id="whats-new-to-do" class="section level2 hasAnchor" number="7.1">
 <h2><span class="header-section-number">7.1</span> What you need to do<a href="whats-new.html#whats-new-to-do" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ol style="list-style-type: decimal">
 <li><p><strong>Update the <code>recount3</code> R/Bioconductor package</strong> to version 1.24.23 or later (Bioconductor 3.24), or 1.25.26 or later (Bioconductor devel):</p>
-<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="whats-new.html#cb87-1" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;recount3&quot;</span>)</span>
-<span id="cb87-2"><a href="whats-new.html#cb87-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;recount3&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="whats-new.html#cb89-1" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;recount3&quot;</span>)</span>
+<span id="cb89-2"><a href="whats-new.html#cb89-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;recount3&quot;</span>)</span></code></pre></div>
 <table>
 <colgroup>
 <col width="33%" />
@@ -319,13 +321,13 @@ div.csl-indent {
 </table>
 <p>The default server of <code>recount3</code> has all these files since December 29, 2026. The copy at IDIES, which only has the projects from the original <code>recount3</code> release, has them since December 30, 2026. Older versions of the package keep using the files that you downloaded before. If you can’t update it, remove them with <code>recount3::recount3_cache_rm()</code>.</p></li>
 <li><p><strong>Check if the projects that you used are affected</strong>, with the list of all the samples that changed:</p>
-<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="whats-new.html#cb88-1" tabindex="-1"></a>changed <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">gzcon</span>(<span class="fu">url</span>(</span>
-<span id="cb88-2"><a href="whats-new.html#cb88-2" tabindex="-1"></a>    <span class="st">&quot;https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/changed_samples.tsv.gz&quot;</span></span>
-<span id="cb88-3"><a href="whats-new.html#cb88-3" tabindex="-1"></a>)))</span>
-<span id="cb88-4"><a href="whats-new.html#cb88-4" tabindex="-1"></a></span>
-<span id="cb88-5"><a href="whats-new.html#cb88-5" tabindex="-1"></a><span class="do">## The samples of your project of interest, and what changed for each one:</span></span>
-<span id="cb88-6"><a href="whats-new.html#cb88-6" tabindex="-1"></a><span class="do">## genes, exons, junctions, recount_qc or BigWig</span></span>
-<span id="cb88-7"><a href="whats-new.html#cb88-7" tabindex="-1"></a><span class="fu">subset</span>(changed, project <span class="sc">==</span> <span class="st">&quot;SRP170963&quot;</span>)</span></code></pre></div></li>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="whats-new.html#cb90-1" tabindex="-1"></a>changed <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">gzcon</span>(<span class="fu">url</span>(</span>
+<span id="cb90-2"><a href="whats-new.html#cb90-2" tabindex="-1"></a>    <span class="st">&quot;https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/changed_samples.tsv.gz&quot;</span></span>
+<span id="cb90-3"><a href="whats-new.html#cb90-3" tabindex="-1"></a>)))</span>
+<span id="cb90-4"><a href="whats-new.html#cb90-4" tabindex="-1"></a></span>
+<span id="cb90-5"><a href="whats-new.html#cb90-5" tabindex="-1"></a><span class="do">## The samples of your project of interest, and what changed for each one:</span></span>
+<span id="cb90-6"><a href="whats-new.html#cb90-6" tabindex="-1"></a><span class="do">## genes, exons, junctions, recount_qc or BigWig</span></span>
+<span id="cb90-7"><a href="whats-new.html#cb90-7" tabindex="-1"></a><span class="fu">subset</span>(changed, project <span class="sc">==</span> <span class="st">&quot;SRP170963&quot;</span>)</span></code></pre></div></li>
 <li><p><strong>If they are, download the data and run your analysis again.</strong> In the affected parts of the genome, the old counts of a sample are those of another sample, so the results can change a lot, and also those of the genes that are not affected, because of the library sizes. Objects that you saved before, like the ones by <code>create_rse()</code>, still have the old counts.</p></li>
 </ol>
 </div>
@@ -377,9 +379,9 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="whats-new.html#cb89-1" tabindex="-1"></a><span class="do">## Gene counts with GENCODE v50</span></span>
-<span id="cb89-2"><a href="whats-new.html#cb89-2" tabindex="-1"></a>proj_info <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">available_projects</span>(), project <span class="sc">==</span> <span class="st">&quot;SRP009615&quot;</span>)</span>
-<span id="cb89-3"><a href="whats-new.html#cb89-3" tabindex="-1"></a>rse <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info, <span class="at">annotation =</span> <span class="st">&quot;gencode_v50&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="whats-new.html#cb91-1" tabindex="-1"></a><span class="do">## Gene counts with GENCODE v50</span></span>
+<span id="cb91-2"><a href="whats-new.html#cb91-2" tabindex="-1"></a>proj_info <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">available_projects</span>(), project <span class="sc">==</span> <span class="st">&quot;SRP009615&quot;</span>)</span>
+<span id="cb91-3"><a href="whats-new.html#cb91-3" tabindex="-1"></a>rse <span class="ot">&lt;-</span> <span class="fu">create_rse</span>(proj_info, <span class="at">annotation =</span> <span class="st">&quot;gencode_v50&quot;</span>)</span></code></pre></div>
 <p>The default annotations are the same as before (GENCODE v26 for human and M23 for mouse), so your code gives the same genes unless you choose another one. The counts were made from the BigWig file of each sample, and mean the same as the others: base-pair coverage counts that you can transform with <code>recount3::transform_counts()</code>. There are some differences with the older annotations:</p>
 <ul>
 <li><strong>The exon files have one row for each unique exon.</strong> In the older GENCODE files, an exon is repeated for each of its transcripts. An exon of several genes has all of their ids in <code>gene_id</code>, separated by commas.</li>
@@ -483,8 +485,122 @@ div.csl-indent {
 <li><code>create_rse()</code> no longer drops the samples that are not in the <code>recount_pred</code> metadata, when other samples of their project are: 1,754 samples of 59 human projects. Their <code>recount_pred</code> columns are <code>NA</code>.</li>
 </ul>
 </div>
-<div id="whats-new-checks" class="section level2 hasAnchor" number="7.4">
-<h2><span class="header-section-number">7.4</span> How sure are we that the files are right now?<a href="whats-new.html#whats-new-checks" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="added-data" class="section level2 hasAnchor" number="7.4">
+<h2><span class="header-section-number">7.4</span> Data added after the original release<a href="whats-new.html#added-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The <a href="https://doi.org/10.1186/s13059-021-02533-6"><code>recount3</code> paper</a> describes the data that we processed in 2019 and 2020. Since then, <a href="https://github.com/ChristopherWilks">Christopher Wilks</a> and <a href="http://aejaffe.com/">Andrew E. Jaffe</a> added more projects, processed with Monorail from February 2021 to February 2026. Their files on AWS, which is the default server of <code>recount3</code>, are from July 2026.</p>
+<table style="width:99%;">
+<colgroup>
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organism</th>
+<th>Data source</th>
+<th>Projects</th>
+<th>Samples</th>
+<th>Processed</th>
+<th>Samples with BigWig files</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>human</td>
+<td><code>sra</code></td>
+<td>125</td>
+<td>12,847</td>
+<td>2021 to 2025</td>
+<td>2,238, from 20 projects</td>
+</tr>
+<tr class="even">
+<td>human</td>
+<td><code>ega</code>: <a href="https://ega-archive.org/">European Genome-phenome Archive</a></td>
+<td>3: <code>SPORADIC_ALS_EGAD00001006022</code>, <code>YOUNG_MICROGLIA_BULK</code>, and <code>YOUNG_MICROGLIA_SC</code></td>
+<td>8,783</td>
+<td>2021</td>
+<td>all</td>
+</tr>
+<tr class="odd">
+<td>human</td>
+<td><code>ANSWER_ALS</code>: <a href="https://www.answerals.org/">Answer ALS</a></td>
+<td>4: <code>ANSWER_ALS</code>, <code>ANSWER_ALS_V2</code>, <code>ANSWER_ALS_V3</code>, and <code>ANSWER_ALS_V5</code></td>
+<td>2,229</td>
+<td>2021 to 2025</td>
+<td>1,398</td>
+</tr>
+<tr class="even">
+<td>human</td>
+<td><code>LIBD</code>: <a href="https://www.libd.org/">Lieber Institute for Brain Development</a></td>
+<td>4: <code>BSP1_DLPFC</code>, <code>BSP2_DLPFC</code>, <code>BSP2_HIPPO</code>, and <code>DGGCL</code></td>
+<td>1,466</td>
+<td>2021</td>
+<td>all</td>
+</tr>
+<tr class="odd">
+<td>human</td>
+<td><code>TARGET_ALS</code>: <a href="https://www.targetals.org/">Target ALS</a></td>
+<td>5: <code>TALS_Cortex_Motor_Lateral</code>, <code>TALS_Cortex_Motor_Medial</code>, <code>TALS_Spinal_Cord_Cervical</code>, <code>TALS_Spinal_Cord_Lumbar</code>, and <code>TALS_Spinal_Cord_Thoracic</code></td>
+<td>683</td>
+<td>2021</td>
+<td>all</td>
+</tr>
+<tr class="even">
+<td>mouse</td>
+<td><code>sra</code></td>
+<td>28</td>
+<td>1,107</td>
+<td>2021 to 2026</td>
+<td>402, from 5 projects</td>
+</tr>
+<tr class="odd">
+<td>rat</td>
+<td><code>sra</code></td>
+<td>1: SRP037986</td>
+<td>320</td>
+<td>2024</td>
+<td>all</td>
+</tr>
+<tr class="even">
+<td>pig</td>
+<td><code>sra</code></td>
+<td>2: ERP143068 and SRP451453</td>
+<td>245</td>
+<td>2024</td>
+<td>all</td>
+</tr>
+<tr class="odd">
+<td>rabbit</td>
+<td><code>sra</code></td>
+<td>3: ERP108867, SRP267282, and SRP465528</td>
+<td>562</td>
+<td>2024</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p>You can list these samples, including the ones of the SRA projects, with the date when each one was processed:</p>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="whats-new.html#cb92-1" tabindex="-1"></a><span class="do">## Samples added after the original release</span></span>
+<span id="cb92-2"><a href="whats-new.html#cb92-2" tabindex="-1"></a>samples <span class="ot">&lt;-</span> <span class="fu">available_samples</span>(<span class="st">&quot;human&quot;</span>)</span>
+<span id="cb92-3"><a href="whats-new.html#cb92-3" tabindex="-1"></a>added <span class="ot">&lt;-</span> <span class="fu">subset</span>(samples, date_processed <span class="sc">&gt;</span> <span class="st">&quot;2020-12-31&quot;</span>)</span>
+<span id="cb92-4"><a href="whats-new.html#cb92-4" tabindex="-1"></a></span>
+<span id="cb92-5"><a href="whats-new.html#cb92-5" tabindex="-1"></a><span class="do">## Number of samples of each project</span></span>
+<span id="cb92-6"><a href="whats-new.html#cb92-6" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(added<span class="sc">$</span>project), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p>You can use them like the others, with a few differences:</p>
+<ul>
+<li><strong>The <code>ANSWER_ALS</code> projects share samples.</strong> <code>ANSWER_ALS_V5</code> has all the samples of <code>ANSWER_ALS_V2</code> and <code>ANSWER_ALS_V3</code>, and 160 of the 166 of <code>ANSWER_ALS</code>. Don’t combine these projects without removing the repeated samples. <code>BSP1_DLPFC</code> and <code>BSP2_DLPFC</code> also have 121 sample IDs in common.</li>
+<li><strong>They have <a href="raw-files.html#project-level-metadata-files">fewer metadata tables</a>:</strong> they don’t have the sequencing quality (<code>recount_seq_qc</code>) nor the predictions (<code>recount_pred</code>) ones.</li>
+<li><strong>Some don’t have BigWig files,</strong> as shown in the table, so they don’t have counts for the <a href="whats-new.html#new-annotations">new annotations</a> either.</li>
+<li><strong>IDIES doesn’t have them.</strong> Use the default server of <code>recount3</code>, or the one from AWS.</li>
+<li><strong>Rat, pig, and rabbit have their own annotations,</strong> from Ensembl. See the <a href="raw-files.html#annotation-files">annotation files</a>.</li>
+</ul>
+<p>Some of these files had errors, which are now <a href="whats-new.html#corrected-files">corrected</a>: the exon-exon junctions of 3 <code>LIBD</code> projects, and the project <code>DGGCL</code>, which <code>available_projects()</code> didn’t list until December 29, 2026.</p>
+</div>
+<div id="whats-new-checks" class="section level2 hasAnchor" number="7.5">
+<h2><span class="header-section-number">7.5</span> How sure are we that the files are right now?<a href="whats-new.html#whats-new-checks" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Very sure for 98.5% of the 791 thousand human and mouse samples. For these, we compared the public files, after correcting them, with data that were not made from them:</p>
 <ul>
 <li><strong>Gene and exon counts:</strong> they are the ones from the output of Monorail for each sample, or from its BigWig file. We checked every sample, in all the chromosomes. For the exons of the human annotations other than the default one, we checked every row in 200 SRA projects chosen at random, and in the corrected projects.</li>
@@ -494,7 +610,7 @@ div.csl-indent {
 </ul>
 <p>For the other 1.5%, which are the 12,145 samples without BigWig files, we could only check that their files are complete and agree with each other. We didn’t find any problem in them.</p>
 <p>We kept one known error: in the GENCODE M23 (default) gene counts of mouse, <code>ENSMUSG00000074994.5</code> (<em>Qser1</em>) has the counts of <code>ENSMUSG00000118575.1</code>, which has the same exons and one more. In the samples that we looked at, it makes them 0.02% larger, or doesn’t change them. This is in all the mouse projects, and the GENCODE M25 counts don’t have it. In addition, the <code>bp_length</code> of 39 genes of GENCODE v26 and 1 of M23 is not the length of their exons, which only changes their RPKM and TPM values.</p>
-<p>All the details are in the <a href="https://github.com/LieberInstitute/fix_counts_recount3_issue_62"><code>fix_counts_recount3_issue_62</code></a> repository:</p>
+<p>All the details are in the <a href="https://github.com/LieberInstitute/fix_counts_recount3_issue_62"><code>fix_counts_recount3_issue_62</code></a> repository, which you can cite with the DOI <a href="https://doi.org/10.5281/zenodo.25820933">10.5281/zenodo.25820933</a> (see <a href="index.html#how-to-cite-recount3">how to cite <code>recount3</code></a>):</p>
 <ul>
 <li><a href="https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/CHECKS.md"><code>CHECKS.md</code></a>: all the checks, their results, and what we couldn’t check.</li>
 <li><a href="https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/release/README.md"><code>release/README.md</code></a>: the list of files and samples that changed.</li>

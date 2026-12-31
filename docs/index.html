@@ -231,7 +231,8 @@ div.csl-indent {
 <li class="chapter" data-level="7.1" data-path="whats-new.html"><a href="whats-new.html#whats-new-to-do"><i class="fa fa-check"></i><b>7.1</b> What you need to do</a></li>
 <li class="chapter" data-level="7.2" data-path="whats-new.html"><a href="whats-new.html#new-annotations"><i class="fa fa-check"></i><b>7.2</b> New annotations</a></li>
 <li class="chapter" data-level="7.3" data-path="whats-new.html"><a href="whats-new.html#corrected-files"><i class="fa fa-check"></i><b>7.3</b> Corrected files</a></li>
-<li class="chapter" data-level="7.4" data-path="whats-new.html"><a href="whats-new.html#whats-new-checks"><i class="fa fa-check"></i><b>7.4</b> How sure are we that the files are right now?</a></li>
+<li class="chapter" data-level="7.4" data-path="whats-new.html"><a href="whats-new.html#added-data"><i class="fa fa-check"></i><b>7.4</b> Data added after the original release</a></li>
+<li class="chapter" data-level="7.5" data-path="whats-new.html"><a href="whats-new.html#whats-new-checks"><i class="fa fa-check"></i><b>7.5</b> How sure are we that the files are right now?</a></li>
 </ul></li>
 <li class="chapter" data-level="8" data-path="related-software.html"><a href="related-software.html"><i class="fa fa-check"></i><b>8</b> Related software</a>
 <ul>
@@ -335,6 +336,24 @@ Figure 1.1: Overview of the data available in recount2 and recount3. Reads (pink
 ##     journal = {Genome Biol},
 ##     doi = {10.1186/s13059-021-02533-6},
 ##     url = {https://doi.org/10.1186/s13059-021-02533-6},
+##   }</code></pre>
+<p>If you use the files that were corrected in December 2026, or the annotations that were added then (GENCODE v50 and RefSeq <code>RS_2026_11</code> for human, and GENCODE M25 for mouse), please also cite the repository with the code and the checks behind them. This DOI is for all its versions. <a href="whats-new.html#whats-new">What’s New</a> describes these files.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="index.html#cb4-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">citation</span>(<span class="st">&quot;recount3&quot;</span>)[<span class="dv">3</span>], <span class="at">bibtex =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## Collado-Torres L (2026). &quot;LieberInstitute/fix_counts_recount3_issue_62:
+## recount3 issue 62 fix + new counts (human GENCODE v50 + RefSeq R202611
+## + mouse M25).&quot; doi:10.5281/zenodo.25820933
+## &lt;https://doi.org/10.5281/zenodo.25820933&gt;.
+## &lt;https://doi.org/10.5281/zenodo.25820933&gt;.
+## 
+## A BibTeX entry for LaTeX users is
+## 
+##   @Misc{,
+##     title = {LieberInstitute/fix_counts_recount3_issue_62: recount3 issue 62 fix + new counts (human GENCODE v50 + RefSeq R202611 + mouse M25)},
+##     author = {Leonardo Collado-Torres},
+##     year = {2026},
+##     publisher = {Zenodo},
+##     doi = {10.5281/zenodo.25820933},
+##     url = {https://doi.org/10.5281/zenodo.25820933},
 ##   }</code></pre>
 <table>
 <colgroup>
