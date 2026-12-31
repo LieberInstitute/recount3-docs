@@ -34,9 +34,13 @@ This page also describes the [data added after the original release](#added-data
 2. **Check if the projects that you used are affected**, with the list of all the samples that changed:
 
     ```{r "whats_new_check", eval = FALSE}
-    changed <- read.delim(gzcon(url(
-        "https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/changed_samples.tsv.gz"
-    )))
+    changed_file <- tempfile(fileext = ".tsv.gz")
+    download.file(
+        "https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/changed_samples.tsv.gz",
+        changed_file,
+        mode = "wb"
+    )
+    changed <- read.delim(changed_file)
 
     ## The samples of your project of interest, and what changed for each one:
     ## genes, exons, junctions, recount_qc or BigWig
