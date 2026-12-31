@@ -27,7 +27,7 @@ The rat, pig, and rabbit files did not change.
     | Automatic download of the corrected files, if you have the old ones in your cache | 1.24.23 | 1.25.26 |
     | The corrected files, without old ones in your cache | Any version | Any version |
 
-    The default server of `recount3` already has the corrected files. The copy at IDIES can take longer to have them. Older versions of the package keep using the files that you downloaded before. If you can't update it, remove them with `recount3::recount3_cache_rm()`.
+    The default server of `recount3` has all these files since December 29, 2026. The copy at IDIES, which only has the projects from the original `recount3` release, has them since December 30, 2026. Older versions of the package keep using the files that you downloaded before. If you can't update it, remove them with `recount3::recount3_cache_rm()`.
 
 2. **Check if the projects that you used are affected**, with the list of all the samples that changed:
 
