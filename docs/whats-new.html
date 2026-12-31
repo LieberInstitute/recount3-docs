@@ -322,13 +322,17 @@ div.csl-indent {
 </table>
 <p>The default server of <code>recount3</code> has all these files since December 29, 2026. The copy at IDIES, which only has the projects from the original <code>recount3</code> release, has them since December 30, 2026. Older versions of the package keep using the files that you downloaded before. If you can’t update it, remove them with <code>recount3::recount3_cache_rm()</code>.</p></li>
 <li><p><strong>Check if the projects that you used are affected</strong>, with the list of all the samples that changed:</p>
-<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="whats-new.html#cb90-1" tabindex="-1"></a>changed <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">gzcon</span>(<span class="fu">url</span>(</span>
-<span id="cb90-2"><a href="whats-new.html#cb90-2" tabindex="-1"></a>    <span class="st">&quot;https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/changed_samples.tsv.gz&quot;</span></span>
-<span id="cb90-3"><a href="whats-new.html#cb90-3" tabindex="-1"></a>)))</span>
-<span id="cb90-4"><a href="whats-new.html#cb90-4" tabindex="-1"></a></span>
-<span id="cb90-5"><a href="whats-new.html#cb90-5" tabindex="-1"></a><span class="do">## The samples of your project of interest, and what changed for each one:</span></span>
-<span id="cb90-6"><a href="whats-new.html#cb90-6" tabindex="-1"></a><span class="do">## genes, exons, junctions, recount_qc or BigWig</span></span>
-<span id="cb90-7"><a href="whats-new.html#cb90-7" tabindex="-1"></a><span class="fu">subset</span>(changed, project <span class="sc">==</span> <span class="st">&quot;SRP170963&quot;</span>)</span></code></pre></div></li>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="whats-new.html#cb90-1" tabindex="-1"></a>changed_file <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tsv.gz&quot;</span>)</span>
+<span id="cb90-2"><a href="whats-new.html#cb90-2" tabindex="-1"></a><span class="fu">download.file</span>(</span>
+<span id="cb90-3"><a href="whats-new.html#cb90-3" tabindex="-1"></a>    <span class="st">&quot;https://raw.githubusercontent.com/LieberInstitute/fix_counts_recount3_issue_62/devel/release/changed_samples.tsv.gz&quot;</span>,</span>
+<span id="cb90-4"><a href="whats-new.html#cb90-4" tabindex="-1"></a>    changed_file,</span>
+<span id="cb90-5"><a href="whats-new.html#cb90-5" tabindex="-1"></a>    <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span></span>
+<span id="cb90-6"><a href="whats-new.html#cb90-6" tabindex="-1"></a>)</span>
+<span id="cb90-7"><a href="whats-new.html#cb90-7" tabindex="-1"></a>changed <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(changed_file)</span>
+<span id="cb90-8"><a href="whats-new.html#cb90-8" tabindex="-1"></a></span>
+<span id="cb90-9"><a href="whats-new.html#cb90-9" tabindex="-1"></a><span class="do">## The samples of your project of interest, and what changed for each one:</span></span>
+<span id="cb90-10"><a href="whats-new.html#cb90-10" tabindex="-1"></a><span class="do">## genes, exons, junctions, recount_qc or BigWig</span></span>
+<span id="cb90-11"><a href="whats-new.html#cb90-11" tabindex="-1"></a><span class="fu">subset</span>(changed, project <span class="sc">==</span> <span class="st">&quot;SRP170963&quot;</span>)</span></code></pre></div></li>
 <li><p><strong>If they are, download the data and run your analysis again.</strong> In the affected parts of the genome, the old counts of a sample are those of another sample, so the results can change a lot, and also those of the genes that are not affected, because of the library sizes. Objects that you saved before, like the ones by <code>create_rse()</code>, still have the old counts.</p></li>
 </ol>
 </div>
