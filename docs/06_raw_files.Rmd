@@ -9,7 +9,7 @@ A `data source` specifies where the data is hosted at, most commonly from the [S
 * `data_source`: samples from the original data origin
 * `collection`: manually selected samples with curated collection-specific sample metadata
 
-The `recount3` paper described the human `sra`, `gtex`, and `tcga` data sources and the mouse `sra` data source. Since then, new projects have been added to these data sources and new data sources and organisms were added:
+The `recount3` paper described the human `sra`, `gtex`, and `tcga` data sources and the mouse `sra` data source. Since then, [new projects](#added-data) have been added to these data sources and new data sources and organisms were added:
 
 * human: `ANSWER_ALS` ([Answer ALS](https://www.answerals.org/)), `TARGET_ALS` ([Target ALS](https://www.targetals.org/)), `ega` (projects from the [European Genome-phenome Archive](https://ega-archive.org/)), and `LIBD` (projects from the [Lieber Institute for Brain Development](https://www.libd.org/)).
 * rat (`rat`), pig (`pig`), and rabbit (`rabbit`): `sra` projects.

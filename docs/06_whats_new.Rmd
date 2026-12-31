@@ -12,6 +12,8 @@ On `r upload_date` we made the first large update of the human and mouse files s
 
 The rat, pig, and rabbit files did not change.
 
+This page also describes the [data added after the original release](#added-data): 169 human and mouse projects, and the first ones for rat, pig, and rabbit.
+
 ## What you need to do {#whats-new-to-do}
 
 1. **Update the `recount3` R/Bioconductor package** to version 1.24.23 or later (Bioconductor 3.24), or 1.25.26 or later (Bioconductor devel):
@@ -89,6 +91,43 @@ Also:
 * The `recount_qc` metadata of most mouse projects had a typo in a column name: `Iintron_sum_%` is now `intron_sum_%`. The `recount3` package uses the right name for the old files too.
 * The `LIBD` project `DGGCL` (263 samples) had files, but was missing from the list of projects of `available_projects()`.
 * `create_rse()` no longer drops the samples that are not in the `recount_pred` metadata, when other samples of their project are: 1,754 samples of 59 human projects. Their `recount_pred` columns are `NA`.
+
+## Data added after the original release {#added-data}
+
+The [`recount3` paper](https://doi.org/10.1186/s13059-021-02533-6) describes the data that we processed in 2019 and 2020. Since then, [Christopher Wilks](https://github.com/ChristopherWilks) and [Andrew E. Jaffe](http://aejaffe.com/) added more projects, processed with Monorail from February 2021 to February 2026. Their files on AWS, which is the default server of `recount3`, are from July 2026.
+
+| Organism | Data source | Projects | Samples | Processed | Samples with BigWig files |
+| --- | --- | --- | --- | --- | --- |
+| human | `sra` | 125 | 12,847 | 2021 to 2025 | 2,238, from 20 projects |
+| human | `ega`: [European Genome-phenome Archive](https://ega-archive.org/) | 3: `SPORADIC_ALS_EGAD00001006022`, `YOUNG_MICROGLIA_BULK`, and `YOUNG_MICROGLIA_SC` | 8,783 | 2021 | all |
+| human | `ANSWER_ALS`: [Answer ALS](https://www.answerals.org/) | 4: `ANSWER_ALS`, `ANSWER_ALS_V2`, `ANSWER_ALS_V3`, and `ANSWER_ALS_V5` | 2,229 | 2021 to 2025 | 1,398 |
+| human | `LIBD`: [Lieber Institute for Brain Development](https://www.libd.org/) | 4: `BSP1_DLPFC`, `BSP2_DLPFC`, `BSP2_HIPPO`, and `DGGCL` | 1,466 | 2021 | all |
+| human | `TARGET_ALS`: [Target ALS](https://www.targetals.org/) | 5: `TALS_Cortex_Motor_Lateral`, `TALS_Cortex_Motor_Medial`, `TALS_Spinal_Cord_Cervical`, `TALS_Spinal_Cord_Lumbar`, and `TALS_Spinal_Cord_Thoracic` | 683 | 2021 | all |
+| mouse | `sra` | 28 | 1,107 | 2021 to 2026 | 402, from 5 projects |
+| rat | `sra` | 1: SRP037986 | 320 | 2024 | all |
+| pig | `sra` | 2: ERP143068 and SRP451453 | 245 | 2024 | all |
+| rabbit | `sra` | 3: ERP108867, SRP267282, and SRP465528 | 562 | 2024 | all |
+
+You can list these samples, including the ones of the SRA projects, with the date when each one was processed:
+
+```{r "whats_new_added", eval = FALSE}
+## Samples added after the original release
+samples <- available_samples("human")
+added <- subset(samples, date_processed > "2020-12-31")
+
+## Number of samples of each project
+sort(table(added$project), decreasing = TRUE)
+```
+
+You can use them like the others, with a few differences:
+
+* **The `ANSWER_ALS` projects share samples.** `ANSWER_ALS_V5` has all the samples of `ANSWER_ALS_V2` and `ANSWER_ALS_V3`, and 160 of the 166 of `ANSWER_ALS`. Don't combine these projects without removing the repeated samples. `BSP1_DLPFC` and `BSP2_DLPFC` also have 121 sample IDs in common.
+* **They have [fewer metadata tables](#project-level-metadata-files):** they don't have the sequencing quality (`recount_seq_qc`) nor the predictions (`recount_pred`) ones.
+* **Some don't have BigWig files,** as shown in the table, so they don't have counts for the [new annotations](#new-annotations) either.
+* **IDIES doesn't have them.** Use the default server of `recount3`, or the one from AWS.
+* **Rat, pig, and rabbit have their own annotations,** from Ensembl. See the [annotation files](#annotation-files).
+
+Some of these files had errors, which are now [corrected](#corrected-files): the exon-exon junctions of 3 `LIBD` projects, and the project `DGGCL`, which `available_projects()` didn't list until `r upload_date`.
 
 ## How sure are we that the files are right now? {#whats-new-checks}
 
