@@ -218,7 +218,8 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="6.3.1" data-path="raw-files.html"><a href="raw-files.html#wrong-counts"><i class="fa fa-check"></i><b>6.3.1</b> Projects that had wrong gene and exon counts</a></li>
 <li class="chapter" data-level="6.3.2" data-path="raw-files.html"><a href="raw-files.html#counts-from-bigwig"><i class="fa fa-check"></i><b>6.3.2</b> Gene counts from the BigWig files</a></li>
-<li class="chapter" data-level="6.3.3" data-path="raw-files.html"><a href="raw-files.html#junction-files"><i class="fa fa-check"></i><b>6.3.3</b> Exon-exon junction files</a></li>
+<li class="chapter" data-level="6.3.3" data-path="raw-files.html"><a href="raw-files.html#overlapping-genes"><i class="fa fa-check"></i><b>6.3.3</b> Totals larger than the coverage of a sample</a></li>
+<li class="chapter" data-level="6.3.4" data-path="raw-files.html"><a href="raw-files.html#junction-files"><i class="fa fa-check"></i><b>6.3.4</b> Exon-exon junction files</a></li>
 </ul></li>
 <li class="chapter" data-level="6.4" data-path="raw-files.html"><a href="raw-files.html#project-level-metadata-files"><i class="fa fa-check"></i><b>6.4</b> Project-level metadata files</a>
 <ul>
@@ -275,7 +276,7 @@ div.csl-indent {
             <section class="normal" id="section-">
 <div id="r-session-information" class="section level1 unnumbered hasAnchor">
 <h1>R session information<a href="r-session-information.html#r-session-information" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>This book was last updated on 2026-12-31 04:10:01.744041.</p>
+<p>This book was last updated on 2026-12-31 04:41:56.921941.</p>
 <p>Details on the R version used for making this book. The source code is available at <a href="https://github.com/LieberInstitute/recount3-docs"><code>LieberInstitute/recount3-docs</code></a>.</p>
 <div class="sourceCode" id="cb102"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb102-1"><a href="r-session-information.html#cb102-1" tabindex="-1"></a><span class="do">## Load the package at the top of your script</span></span>
 <span id="cb102-2"><a href="r-session-information.html#cb102-2" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;sessioninfo&quot;</span>)</span>
@@ -284,10 +285,10 @@ div.csl-indent {
 <span id="cb102-5"><a href="r-session-information.html#cb102-5" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;Reproducibility information:&#39;</span>)</span></code></pre></div>
 <pre><code>## [1] &quot;Reproducibility information:&quot;</code></pre>
 <div class="sourceCode" id="cb104"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb104-1"><a href="r-session-information.html#cb104-1" tabindex="-1"></a><span class="fu">Sys.time</span>()</span></code></pre></div>
-<pre><code>## [1] &quot;2026-12-31 04:10:01 UTC&quot;</code></pre>
+<pre><code>## [1] &quot;2026-12-31 04:41:56 UTC&quot;</code></pre>
 <div class="sourceCode" id="cb106"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb106-1"><a href="r-session-information.html#cb106-1" tabindex="-1"></a><span class="fu">proc.time</span>()</span></code></pre></div>
 <pre><code>##    user  system elapsed 
-##  25.725   1.069  59.488</code></pre>
+##  27.875   0.927  58.260</code></pre>
 <div class="sourceCode" id="cb108"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb108-1"><a href="r-session-information.html#cb108-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">width =</span> <span class="dv">120</span>)</span>
 <span id="cb108-2"><a href="r-session-information.html#cb108-2" tabindex="-1"></a><span class="fu">session_info</span>()</span></code></pre></div>
 <pre><code>## ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -374,7 +375,7 @@ div.csl-indent {
 ##  R6                     2.6.1     2025-02-15 [2] RSPM (R 4.6.0)
 ##  RCurl                  1.98-1.20 2026-08-21 [1] RSPM (R 4.6.0)
 ##  readr                  2.2.0     2026-02-19 [1] RSPM (R 4.6.0)
-##  recount3             * 1.24.25   2026-12-31 [1] Github (LieberInstitute/recount3@e4faf3b)
+##  recount3             * 1.24.26   2026-12-31 [1] Github (LieberInstitute/recount3@2515b15)
 ##  restfulr               0.0.17    2026-06-11 [1] RSPM (R 4.6.0)
 ##  rjson                  0.2.23    2024-09-16 [1] RSPM (R 4.6.0)
 ##  rlang                  1.3.0     2026-07-05 [2] RSPM (R 4.6.0)

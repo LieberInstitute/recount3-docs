@@ -218,7 +218,8 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="6.3.1" data-path="raw-files.html"><a href="raw-files.html#wrong-counts"><i class="fa fa-check"></i><b>6.3.1</b> Projects that had wrong gene and exon counts</a></li>
 <li class="chapter" data-level="6.3.2" data-path="raw-files.html"><a href="raw-files.html#counts-from-bigwig"><i class="fa fa-check"></i><b>6.3.2</b> Gene counts from the BigWig files</a></li>
-<li class="chapter" data-level="6.3.3" data-path="raw-files.html"><a href="raw-files.html#junction-files"><i class="fa fa-check"></i><b>6.3.3</b> Exon-exon junction files</a></li>
+<li class="chapter" data-level="6.3.3" data-path="raw-files.html"><a href="raw-files.html#overlapping-genes"><i class="fa fa-check"></i><b>6.3.3</b> Totals larger than the coverage of a sample</a></li>
+<li class="chapter" data-level="6.3.4" data-path="raw-files.html"><a href="raw-files.html#junction-files"><i class="fa fa-check"></i><b>6.3.4</b> Exon-exon junction files</a></li>
 </ul></li>
 <li class="chapter" data-level="6.4" data-path="raw-files.html"><a href="raw-files.html#project-level-metadata-files"><i class="fa fa-check"></i><b>6.4</b> Project-level metadata files</a>
 <ul>
@@ -341,10 +342,10 @@ div.csl-indent {
 <p>Fragment length distribution is based on a special read filter only applied for this purpose to be compatible with CSAW’s fragment counting approach <span class="citation">(<a href="#ref-csaw">Lun and Smyth 2016</a>)</span>, paired reads in a passing fragment must not be secondary, supplementary, have conflicting read order, be unmapped or be mapped on more than one chromosome. The <code>bc_</code> prefix here refers to the previous name of the Megadepth tool <a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>.</p>
 <ol style="list-style-type: decimal">
 <li><strong><code>bc_auc.all_reads_all_bases</code></strong>: Area under coverage (total depth of coverage evaluated at all bases) for all alignments</li>
-<li><strong><code>bc_auc.all_reads_annotated_bases</code></strong>: Area under coverage for all alignments, but only for bases in annotated exons</li>
+<li><strong><code>bc_auc.all_reads_annotated_bases</code></strong>: Area under coverage for all alignments, but only for bases in annotated exons. It can be larger than <code>bc_auc.all_reads_all_bases</code>, since <a href="raw-files.html#overlapping-genes">exons that overlap in opposite strands</a> are counted separately</li>
 <li><strong><code>bc_auc.unique_reads_all_bases</code></strong>: Area under coverage for uniquely aligned reads</li>
-<li><strong><code>bc_auc.unique_reads_annotated_bases</code></strong>: Area under coverage for uniquely aligned reads, but only for bases in annotated exons</li>
-<li><strong><code>bc_auc.all_%</code></strong>: <code>bc_auc.all_reads_annotated_bases</code> divided by <code>bc_auc.all_reads_all_bases</code></li>
+<li><strong><code>bc_auc.unique_reads_annotated_bases</code></strong>: Area under coverage for uniquely aligned reads, but only for bases in annotated exons. It can also be larger than <code>bc_auc.unique_reads_all_bases</code></li>
+<li><strong><code>bc_auc.all_%</code></strong>: <code>bc_auc.all_reads_annotated_bases</code> divided by <code>bc_auc.all_reads_all_bases</code>. It can be larger than 100</li>
 <li><strong><code>bc_auc.unique_%</code></strong>: <code>bc_auc.unique_reads_annotated_bases</code> divided by <code>bc_auc.unique_reads_all_bases</code></li>
 <li><strong><code>bc_frag.count</code></strong>: Total number of read fragments in BAM after filtering</li>
 <li><strong><code>bc_frag.kallisto_count</code></strong>: Number of read fragments (&lt; 1000) bp in length in BAM after filtering</li>
