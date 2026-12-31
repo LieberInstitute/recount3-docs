@@ -87,10 +87,13 @@ check(
 ## Corrected and new files -----------------------------------------------------
 manifest <- local({
     f <- file.path(release_dir, "manifest.tsv.gz")
-    read.delim(
-        if (grepl("^https?://", f)) gzcon(url(f)) else f,
-        colClasses = "character"
-    )
+    if (grepl("^https?://", f)) {
+        ## read.delim() can't read a compressed file from a URL
+        local_f <- tempfile(fileext = ".tsv.gz")
+        utils::download.file(f, local_f, mode = "wb", quiet = TRUE)
+        f <- local_f
+    }
+    read.delim(f, colClasses = "character")
 })
 file_url <- function(path) paste0(recount3_url, "/", path)
 some <- function(x, n) x[sample(nrow(x), min(n, nrow(x))), ]

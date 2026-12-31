@@ -254,12 +254,14 @@ projects_meta <- rbind(
 ## Number of samples with BigWig files, which are also the ones with counts for
 ## the annotations added in December 2026. It can be lower than n_samples: in
 ## ANSWER_ALS_V5, it's 452 of the 1,117 samples.
+if (grepl("^https?://", samples_without_bigwigs_file)) {
+    ## read.delim() can't read a compressed file from a URL
+    local_f <- tempfile(fileext = ".tsv.gz")
+    utils::download.file(samples_without_bigwigs_file, local_f, mode = "wb", quiet = TRUE)
+    samples_without_bigwigs_file <- local_f
+}
 samples_without_bigwigs <- read.delim(
-    if (grepl("^https?://", samples_without_bigwigs_file)) {
-        gzcon(url(samples_without_bigwigs_file))
-    } else {
-        samples_without_bigwigs_file
-    },
+    samples_without_bigwigs_file,
     colClasses = "character"
 )
 samples_without_bigwigs$key <- paste(
