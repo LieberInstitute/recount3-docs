@@ -96,6 +96,12 @@ Thank you for your continued support of the `ReCount` family of projects! We gre
 print(citation("recount3")[2], bibtex = TRUE) 
 ```
 
+If you use the files that were corrected in December 2026, or the annotations that were added then (GENCODE v50 and RefSeq `RS_2026_11` for human, and GENCODE M25 for mouse), please also cite the repository with the code and the checks behind them. This DOI is for all its versions. [What's New](#whats-new) describes these files.
+
+```{r "citation_issue_62"}
+print(citation("recount3")[3], bibtex = TRUE)
+```
+
 	
 | | | |
 | --- | --- | --- |

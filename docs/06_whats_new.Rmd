@@ -103,7 +103,7 @@ For the other 1.5%, which are the 12,145 samples without BigWig files, we could 
 
 We kept one known error: in the GENCODE M23 (default) gene counts of mouse, `ENSMUSG00000074994.5` (_Qser1_) has the counts of `ENSMUSG00000118575.1`, which has the same exons and one more. In the samples that we looked at, it makes them 0.02% larger, or doesn't change them. This is in all the mouse projects, and the GENCODE M25 counts don't have it. In addition, the `bp_length` of 39 genes of GENCODE v26 and 1 of M23 is not the length of their exons, which only changes their RPKM and TPM values.
 
-All the details are in the [`fix_counts_recount3_issue_62`](https://github.com/LieberInstitute/fix_counts_recount3_issue_62) repository:
+All the details are in the [`fix_counts_recount3_issue_62`](https://github.com/LieberInstitute/fix_counts_recount3_issue_62) repository, which you can cite with the DOI [10.5281/zenodo.25820933](https://doi.org/10.5281/zenodo.25820933) (see [how to cite `recount3`](#how-to-cite-recount3)):
 
 * [`CHECKS.md`](https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/CHECKS.md): all the checks, their results, and what we couldn't check.
 * [`release/README.md`](https://github.com/LieberInstitute/fix_counts_recount3_issue_62/blob/devel/release/README.md): the list of files and samples that changed.
